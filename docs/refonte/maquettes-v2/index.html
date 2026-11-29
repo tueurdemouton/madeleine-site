@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maquette v2 : accueil de l’application</title>
+  <link rel="stylesheet" href="../directions/commun.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<p class="maquette-bandeau">Maquette v2 · l’accueil présente l’application. Le magazine a sa propre page : <a href="magazine.html">voir le magazine</a></p>
+
+<header class="tete">
+  <a class="logo" href="index.html"><img src="/images/logo.webp" alt="Madeleine de Goût, accueil" width="738" height="160"></a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="#fonctionnalites">Fonctionnalités</a><a href="#comment">Comment ça marche</a><a href="#questions">Questions</a><a href="magazine.html" class="nav-magazine">Le magazine</a>
+  </nav>
+  <a class="bouton bouton-petit" href="/telecharger.html">Télécharger l’app</a>
+  <details class="menu-mobile"><summary>Menu</summary><nav aria-label="Navigation principale (mobile)"><a href="#fonctionnalites">Fonctionnalités</a><a href="#comment">Comment ça marche</a><a href="#questions">Questions</a><a href="magazine.html">Le magazine</a></nav></details>
+</header>
+
+<main id="contenu">
+  <section class="hero" aria-labelledby="hero-titre">
+    <div class="hero-texte">
+      <p class="hero-app">Application de menus pour la famille</p>
+      <h1 id="hero-titre">Les dîners de la semaine, prêts pour toute la famille.</h1>
+      <p class="hero-chapo">Madeleine prépare vos menus selon les goûts de chacun et ce qu’il reste dans le frigo. Puis elle fait la liste de courses, rangée par rayon.</p>
+      <div class="stores">
+        <a class="store" href="/telecharger.html#android"><img src="/images/android.svg" alt="" width="24" height="24"><span><small>Télécharger pour</small>Android</span></a>
+        <a class="store" href="/telecharger.html#iphone"><img src="/images/apple.svg" alt="" width="24" height="24"><span><small>Télécharger pour</small>iPhone</span></a>
+      </div>
+      <p class="hero-note">Application en bêta. Sans publicité.</p>
+    </div>
+    <div class="hero-visuel">
+      <div class="hero-fond" aria-hidden="true"></div>
+      <img class="telephone" src="/images/application/menus-semaine-720.webp" srcset="/images/application/menus-semaine-360.webp 360w, /images/application/menus-semaine-720.webp 720w" sizes="(min-width: 64rem) 19rem, 62vw" width="720" height="1616" alt="Capture de l’application : les dîners de la semaine, jour par jour" fetchpriority="high">
+      <img class="hero-mascotte" src="../directions/img/mascotte-detouree.webp" width="456" height="608" alt="">
+    </div>
+  </section>
+
+  <section class="promesses" aria-label="Ce que fait Madeleine">
+    <p><b>Les goûts de chacun</b>Ce que chaque membre aime, évite ou ne peut pas manger.</p>
+    <p><b>Le frigo d’abord</b>Les ingrédients à finir entrent dans les menus.</p>
+    <p><b>Une seule liste</b>Les courses de toute la semaine, rangées par rayon.</p>
+  </section>
+
+  <section id="comment" class="etapes" aria-labelledby="comment-titre">
+    <h2 id="comment-titre">Comment ça marche</h2>
+    <ol>
+      <li><h3>Présentez votre foyer</h3><p>Qui mange à la maison, les goûts, les allergies et les régimes, le temps pour cuisiner, le budget et vos ustensiles.</p></li>
+      <li><h3>Recevez votre semaine</h3><p>Madeleine propose les dîners, jour par jour, avec le temps de préparation et un accompagnement. Rien de ce que quelqu’un refuse, rien de dangereux pour une allergie.</p></li>
+      <li><h3>Faites les courses</h3><p>La liste se remplit toute seule. Cochez ce que vous avez déjà ; le reste vous attend, rayon par rayon.</p></li>
+    </ol>
+  </section>
+
+
+  <section id="fonctionnalites" class="fonction" aria-labelledby="f2">
+    <img src="/images/application/remplacer-plat-720.webp" srcset="/images/application/remplacer-plat-360.webp 360w, /images/application/remplacer-plat-720.webp 720w" sizes="(min-width: 64rem) 17rem, 60vw" width="720" height="1616" alt="Capture : choisir le repas où placer une nouvelle recette" loading="lazy">
+    <div>
+      <p class="fonction-nom">Remplacer un plat</p>
+      <h2 id="f2">Les plans ont le droit de changer</h2>
+      <p>Une envie différente, une soirée qui se libère ? Choisissez une autre recette et le jour où la placer. La liste de courses suit le changement.</p>
+    </div>
+  </section>
+
+  <section class="fonction fonction-inverse" aria-labelledby="f3">
+    <img src="/images/application/liste-courses-720.webp" srcset="/images/application/liste-courses-360.webp 360w, /images/application/liste-courses-720.webp 720w" sizes="(min-width: 64rem) 17rem, 60vw" width="720" height="1616" alt="Capture : la liste de courses rangée par rayon, avec le bouton « J’ai déjà »" loading="lazy">
+    <div>
+      <p class="fonction-nom">Liste de courses</p>
+      <h2 id="f3">Une seule liste, rangée par rayon</h2>
+      <p>Les ingrédients de tous les dîners sont additionnés et classés comme dans le magasin. « J’ai déjà » retire ce qui est dans vos placards, et le mode magasin vous accompagne dans les rayons.</p>
+    </div>
+  </section>
+
+  <section class="autres" aria-labelledby="autres-titre">
+    <h2 id="autres-titre">Et aussi</h2>
+    <ul role="list">
+      <li><h3>Le frigo en photo</h3><p>Photographiez votre frigo ou votre ticket de caisse : Madeleine en propose le contenu, vous validez.</p></li>
+      <li><h3>Demande à Madeleine</h3><p>Une assistante de cuisine à qui écrire ou parler : elle cherche des recettes avec ce que vous avez.</p></li>
+      <li><h3>Allergies et régimes</h3><p>Renseignés une fois, respectés à chaque menu.</p></li>
+      <li><h3>Vos propres recettes</h3><p>Importez les recettes de famille et ajoutez-les à la semaine.</p></li>
+      <li><h3>Magasins proches</h3><p>Les magasins de vos enseignes autour de vous, et le scan des codes-barres pendant les courses.</p></li>
+      <li><h3>Agenda et rappels</h3><p>Les repas dans l’agenda du téléphone, et des rappels si vous les activez.</p></li>
+    </ul>
+    <p class="note">Maquette : des captures réelles de ces écrans sont à faire.</p>
+  </section>
+
+  <section class="confiance" aria-labelledby="confiance-titre">
+    <img src="../directions/img/mascotte-detouree.webp" width="456" height="608" alt="" loading="lazy">
+    <div>
+      <h2 id="confiance-titre">Vos données restent les vôtres</h2>
+      <ul>
+        <li>Aucune publicité, aucune donnée vendue.</li>
+        <li>Serveurs hébergés en Allemagne, dans l’Union européenne.</li>
+        <li>Les informations de santé (allergies, régimes) ne servent qu’à vos menus, et vous les effacez quand vous voulez.</li>
+      </ul>
+      <a class="lien" href="/confidentialite.html">Lire la politique de confidentialité</a>
+    </div>
+  </section>
+
+  <section id="questions" class="questions" aria-labelledby="questions-titre">
+    <h2 id="questions-titre">Vos questions</h2>
+    <details><summary>Pour qui est Madeleine de Goût ?</summary><p>Pour les foyers qui cuisinent pour plusieurs personnes aux goûts différents, avec peu de temps le soir et un budget à surveiller.</p></details>
+    <details><summary>Puis-je changer les repas proposés ?</summary><p>Oui. Vous pouvez remplacer un plat et ajuster les convives ou le temps disponible selon les soirées. La semaine proposée est un point de départ.</p></details>
+    <details><summary>Quelle différence avec une box repas ?</summary><p>Madeleine organise vos repas et vos courses ; vous achetez les produits vous-même. Une box livre les ingrédients des recettes commandées. Nos <a href="/comparatifs/">comparatifs</a> détaillent les différences.</p></details>
+    <details><summary>Où télécharger l’application ?</summary><p>La bêta est disponible sur Android par téléchargement direct et sur iPhone avec TestFlight. La <a href="/telecharger.html">page de téléchargement</a> explique les étapes.</p></details>
+  </section>
+
+  <section class="final" aria-labelledby="final-titre">
+    <h2 id="final-titre">Votre prochaine semaine commence ici.</h2>
+    <div class="stores">
+      <a class="store" href="/telecharger.html#android"><img src="/images/android.svg" alt="" width="24" height="24"><span><small>Télécharger pour</small>Android</span></a>
+      <a class="store" href="/telecharger.html#iphone"><img src="/images/apple.svg" alt="" width="24" height="24"><span><small>Télécharger pour</small>iPhone</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <img src="/images/logo.webp" alt="Madeleine de Goût" width="738" height="160">
+  <nav aria-label="Pied de page"><a href="magazine.html">Le magazine</a><a href="/comparatifs/">Comparatifs</a><a href="#">À propos</a><a href="#">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="mailto:paul@madeleine-de-gout.com">Nous écrire</a></nav>
+</footer>
+</body>
+</html>

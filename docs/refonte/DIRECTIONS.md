@@ -130,3 +130,14 @@ Premiers écrans sur ordinateur, dans l'ordre A, B, C :
 - **La lettre d'information** : lien e-mail, service d'envoi (gratuit au début, données chez un sous-traitant) ou inscription dans l'app.
 - **La signature des articles** : votre nom, ou « la rédaction de Madeleine de Goût » avec la méthode publiée.
 - **Les informations des mentions légales.**
+
+## Retour du 29 novembre 2026 et maquette v2
+
+Aucune des trois directions n'a convenu : **on ne comprenait pas assez que Madeleine de Goût est d'abord une application de cuisine.**
+
+La maquette v2 (`docs/refonte/maquettes-v2/`) en tire les conséquences :
+- **L'accueil présente uniquement l'application**, dans le langage visuel de l'app :
+  - premier écran : « Les dîners de la semaine, prêts pour toute la famille », les boutons Android et iPhone, la capture « Ma semaine » et la mascotte (détourée) ;
+  - puis les trois promesses, « Comment ça marche » en trois étapes, les fonctions avec leurs captures réelles, « Et aussi » (les autres fonctions), la confidentialité, les questions et l'appel final.
+- **Le magazine a sa propre page** (`magazine.html`), en style éditorial. L'accueil ne le mentionne que dans le menu et le pied de page.
+- Il manque des **captures réelles en français** de plusieurs écrans : le frigo en photo, Demande à Madeleine, la fiche recette, le profil du foyer, le mode magasin et l'itinéraire. Leur emplacement est marqué dans la maquette.

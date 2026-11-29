@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maquette v2 : le magazine</title>
+  <link rel="stylesheet" href="../directions/commun.css">
+  <link rel="stylesheet" href="../directions/a-cahier/cahier.css">
+  <link rel="stylesheet" href="magazine.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<p class="maquette-bandeau">Maquette v2 · le magazine, sur sa propre page. Les titres autres que l’étude et le guide sont des exemples. <a href="index.html">Retour à l’accueil de l’app</a></p>
+<div class="page">
+  <header class="tete">
+    <a class="logo" href="index.html"><img src="/images/logo.webp" alt="Madeleine de Goût, accueil" width="738" height="160"></a>
+    <p class="titre-magazine"><a href="magazine.html">Le magazine</a></p>
+    <nav class="nav" aria-label="Navigation principale"><a href="index.html">L’application</a><a href="magazine.html" aria-current="page">Le magazine</a><a href="#">Recettes</a><a href="#">À propos</a></nav>
+    <a class="bouton bouton-petit" href="/telecharger.html">Télécharger l’app</a>
+    <details class="menu-mobile"><summary>Menu</summary><nav aria-label="Navigation principale (mobile)"><a href="index.html">L’application</a><a href="magazine.html">Le magazine</a><a href="#">Recettes</a><a href="#">À propos</a></nav></details>
+  </header>
+  <p class="ligne-date"><span>Alimentation, cuisine, nutrition et science, avec leurs sources</span><span>Samedi 29 novembre 2026</span></p>
+  <nav class="rubriques" aria-label="Rubriques du magazine">
+    <a href="#">Science de l’assiette</a><a href="#">Nutrition</a><a href="#">Cuisine et techniques</a><a href="#">Guides pratiques</a><a href="#">Comparatifs</a><a href="#" class="recherche">Rechercher</a>
+  </nav>
+
+  <main id="contenu">
+    <section class="une une-magazine" aria-labelledby="une-titre">
+      <div class="une-texte">
+        <p class="etiquette">Science de l’assiette</p>
+        <h1 id="une-titre"><a href="../directions/a-cahier/article.html">212 produits végétaux testés : tous contenaient des mycotoxines, sous les seuils de l’UE</a></h1>
+        <p class="chapo">Des chercheurs ont analysé 92 substituts de viande et 120 boissons végétales. Ce que l’étude montre, et ce qu’elle ne dit pas.</p>
+        <p class="signature">Par la rédaction de Madeleine de Goût <span>5 minutes de lecture</span></p>
+      </div>
+      <figure class="planche">
+        <img src="../directions/img/vegetal-800.webp" srcset="../directions/img/vegetal-800.webp 800w, ../directions/img/vegetal-1088.webp 1088w" sizes="(min-width: 64rem) 30rem, 100vw" width="800" height="1000" alt="Un steak végétal coupé en deux, un verre de boisson végétale, des graines de soja, des flocons d’avoine et des amandes sur un linge crème">
+        <figcaption><b>Fig. 1</b> Illustration générée par IA.</figcaption>
+      </figure>
+    </section>
+
+    <section class="parutions" aria-labelledby="parutions-titre">
+      <h2 id="parutions-titre" class="titre-section">Dernières parutions</h2>
+      <div class="colonnes">
+        <article class="breve">
+          <img src="/images/plats/legumes-racines-rotis-640.webp" width="640" height="480" alt="" loading="lazy">
+          <p class="rubrique">Guides pratiques</p>
+          <h3><a href="/guides/organiser-repas-famille-gouts-differents/">Organiser les repas d’une famille aux goûts différents</a></h3>
+          <p>Une base commune, des soirs pressés anticipés et les petits ajouts à part.</p>
+        </article>
+        <article class="breve">
+          <img src="/images/plats/veloute-carottes-thym-640.webp" width="640" height="480" alt="" loading="lazy">
+          <p class="rubrique">Cuisine et techniques</p>
+          <h3><a href="#">Batch cooking d’hiver : préparer cinq dîners familiaux</a></h3>
+          <p>Exemple de titre du calendrier éditorial.</p>
+        </article>
+        <article class="breve">
+          <img src="/images/plats/pates-tomates-roquette-640.webp" width="640" height="480" alt="" loading="lazy">
+          <p class="rubrique">Comparatifs</p>
+          <h3><a href="/comparatifs/madeleine-vs-jow/">Madeleine ou Jow : le panier connecté ou le quotidien du foyer ?</a></h3>
+          <p>Un tableau sourcé, des critères de choix et un cas à essayer.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lettre" aria-labelledby="lettre-titre">
+      <img src="../directions/img/mascotte-detouree.webp" width="456" height="608" alt="" loading="lazy">
+      <div>
+        <h2 id="lettre-titre">La lettre du dimanche</h2>
+        <p>Une étude expliquée, une idée de menu et une recette, chaque dimanche. Sans publicité.</p>
+        <a class="bouton bouton-clair" href="mailto:paul@madeleine-de-gout.com?subject=Inscription%20%C3%A0%20la%20lettre">S’inscrire par e-mail</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div><img src="/images/logo.webp" alt="Madeleine de Goût" width="738" height="160"><p>Le magazine de Madeleine de Goût, l’application qui prépare les dîners de la semaine de toute la famille. Chaque article cite ses sources.</p></div>
+    <nav aria-label="Pied de page"><a href="index.html">L’application</a><a href="#">Notre méthode éditoriale</a><a href="#">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="#">Flux RSS</a></nav>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/* Le magazine sur sa propre page : la une sans encart d'application. */
+.titre-magazine { font: 400 1.5rem/1 var(--serif); font-variation-settings: "opsz" 72; padding-left: 1.2rem; border-left: var(--filet); }
+.titre-magazine a { text-decoration: none; }
+@media (max-width: 63.99rem) { .titre-magazine { display: none; } }
+.rubriques { margin-top: 0; }
+.une-magazine { align-items: center; }
+@media (min-width: 64rem) {
+  .une-magazine { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem; }
+  .une-magazine .une-texte { padding-right: 0; border-right: 0; }
+}
+.une-magazine .planche img { aspect-ratio: 4 / 5; object-fit: cover; }
+.lettre img { width: 5.5rem; }
+@media (min-width: 48rem) { .lettre img { width: 7rem; } }

@@ -11,26 +11,41 @@
    - Ni connexion réseau, ni formulaire envoyé ailleurs : la CSP reste telle quelle.
    - La lettre d'information demande une décision (voir plus bas).
 
-## Navigation
+## Navigation (révisée le 29 novembre 2026, après les retours sur les trois directions)
+
+**L'accueil présente l'application, et seulement elle.** Le magazine vit sur sa propre page, `/magazine/`, avec sa propre une, ses rubriques et sa lettre. Dans l'accueil, il n'apparaît que dans le menu et le pied de page.
+
+Sur l'accueil et les pages de l'app :
 
 ```
-Logo   L'application   Fonctionnalités   Le magazine   Recettes   À propos   [Télécharger l'app]
+Logo   Fonctionnalités   Comment ça marche   Questions  |  Le magazine   [Télécharger l'app]
 ```
 
-- **Sur mobile :**
+Sur le magazine :
+
+```
+Logo | Le magazine        L'application   Le magazine   Recettes   À propos   [Télécharger l'app]
+Science de l'assiette | Nutrition | Cuisine et techniques | Guides pratiques | Comparatifs | Rechercher
+```
+
+- **Sur mobile** :
   - le logo, le bouton « Télécharger l'app » et « Menu », un élément `<details>` qui fonctionne sans JavaScript ;
-  - le bouton de l'app reste toujours visible ;
-  - les maquettes le montrent.
-- **Le visiteur voit les deux faces dès le premier écran** :
-  - l'accueil associe la une du magazine et l'encart de l'application, sur ordinateur comme sur mobile ;
-  - le menu les nomme toutes les deux.
+  - le bouton de l'app reste toujours visible, y compris dans le magazine.
+- **Univers app** (accueil, fonctionnalités, téléchargement) :
+  - le langage visuel de l'application ;
+  - Nunito, la mascotte, les captures réelles et les boutons Android et iPhone.
+- **Univers magazine** :
+  - Fraunces, les filets et les figures légendées ;
+  - la même palette et le même logo.
+
+Maquettes : `docs/refonte/maquettes-v2/index.html` (l'accueil de l'app) et `magazine.html` (le magazine).
 
 ## Plan des URL
 
 | Page | URL | Statut |
 |---|---|---|
-| Accueil (app + magazine) | `/` | **existe**, refondue |
-| L'application | `/application/` | nouvelle (reprend le contenu « app » de l'accueil actuel) |
+| Accueil = présentation complète de l'application | `/` | **existe**, refondue |
+| L'application | `/` | l'accueil **est** la page de l'app ; pas de `/application/` séparée |
 | Fonctionnalités | `/application/fonctionnalites/` | nouvelle, une section par fonction ; plus tard une page par fonction : `/application/liste-de-courses/`, `/application/demande-a-madeleine/`… |
 | Télécharger | `/telecharger.html` | **existe, URL figée** (partagée sur WhatsApp) |
 | Le magazine | `/magazine/` | nouvelle : à la une, dernières parutions, rubriques, lettre |
