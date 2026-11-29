@@ -1,35 +1,83 @@
-/* Le magazine dans l'habillage du site : même en-tête, même pied, mêmes cartes que l'app.
-   Ce qui le distingue : les rubriques, la une et la typographie de lecture (DM Serif Text). */
-.rubriques { max-width: var(--page); margin: 1.6rem auto 0; padding: 0 var(--goutiere); display: flex; flex-wrap: wrap; gap: .5rem; }
-.rubriques a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; background: var(--blanc); font: 700 .9rem/1.2 var(--sans); text-decoration: none; box-shadow: inset 0 0 0 1px var(--sable); }
-.rubriques a:hover { background: var(--lavande-voile); color: var(--lavande-encre); }
-.rubriques a[aria-current] { background: var(--chocolat); color: var(--creme); box-shadow: none; }
-.rubriques .recherche::before { content: ""; width: .8rem; height: .8rem; margin-right: .45rem; border: 2px solid currentColor; border-radius: 50%; }
+/* Le magazine : même en-tête et même pied que le site ; une mise en page de publication.
+   Références : NYT Cooking et Serious Eats (benchmark) : manchette, filets fins, rubriques en texte,
+   la rubrique comme seule couleur forte, un serif pour les titres, beaucoup d'air. */
+.kicker { font: 800 .75rem/1.3 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--caramel-encre); }
+.mag-meta { font: 600 .8125rem/1.5 var(--sans); color: var(--brun-texte); }
+.mag-exemple { font-style: italic; }
 
-.etiquette { display: inline-block; background: var(--beurre); color: var(--chocolat); font: 800 .8125rem/1 var(--sans); padding: .5rem .75rem; border-radius: 999px; }
-.chapo { font: 400 clamp(1.1rem, 1.7vw, 1.3rem)/1.55 var(--serif); color: var(--brun-texte); max-width: 40rem; }
-.signature { margin-top: 1.1rem; font: 700 .875rem/1.4 var(--sans); display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
-.signature span { font-weight: 600; color: var(--brun-texte); }
+/* Manchette et rubriques */
+.mag-tete { max-width: var(--page); margin: 0 auto; padding: 0 var(--goutiere); }
+.mag-manchette { display: grid; gap: .3rem 2rem; padding: 2rem 0 1rem; border-bottom: 2px solid var(--chocolat); }
+@media (min-width: 48rem) { .mag-manchette { grid-template-columns: 1fr auto; align-items: end; padding-top: 2.6rem; } }
+.mag-titre { font: 400 clamp(2.8rem, 7vw, 5rem)/.95 var(--titre); letter-spacing: -.015em; }
+.mag-titre a { text-decoration: none; }
+.mag-devise { font: 400 1.05rem/1.4 var(--serif); font-style: italic; color: var(--brun-texte); grid-column: 1; }
+.mag-date { font: 700 .75rem/1.4 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--brun-texte); }
+@media (min-width: 48rem) { .mag-date { grid-column: 2; grid-row: 1 / span 2; align-self: end; padding-bottom: .2rem; } }
+.mag-rubriques { display: flex; flex-wrap: wrap; column-gap: 1.6rem; border-bottom: 1px solid var(--chocolat); }
+.mag-rubriques a { position: relative; display: inline-flex; align-items: center; min-height: 2.9rem; font: 700 .78rem/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+.mag-rubriques a:hover { color: var(--lavande-encre); }
+.mag-rubriques a[aria-current] { color: var(--lavande-encre); }
+.mag-rubriques a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--lavande-encre); }
+@media (max-width: 47.99rem) {
+  .mag-manchette { padding-top: 1.6rem; }
+  .mag-rubriques { column-gap: 1.1rem; }
+  .mag-rubriques a { font-size: .72rem; letter-spacing: .06em; min-height: 2.75rem; }
+}
 
-/* La une : une grande carte, image et texte */
-.une { max-width: var(--page); margin: 2rem auto 0; padding: 0 var(--goutiere); display: grid; gap: 1.5rem; align-items: center; }
-@media (min-width: 64rem) { .une { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3.5rem; } }
-.une-image img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 1.6rem; }
-@media (min-width: 64rem) { .une-image img { aspect-ratio: 5 / 4; } }
-.une h2 { font: 400 clamp(2rem, 4vw, 3.2rem)/1.05 var(--titre); letter-spacing: -.01em; margin: 1rem 0 1rem; text-wrap: balance; }
-.une h2 a { text-decoration: none; }
-.une h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
-.une-credit { margin-top: 1rem; font: 600 .8125rem/1.4 var(--sans); color: var(--brun-texte); }
+/* La une : l'article principal et la colonne des dernières parutions */
+.mag-une { max-width: var(--page); margin: 0 auto; padding: 2rem var(--goutiere) 0; display: grid; gap: 2.5rem; }
+@media (min-width: 64rem) { .mag-une { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0; } .mag-principal { padding-right: 2.5rem; border-right: 1px solid var(--sable); } .mag-recents { padding-left: 2.5rem; } }
+.mag-principal-image img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .5rem; margin-bottom: 1.1rem; }
+.mag-principal-titre { font: 400 clamp(2rem, 4.2vw, 3.3rem)/1.05 var(--titre); letter-spacing: -.01em; margin: .5rem 0 .8rem; text-wrap: balance; }
+.mag-principal-titre a, .mag-carte-titre a, .mag-liste-titre a { text-decoration: none; }
+.mag-principal-titre a:hover, .mag-carte-titre a:hover, .mag-liste-titre a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+.mag-principal-chapo { font: 400 clamp(1.1rem, 1.7vw, 1.3rem)/1.55 var(--serif); color: var(--brun-texte); max-width: 40rem; margin-bottom: .8rem; }
+.mag-filet-titre { font: 800 .8125rem/1.3 var(--sans); letter-spacing: .09em; text-transform: uppercase; padding-bottom: .7rem; border-bottom: 2px solid var(--chocolat); }
+.mag-recents ol { margin: 0; padding: 0; }
+.mag-recents li { padding: 1.1rem 0; border-bottom: 1px solid var(--sable); }
+.mag-liste-titre { font: 400 1.3rem/1.2 var(--titre); margin: .35rem 0 .35rem; }
 
-.parutions { max-width: var(--page); margin: 4.5rem auto 0; padding: 0 var(--goutiere); }
-.parutions h2 { font: 400 clamp(1.9rem, 3.6vw, 2.6rem)/1.08 var(--titre); margin-bottom: 1.6rem; }
+/* Sections par rubrique */
+.mag-section { max-width: var(--page); margin: 4rem auto 0; padding: 0 var(--goutiere); }
+.mag-section-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 1.5rem; padding-top: .9rem; border-top: 2px solid var(--chocolat); margin-bottom: 1.5rem; }
+.mag-section-tete h2 { font: 400 clamp(1.7rem, 3vw, 2.2rem)/1.1 var(--titre); }
+.mag-grille { display: grid; gap: 2rem 1.75rem; }
+@media (min-width: 40rem) { .mag-grille { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64rem) { .mag-grille { grid-template-columns: repeat(3, 1fr); } }
+.mag-carte img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .5rem; margin-bottom: .9rem; }
+.mag-carte-titre { display: block; font: 400 1.4rem/1.18 var(--titre); margin: .4rem 0 .45rem; }
+.mag-chapo { color: var(--brun-texte); font-size: .97rem; margin-bottom: .5rem; }
+.mag-recettes .recette-carte img { border-radius: .5rem; }
+@media (min-width: 64rem) { .mag-recettes { grid-template-columns: repeat(4, 1fr); } }
 
-/* La lettre du dimanche : le même encart beurre que l'app */
-.lettre { max-width: calc(var(--page) - 2 * var(--goutiere)); margin: 5rem auto 0; display: grid; grid-template-columns: 5rem 1fr; gap: 1.25rem; align-items: center; padding: 1.6rem; background: var(--beurre); border-radius: 1.6rem; }
-@media (max-width: 78rem) { .lettre { margin-left: var(--goutiere); margin-right: var(--goutiere); } }
-@media (min-width: 48rem) { .lettre { grid-template-columns: 8rem 1fr; padding: 2rem 2.5rem; gap: 2rem; } }
-.lettre h2 { font: 400 clamp(1.6rem, 3vw, 2.2rem)/1.1 var(--titre); margin-bottom: .4rem; }
-.lettre p { margin-bottom: 1rem; max-width: 34rem; font-weight: 500; }
-.lettre .bouton { background: var(--chocolat); }
-.lettre .bouton:hover { background: var(--lavande-encre); }
-@media (max-width: 29.99rem) { .lettre { grid-template-columns: 1fr; } .lettre img { width: 4.5rem; } }
+/* Méthode et lettre : sobres, sur filets */
+.mag-methode { max-width: var(--page); margin: 4.5rem auto 0; padding: 0 var(--goutiere); }
+.mag-methode ul { display: grid; gap: 1.4rem; margin-top: 1.3rem; }
+@media (min-width: 48rem) { .mag-methode ul { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+.mag-methode li { color: var(--brun-texte); }
+.mag-methode b { display: block; font: 400 1.3rem/1.2 var(--titre); color: var(--chocolat); margin-bottom: .3rem; }
+.mag-lettre { max-width: calc(var(--page) - 2 * var(--goutiere)); margin: 4.5rem auto 0; display: grid; gap: 1.2rem; align-items: center; padding: 2rem 0; border-block: 2px solid var(--chocolat); }
+@media (max-width: 78rem) { .mag-lettre { margin-left: var(--goutiere); margin-right: var(--goutiere); } }
+@media (min-width: 48rem) { .mag-lettre { grid-template-columns: 1fr auto; gap: 3rem; } }
+.mag-lettre h2 { font: 400 clamp(1.7rem, 3vw, 2.3rem)/1.1 var(--titre); margin-bottom: .3rem; }
+.mag-lettre p { color: var(--brun-texte); max-width: 34rem; }
+
+/* Page de rubrique */
+.mag-rubrique-tete { max-width: var(--page); margin: 0 auto; padding: 2.2rem var(--goutiere) 0; }
+.mag-rubrique-tete h1 { font: 400 clamp(2.3rem, 5vw, 3.6rem)/1.05 var(--titre); }
+.mag-rubrique-tete p { margin-top: .6rem; font: 400 1.15rem/1.55 var(--serif); color: var(--brun-texte); max-width: 40rem; }
+.mag-section-rubrique { margin-top: 2rem; padding-top: 1.5rem; }
+.mag-section-rubrique .mag-grille { border-top: 1px solid var(--sable); padding-top: 1.5rem; }
+.mag-vide { padding: 2rem 0; border-top: 1px solid var(--sable); color: var(--brun-texte); font: 400 1.1rem/1.5 var(--serif); font-style: italic; }
+.mag-carte h2.mag-carte-titre { font-size: 1.4rem; }
+
+/* Index des rubriques de l'accueil du magazine */
+.mag-index { display: grid; gap: 1.6rem 2rem; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); }
+.mag-index-col h3 { font: 400 1.35rem/1.15 var(--titre); padding-bottom: .5rem; border-bottom: 1px solid var(--sable); margin-bottom: .6rem; }
+.mag-index-col h3 a { text-decoration: none; display: inline-flex; min-height: 2.75rem; align-items: center; }
+.mag-index-col h3 a:hover { color: var(--lavande-encre); text-decoration: underline; }
+.mag-index-col ul { display: grid; gap: .8rem; }
+.mag-index-titre { display: block; font: 600 1rem/1.35 var(--sans); }
+.mag-index-titre a { text-decoration: none; }
+.mag-index-titre a:hover { text-decoration: underline; }

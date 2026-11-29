@@ -336,6 +336,122 @@ for c in COMPARATIFS:
     (ICI / 'comparatifs' / f'madeleine-vs-{c["slug"]}.html').write_text(habiller(page_comparatif(c), 'comparatifs', '', '../'), encoding='utf-8')
 
 
+# ---------- Magazine : une page d'accueil de magazine et une page par rubrique ----------
+# Rubriques tirées de la ligne éditoriale (usine-editoriale/medias/madeleine-de-gout/ligne-editoriale.md).
+RUBRIQUES_MAG = [  # (clé, nom, page, description)
+    ('science', 'Science de l’assiette', 'magazine/science-de-l-assiette.html', 'Les études sur l’alimentation, expliquées simplement, avec ce qu’elles montrent et ce qu’elles ne disent pas.'),
+    ('nutrition', 'Nutrition', 'magazine/nutrition.html', 'Ce que l’on sait des besoins de la famille à table, sans régime ni promesse miracle.'),
+    ('saison', 'De saison', 'magazine/de-saison.html', 'Les fruits et légumes du moment, et comment les cuisiner pour toute la famille.'),
+    ('organisation', 'Organisation et budget', 'magazine/organisation-et-budget.html', 'Menus de la semaine, courses, restes et petites économies.'),
+    ('guides', 'Guides pratiques', 'guides.html', 'Des méthodes pas à pas pour les repas du quotidien.'),
+]
+NOM_RUBRIQUE = {cle: nom for cle, nom, _, _ in RUBRIQUES_MAG}
+PAGE_RUBRIQUE = {cle: page for cle, _, page, _ in RUBRIQUES_MAG}
+# Contenus du magazine. « reel » : publié ou prêt ; sinon titre d'exemple du calendrier éditorial, sans lien.
+ARTICLES = [
+    {'titre': '212 produits végétaux testés : tous contenaient des mycotoxines, sous les seuils de l’UE', 'rubrique': 'science',
+     'chapo': 'Des chercheurs ont analysé 92 substituts de viande et 120 boissons végétales. Ce que l’étude montre, et ce qu’elle ne dit pas.',
+     'lien': 'article.html', 'image': '../directions/img/vegetal-800.webp', 'l': 800, 'h': 1000, 'date': '29 novembre 2026', 'duree': '5 min de lecture', 'reel': True},
+    {'titre': 'Organiser les repas d’une famille aux goûts différents', 'rubrique': 'guides',
+     'chapo': 'Une base commune, des soirs pressés anticipés et les petits ajouts à part.',
+     'lien': 'guides/organiser-repas-famille-gouts-differents.html', 'image': '/images/plats/legumes-racines-rotis-640.webp', 'l': 640, 'h': 480, 'date': '18 novembre 2026', 'duree': '7 min de lecture', 'reel': True},
+    {'titre': 'Batch cooking d’hiver : cinq dîners préparés le dimanche', 'rubrique': 'organisation',
+     'chapo': 'Ce qui se prépare à l’avance, ce qui se conserve, et dans quel ordre s’y prendre.', 'image': '/images/plats/veloute-carottes-thym-640.webp', 'l': 640, 'h': 480, 'reel': False},
+    {'titre': 'Enfants difficiles à table : ce que disent les études', 'rubrique': 'science',
+     'chapo': 'Pourquoi certains enfants refusent les aliments nouveaux, et ce qui aide vraiment.', 'image': '/images/plats/omelette-pommes-terre-640.webp', 'l': 640, 'h': 480, 'reel': False},
+    {'titre': 'Les légumes de décembre, du marché à l’assiette', 'rubrique': 'saison',
+     'chapo': 'Choux, courges, racines : comment les choisir et les faire aimer.', 'image': '/images/plats/gratin-pates-haricots-mozzarella-640.webp', 'l': 640, 'h': 480, 'reel': False},
+    {'titre': 'Les protéines du dîner : de quoi la famille a-t-elle besoin ?', 'rubrique': 'nutrition',
+     'chapo': 'Repères officiels, sources végétales et animales, et quantités dans l’assiette.', 'image': '/images/plats/hachis-parmentier-640.webp', 'l': 640, 'h': 480, 'reel': False},
+]
+
+
+def rubriques_nav(actuelle: str | None, r: str = '') -> str:
+    liens = ''
+    for cle, nom, page, _ in RUBRIQUES_MAG:
+        liens += f'<a href="{r}{page}"' + (' aria-current="page"' if actuelle == cle else '') + f'>{nom}</a>'
+    return f'<nav class="mag-rubriques" aria-label="Rubriques du magazine">{liens}</nav>'
+
+
+def manchette(r: str = '', titre_niveau: str = 'p') -> str:
+    return (f'<div class="mag-manchette"><{titre_niveau} class="mag-titre"><a href="{r}magazine.html">Le magazine</a></{titre_niveau}>'
+            '<p class="mag-devise">Alimentation, cuisine et science, avec leurs sources</p>'
+            '<p class="mag-date">Samedi 29 novembre 2026</p></div>')
+
+
+def titre_article(a: dict, r: str, balise: str = 'span', classe: str = 'mag-carte-titre') -> str:
+    t = escape(a['titre'])
+    return f'<{balise} class="{classe}">' + (f'<a href="{r}{a["lien"]}">{t}</a>' if a['reel'] else t) + f'</{balise}>'
+
+
+def carte_article(a: dict, r: str = '', titre: str = 'h3') -> str:
+    image = f'<img src="{a["image"] if a["image"].startswith("/") else r + a["image"]}" width="{a["l"]}" height="{a["h"]}" alt="" loading="lazy">'
+    meta = f'<p class="mag-meta">{a["date"]} · {a["duree"]}</p>' if a['reel'] else '<p class="mag-meta mag-exemple">Titre d’exemple</p>'
+    return (f'<article class="mag-carte">{image}<p class="kicker">{NOM_RUBRIQUE[a["rubrique"]]}</p>'
+            f'{titre_article(a, r, titre)}<p class="mag-chapo">{escape(a["chapo"])}</p>{meta}</article>')
+
+
+def page_magazine() -> str:
+    une = ARTICLES[0]
+    autres = ARTICLES[1:]
+    liste = ''.join(f'<li><p class="kicker">{NOM_RUBRIQUE[a["rubrique"]]}</p>{titre_article(a, "", "h3", "mag-liste-titre")}'
+                    + (f'<p class="mag-meta">{a["date"]}</p>' if a['reel'] else '<p class="mag-meta mag-exemple">Titre d’exemple</p>') + '</li>' for a in autres[:4])
+    recettes = ''.join(carte(x) for x in RECETTES[:4])
+    # Index des rubriques : chaque rubrique, ses titres (hors article à la une) et le lien vers sa page.
+    colonnes = ''
+    for cle, nom_r, page_r, _ in RUBRIQUES_MAG:
+        items = [x for x in ARTICLES[1:] if x['rubrique'] == cle]
+        titres = ''.join(f'<li>{titre_article(x, "", "span", "mag-index-titre")}' + ('' if x['reel'] else '<span class="mag-meta mag-exemple">Titre d’exemple</span>') + '</li>' for x in items)
+        colonnes += (f'<div class="mag-index-col"><h3><a href="{page_r}">{nom_r}</a></h3>'
+                     + (f'<ul role="list">{titres}</ul>' if titres else '<p class="mag-meta">Premiers articles en préparation.</p>') + '</div>')
+    sections = (f'<section class="mag-section" aria-labelledby="s-rubriques"><div class="mag-section-tete"><h2 id="s-rubriques">Les rubriques</h2></div>'
+                f'<div class="mag-index">{colonnes}</div></section>')
+    return gabarit('Maquette v2 : le magazine', 'Maquette v2 · le magazine. L’étude et le guide sont réels ; les autres titres sont des exemples du calendrier éditorial, sans lien.', f"""  <div class="mag-tete">
+    {manchette('', 'h1')}
+    {rubriques_nav(None)}
+  </div>
+  <div class="mag-une">
+    <article class="mag-principal" aria-labelledby="une-titre">
+      <a class="mag-principal-image" href="{une['lien']}" tabindex="-1" aria-hidden="true"><img src="{une['image']}" srcset="../directions/img/vegetal-800.webp 800w, ../directions/img/vegetal-1088.webp 1088w" sizes="(min-width: 64rem) 46rem, 100vw" width="{une['l']}" height="{une['h']}" alt="" fetchpriority="high"></a>
+      <p class="kicker">{NOM_RUBRIQUE[une['rubrique']]}</p>
+      <h2 id="une-titre" class="mag-principal-titre"><a href="{une['lien']}">{escape(une['titre'])}</a></h2>
+      <p class="mag-principal-chapo">{escape(une['chapo'])}</p>
+      <p class="mag-meta">Par la rédaction · {une['date']} · {une['duree']} · Illustration générée par IA</p>
+    </article>
+    <aside class="mag-recents" aria-labelledby="recents-titre">
+      <h2 id="recents-titre" class="mag-filet-titre">Dernières parutions</h2>
+      <ol role="list">{liste}</ol>
+    </aside>
+  </div>
+  {sections}
+  <section class="mag-section" aria-labelledby="s-recettes"><div class="mag-section-tete"><h2 id="s-recettes">Au menu cette semaine</h2><a class="lien-fleche" href="recettes.html">Toutes les recettes</a></div>
+    <ul role="list" class="recettes-grille mag-recettes">{recettes}</ul></section>
+  <section class="mag-methode" aria-labelledby="methode-titre">
+    <h2 id="methode-titre" class="mag-filet-titre">Notre méthode</h2>
+    <ul role="list">
+      <li><b>Des sources citées</b>Chaque affirmation vérifiable renvoie à sa source, en bas de l’article.</li>
+      <li><b>Une vérification phrase par phrase</b>Les textes sont préparés avec l’aide d’outils d’IA, puis vérifiés et relus avant publication.</li>
+      <li><b>Ni publicité ni promesse santé</b>Pas d’aliment miracle ni de régime : des repères, et ce que les études ne disent pas.</li>
+    </ul>
+  </section>
+  <section class="mag-lettre" aria-labelledby="lettre-titre">
+    <div><h2 id="lettre-titre">La lettre du dimanche</h2><p>Une étude expliquée, une idée de menu et une recette, chaque dimanche. Sans publicité.</p></div>
+    <a class="bouton" href="mailto:paul@madeleine-de-gout.com?subject=Inscription%20%C3%A0%20la%20lettre">S’inscrire par e-mail</a>
+  </section>""", ['magazine.css'])
+
+
+def page_rubrique(cle: str, nom: str, page: str, description: str) -> str:
+    items = [a for a in ARTICLES if a['rubrique'] == cle]
+    liste = (f'<div class="mag-grille">{"".join(carte_article(a, "../", "h2") for a in items)}</div>' if items else
+             '<p class="mag-vide">Les premiers articles de cette rubrique sont en préparation.</p>')
+    return gabarit(f'{nom} — le magazine, maquette v2', 'Maquette v2 · page de rubrique du magazine. Les titres sans lien sont des exemples du calendrier éditorial.', f"""  <div class="mag-tete">
+    {manchette('../')}
+    {rubriques_nav(cle, '../')}
+  </div>
+  <header class="mag-rubrique-tete"><h1>{nom}</h1><p>{description}</p></header>
+  <section class="mag-section mag-section-rubrique" aria-label="Articles">{liste}</section>""", ['magazine.css'], '../')
+
+
 # Pages de contenu reprises telles quelles du site actuel (le texte ne change pas),
 # placées dans l'habillage de la maquette. Fil d'Ariane recréé, scripts retirés.
 RACINE = ICI.parents[2]
@@ -358,9 +474,20 @@ for source, dest, titre, rubrique, fil in IMPORTS:
     contenu = re.sub(r'href="(?!/|#|https?:|mailto:)([^"]+)"', lambda m: f'href="{dossier}{m.group(1)}"', contenu)
     ariane = ''.join(f'<a href="{r}{lien}">{texte}</a>' for texte, lien in [('Accueil', 'index.html'), *fil])
     corps = f'<div class="texte-page"><nav class="ariane" aria-label="Fil d’Ariane">{ariane}</nav>{contenu}</div>'
+    if dest == 'guides.html':
+        corps = f'<div class="mag-tete">{manchette()}{rubriques_nav("guides")}</div>' + corps
     bandeau = f'Maquette v2 · texte de /{source.removesuffix("index.html")} repris sans changement, dans le nouvel habillage.'
     (ICI / dest).parent.mkdir(exist_ok=True)
-    (ICI / dest).write_text(habiller(gabarit(f'{titre} — maquette v2', bandeau, corps, ['texte.css'], r), rubrique, '', r), encoding='utf-8')
+    feuilles = ['texte.css', 'magazine.css'] if dest == 'guides.html' else ['texte.css']
+    (ICI / dest).write_text(habiller(gabarit(f'{titre} — maquette v2', bandeau, corps, feuilles, r), rubrique, '', r), encoding='utf-8')
+
+(ICI / 'magazine').mkdir(exist_ok=True)
+(ICI / 'magazine.html').write_text(page_magazine(), encoding='utf-8')
+for cle, nom_rub, chemin_page, description in RUBRIQUES_MAG:
+    if chemin_page.startswith('magazine/'):
+        (ICI / chemin_page).write_text(habiller(page_rubrique(cle, nom_rub, chemin_page, description), 'magazine', '', '../'), encoding='utf-8')
+
+
 
 (ICI / 'recettes').mkdir(exist_ok=True)
 for r in RECETTES:
@@ -379,6 +506,8 @@ for nom_page, rubrique in RUBRIQUE.items():
         html = cartes(html, RECETTES[:6])
     elif nom_page == 'recettes.html':
         html = cartes(html, RECETTES)
+    vitrine = '<div class="mag-grille">' + ''.join(carte_article(x) for x in ARTICLES[:3]) + '</div>'
+    html = re.sub(r'<!-- vitrine:debut -->.*?<!-- vitrine:fin -->', lambda m: f'<!-- vitrine:debut -->{vitrine}<!-- vitrine:fin -->', html, flags=re.S)
     html = re.sub(r'<!-- comparer:debut -->.*?<!-- comparer:fin -->', lambda m: f'<!-- comparer:debut -->{bloc_comparer()}<!-- comparer:fin -->', html, flags=re.S)
     chemin.write_text(habiller(html, rubrique, nom_page), encoding='utf-8')
 print(f'{len(RECETTES)} fiches recettes, {len(COMPARATIFS)} comparatifs, {len(IMPORTS)} pages reprises, {len(RUBRIQUE)} pages habillées')

@@ -154,3 +154,16 @@ La maquette v2 (`docs/refonte/maquettes-v2/`) en tire les conséquences :
 - **Plus d'ancres dans le menu.** « Recettes », « Fonctionnalités » et « Questions » faisaient défiler l'accueil ; ce sont maintenant des pages : `recettes.html` (tout le catalogue de la maquette), `fonctionnalites.html` (comment ça marche, captures, « Et aussi »), `questions.html`. L'en-tête garde trois liens, Recettes, Fonctionnalités et Magazine ; Questions est dans le pied de page et au bas des pages de l'app.
 - L'accueil garde l'essentiel (premier écran, recettes, comment ça marche) et ajoute une vitrine de trois articles du magazine pour passer d'un univers à l'autre.
 - En-tête et pied sont écrits par `maquettes-v2/construire.py` dans toutes les pages, pour qu'ils restent identiques.
+
+### Quatrième retour, 29 novembre 2026 : le magazine doit faire professionnel
+
+- Les rubriques en pastilles arrondies (« À la une », « Science de l'assiette »…) ressemblaient à des filtres d'application et menaient à des liens vides.
+- Nouvelle page sur le modèle de NYT Cooking et Serious Eats :
+  - une manchette (« Le magazine », devise, date) sur un filet ;
+  - les rubriques en petites capitales sur un filet, chacune vers sa vraie page ;
+  - l'article à la une à côté de la colonne « Dernières parutions » ;
+  - un index des rubriques, une sélection de recettes, « Notre méthode » et la lettre, sur filets.
+- La rubrique est la seule couleur forte : étiquette caramel en petites capitales, plus de pastille.
+- Rubriques tirées de la ligne éditoriale : Science de l'assiette, Nutrition, De saison, Organisation et budget, Guides pratiques. Chacune a sa page (`maquettes-v2/magazine/*.html`, et `guides.html`).
+- Contenus réels : l'étude et le guide. Les autres titres sont des exemples du calendrier éditorial, marqués « Titre d'exemple » et sans lien.
+- Tout est généré par `construire.py` (liste `ARTICLES`), comme le moteur éditorial le fera.
