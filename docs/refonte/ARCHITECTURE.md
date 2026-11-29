@@ -11,48 +11,59 @@
    - Ni connexion réseau, ni formulaire envoyé ailleurs : la CSP reste telle quelle.
    - La lettre d'information demande une décision (voir plus bas).
 
-## Navigation (révisée le 29 novembre 2026, après les retours sur les trois directions)
+## Navigation et ergonomie (révisée le 29 novembre 2026, troisième retour)
 
-**L'accueil présente l'application, et seulement elle.** Le magazine vit sur sa propre page, `/magazine/`, avec sa propre une, ses rubriques et sa lettre. Dans l'accueil, il n'apparaît que dans le menu et le pied de page.
+### La méthode
 
-Sur l'accueil et les pages de l'app :
+La navigation part de ce que viennent faire les visiteurs, pas de la liste des pages. Elle suit les conventions des sites web, pour que personne n'ait à apprendre le site (heuristiques de Nielsen, en particulier « cohérence et standards » et « reconnaître plutôt que se souvenir »).
+
+**1. Les visiteurs et ce qu'ils cherchent**
+
+| Visiteur | Arrive par | Veut | Page qui répond |
+|---|---|---|---|
+| Parent qui cherche une app de menus | recherche « appli menus semaine », WhatsApp | comprendre ce que fait l'app, puis l'installer | Accueil, L'application, Télécharger |
+| Personne qui hésite avec un autre service | recherche « Jow ou… », « alternative HelloFresh », assistant IA | comparer honnêtement | **Comparatifs** |
+| Personne qui cherche quoi cuisiner | recherche d'une recette | voir une recette complète | Recettes |
+| Lecteur curieux de nutrition ou d'une étude | recherche d'actualité, réseau social | un article sourcé | Magazine |
+
+Les comparatifs sont la page la plus proche de la décision d'installer, et celle que citent les moteurs de recherche et les assistants IA quand on leur demande « quelle application de menus choisir ». Ils ont donc leur place dans le menu principal, pas seulement dans le pied de page.
+
+**2. Le menu reprend ce parcours, dans l'ordre**
 
 ```
-Logo   Fonctionnalités   Comment ça marche   Questions  |  Le magazine   [Télécharger l'app]
+Logo     L'application   Recettes   Comparatifs   Magazine     [Télécharger l'app]
 ```
 
-Sur le magazine :
+**3. Les règles appliquées**
 
-```
-Logo | Le magazine        L'application   Le magazine   Recettes   À propos   [Télécharger l'app]
-Science de l'assiette | Nutrition | Cuisine et techniques | Guides pratiques | Comparatifs | Rechercher
-```
+- **Mêmes en-tête et pied partout**, magazine compris : on ne doit jamais avoir l'impression de changer de site.
+- **Tous les liens du menu ont le même style.** Le lien de la page en cours est souligné en lavande (`aria-current`).
+- **Un seul bouton plein dans l'en-tête** : « Télécharger l'app », l'action principale du site.
+- **Chaque lien du menu ouvre une vraie page**, jamais une ancre dans la page.
+- **Pas de menu déroulant.** Les quatre liens restent visibles sur mobile, sur une ligne à partir de 360 px et sur deux lignes en dessous.
+- **Le logo ramène à l'accueil**, et un fil d'Ariane (Accueil / Recettes, Accueil / Comparatifs) apparaît sur les pages de détail.
+- **Le pied de page sert de plan du site** : l'application (fonctionnalités, recettes, comparatifs, questions, télécharger), le magazine, et Madeleine de Goût (à propos, mentions légales, confidentialité, contact).
+- **Des liens d'un univers à l'autre** :
+  - l'accueil mène aux recettes, aux comparatifs et au magazine ;
+  - chaque fiche recette et chaque comparatif mène au téléchargement ;
+  - les articles mènent à l'app par un encart discret.
+- **Une seule place par type de contenu.** Les comparatifs ne sont plus une rubrique du magazine ; les guides pratiques en restent une.
 
-- **Sur mobile** :
-  - le logo, le bouton « Télécharger l'app » et « Menu », un élément `<details>` qui fonctionne sans JavaScript ;
-  - le bouton de l'app reste toujours visible, y compris dans le magazine.
-- **Univers app** (accueil, fonctionnalités, téléchargement) :
-  - le langage visuel de l'application ;
-  - Nunito, la mascotte, les captures réelles et les boutons Android et iPhone.
-- **Univers magazine** :
-  - Fraunces, les filets et les figures légendées ;
-  - la même palette et le même logo.
-
-Maquettes : `docs/refonte/maquettes-v2/index.html` (l'accueil de l'app) et `magazine.html` (le magazine).
+Maquettes : `docs/refonte/maquettes-v2/`. L'en-tête et le pied sont écrits dans chaque page par `construire.py`.
 
 ## Plan des URL
 
 | Page | URL | Statut |
 |---|---|---|
 | Accueil = présentation complète de l'application | `/` | **existe**, refondue |
-| L'application | `/` | l'accueil **est** la page de l'app ; pas de `/application/` séparée |
-| Fonctionnalités | `/application/fonctionnalites/` | nouvelle, une section par fonction ; plus tard une page par fonction : `/application/liste-de-courses/`, `/application/demande-a-madeleine/`… |
+| L'application | `/application/` | nouvelle : comment ça marche, les fonctions avec captures ; plus tard une page par fonction : `/application/liste-de-courses/`, `/application/demande-a-madeleine/`… |
+| Questions | `/application/questions/` | nouvelle : la FAQ de l'app |
 | Télécharger | `/telecharger.html` | **existe, URL figée** (partagée sur WhatsApp) |
 | Le magazine | `/magazine/` | nouvelle : à la une, dernières parutions, rubriques, lettre |
 | Rubrique | `/magazine/<rubrique>/` | nouvelle, par exemple `/magazine/science-de-l-assiette/` |
 | Article | `/magazine/<slug>/` | nouveau gabarit : URL **sans** la rubrique |
 | Guides pratiques | `/guides/` et `/guides/<slug>/` | **existent, URL conservées** ; deviennent la rubrique « Guides pratiques » du magazine, au gabarit « guide » |
-| Comparatifs | `/comparatifs/…` | **existent, URL conservées** ; rubrique du magazine, gabarit inchangé sur le fond |
+| Comparatifs | `/comparatifs/…` | **existent, URL conservées** ; entrée du menu principal (plus une rubrique du magazine), même contenu, nouvel habillage |
 | Méthode des comparatifs | `/comparatifs/methode/` | **existe** |
 | Recettes | `/recettes/` et `/recettes/<slug>/` | nouvelles (gabarit recette, données `Recipe`) |
 | Recherche | `/magazine/recherche/` | nouvelle (index statique, voir plus bas) |
