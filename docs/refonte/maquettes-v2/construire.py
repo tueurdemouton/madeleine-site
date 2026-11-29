@@ -75,7 +75,7 @@ NAV = [('application.html', 'L’application', 'application'), ('recettes.html',
 # Rubrique de chaque page : le lien correspondant de l'en-tête est marqué.
 RUBRIQUE = {'index.html': None, 'application.html': 'application', 'recettes.html': 'recettes',
             'questions.html': 'application', 'comparatifs.html': 'comparatifs',
-            'magazine.html': 'magazine', 'article.html': 'magazine'}
+            'magazine.html': 'magazine', 'article.html': 'magazine', 'telecharger.html': None}
 
 
 def tete(rubrique, page: str, r: str = '') -> str:
@@ -100,15 +100,34 @@ def pied(r: str = '') -> str:
             '</div></footer>')
 
 
+# Pages du site actuel qui ont leur version dans la maquette : la maquette ne renvoie jamais vers l'ancien habillage.
+CORRESPONDANCES = {'/': 'index.html', '/telecharger.html': 'telecharger.html', '/confidentialite.html': 'confidentialite.html',
+                   '/comparatifs/': 'comparatifs.html', '/comparatifs/methode/': 'comparatifs/methode.html',
+                   '/guides/': 'guides.html', '/guides/organiser-repas-famille-gouts-differents/': 'guides/organiser-repas-famille-gouts-differents.html'}
+
+
+def relier(html: str, r: str = '') -> str:
+    def remplacer(m):
+        chemin, _, ancre = m.group(1).partition('#')
+        if chemin in CORRESPONDANCES:
+            cible = CORRESPONDANCES[chemin]
+        elif re.fullmatch(r'/comparatifs/madeleine-vs-[a-z-]+/', chemin):
+            cible = 'comparatifs/' + chemin.strip('/').split('/')[1] + '.html'
+        else:
+            return m.group(0)
+        return f'href="{r}{cible}' + (f'#{ancre}' if ancre else '') + '"'
+    return re.sub(r'href="(/[^"]*)"', remplacer, html)
+
+
 def typographie(html: str) -> str:
     """Espace insécable avant ? ! : ; dans le texte (jamais dans les balises ni les attributs)."""
     return re.sub(r'>([^<]+)<', lambda m: '>' + re.sub(r' ([?!:;])', '\u00a0\\1', m.group(1)) + '<', html)
 
 
 def habiller(html: str, rubrique, page: str, r: str = '') -> str:
-    html = typographie(html)
     html = re.sub(r'<!-- tete -->.*?<!-- /tete -->', lambda m: f'<!-- tete -->{tete(rubrique, page, r)}<!-- /tete -->', html, flags=re.S)
-    return re.sub(r'<!-- pied -->.*?<!-- /pied -->', lambda m: f'<!-- pied -->{pied(r)}<!-- /pied -->', html, flags=re.S)
+    html = re.sub(r'<!-- pied -->.*?<!-- /pied -->', lambda m: f'<!-- pied -->{pied(r)}<!-- /pied -->', html, flags=re.S)
+    return relier(typographie(html), r)
 
 
 def carte(r: dict, prefixe: str = 'recettes/') -> str:
@@ -317,6 +336,32 @@ for c in COMPARATIFS:
     (ICI / 'comparatifs' / f'madeleine-vs-{c["slug"]}.html').write_text(habiller(page_comparatif(c), 'comparatifs', '', '../'), encoding='utf-8')
 
 
+# Pages de contenu reprises telles quelles du site actuel (le texte ne change pas),
+# placées dans l'habillage de la maquette. Fil d'Ariane recréé, scripts retirés.
+RACINE = ICI.parents[2]
+IMPORTS = [  # (source, destination, titre, rubrique, fil d'Ariane [(texte, lien)])
+    ('confidentialite.html', 'confidentialite.html', 'Politique de confidentialité', None, []),
+    ('comparatifs/methode/index.html', 'comparatifs/methode.html', 'Notre méthode de comparaison', 'comparatifs', [('Comparatifs', 'comparatifs.html')]),
+    ('guides/index.html', 'guides.html', 'Guides pratiques', 'magazine', [('Magazine', 'magazine.html')]),
+    ('guides/organiser-repas-famille-gouts-differents/index.html', 'guides/organiser-repas-famille-gouts-differents.html',
+     'Organiser les repas d’une famille aux goûts différents', 'magazine', [('Magazine', 'magazine.html'), ('Guides pratiques', 'guides.html')]),
+]
+for source, dest, titre, rubrique, fil in IMPORTS:
+    r = '../' * dest.count('/')
+    brut = (RACINE / source).read_text(encoding='utf-8')
+    contenu = re.search(r'<main[^>]*>(.*)</main>', brut, re.S).group(1)
+    contenu = re.sub(r'<nav class="breadcrumbs".*?</nav>', '', contenu, flags=re.S)
+    contenu = re.sub(r'<script.*?</script>', '', contenu, flags=re.S)
+    contenu = contenu.replace('src="images/', 'src="/images/').replace('srcset="images/', 'srcset="/images/')
+    # Liens relatifs du site actuel (par exemple le PDF du guide) : adresse absolue vers le fichier réel
+    dossier = '/' + source.removesuffix('index.html')
+    contenu = re.sub(r'href="(?!/|#|https?:|mailto:)([^"]+)"', lambda m: f'href="{dossier}{m.group(1)}"', contenu)
+    ariane = ''.join(f'<a href="{r}{lien}">{texte}</a>' for texte, lien in [('Accueil', 'index.html'), *fil])
+    corps = f'<div class="texte-page"><nav class="ariane" aria-label="Fil d’Ariane">{ariane}</nav>{contenu}</div>'
+    bandeau = f'Maquette v2 · texte de /{source.removesuffix("index.html")} repris sans changement, dans le nouvel habillage.'
+    (ICI / dest).parent.mkdir(exist_ok=True)
+    (ICI / dest).write_text(habiller(gabarit(f'{titre} — maquette v2', bandeau, corps, ['texte.css'], r), rubrique, '', r), encoding='utf-8')
+
 (ICI / 'recettes').mkdir(exist_ok=True)
 for r in RECETTES:
     (ICI / 'recettes' / f'{r["image"]}.html').write_text(habiller(page(r), 'recettes', '', '../'), encoding='utf-8')
@@ -336,4 +381,4 @@ for nom_page, rubrique in RUBRIQUE.items():
         html = cartes(html, RECETTES)
     html = re.sub(r'<!-- comparer:debut -->.*?<!-- comparer:fin -->', lambda m: f'<!-- comparer:debut -->{bloc_comparer()}<!-- comparer:fin -->', html, flags=re.S)
     chemin.write_text(habiller(html, rubrique, nom_page), encoding='utf-8')
-print(f'{len(RECETTES)} fiches recettes, {len(COMPARATIFS)} comparatifs, {len(RUBRIQUE)} pages habillées')
+print(f'{len(RECETTES)} fiches recettes, {len(COMPARATIFS)} comparatifs, {len(IMPORTS)} pages reprises, {len(RUBRIQUE)} pages habillées')

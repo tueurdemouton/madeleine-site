@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maquette v2 : télécharger l’application</title>
+  <link rel="stylesheet" href="../directions/commun.css">
+  <link rel="stylesheet" href="polices-v2.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="telecharger.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<p class="maquette-bandeau">Maquette v2 · page Télécharger, mêmes textes et mêmes liens que /telecharger.html (adresse inchangée à la mise en ligne). Les boutons sont réels.</p>
+<!-- tete --><header class="tete"><div class="tete-int">
+  <a class="logo" href="index.html"><img src="/images/logo.webp" alt="Madeleine de Goût, accueil" width="738" height="160"></a>
+  <nav class="nav" aria-label="Navigation principale"><a href="application.html">L’application</a><a href="recettes.html">Recettes</a><a href="comparatifs.html">Comparatifs</a><a href="magazine.html">Magazine</a></nav>
+  <a class="bouton bouton-petit" href="telecharger.html">Télécharger l’app</a>
+</div></header><!-- /tete -->
+<main id="contenu">
+  <header class="page-tete telecharger-tete">
+    <span class="surtitre">Bienvenue dans la cuisine.</span>
+    <h1>Votre semaine commence ici.</h1>
+    <p>La bêta pour Android et iPhone, expliquée en quelques étapes. Merci de participer à l’aventure Madeleine.</p>
+  </header>
+
+  <div class="installations">
+    <section id="android" class="installation" aria-labelledby="android-titre">
+      <div class="plateforme"><span class="plateforme-logo"><img src="/images/android.svg" alt="" width="36" height="32"></span><div><p class="plateforme-version">Bêta · version 1.2.0</p><h2 id="android-titre">Sur Android</h2></div></div>
+      <p>Installez directement l’application sur votre téléphone.</p>
+      <a class="bouton bouton-large" href="/madeleine-de-gout.apk" download="madeleine-de-gout.apk">Télécharger pour Android</a>
+      <p class="petite-note">Fichier APK · environ 73 Mo</p>
+      <ol class="installation-etapes">
+        <li><b>Téléchargez le fichier.</b> Si le navigateur demande une confirmation, vérifiez que vous êtes sur <span class="domaine">madeleine-de-gout.com</span>, puis confirmez le téléchargement.</li>
+        <li><b>Ouvrez le téléchargement.</b> Retrouvez-le dans la notification ou dans Fichiers → Téléchargements.</li>
+        <li><b>Autorisez l’installation si nécessaire.</b> Android peut demander d’autoriser votre navigateur à installer cette application. Validez uniquement si vous souhaitez installer la bêta.</li>
+        <li><b>Installez, puis ouvrez Madeleine.</b> Choisissez « Commencer » pour créer votre compte ou « Se connecter » si vous en avez déjà un.</li>
+      </ol>
+      <details><summary>Comment mettre l’application à jour ?</summary><p>Revenez sur cette page et installez la nouvelle version par-dessus l’ancienne, sans désinstaller Madeleine.</p></details>
+    </section>
+
+    <section id="iphone" class="installation" aria-labelledby="iphone-titre">
+      <div class="plateforme"><span class="plateforme-logo plateforme-apple"><img src="/images/apple.svg" alt="" width="28" height="34"></span><div><p class="plateforme-version">Bêta · avec TestFlight</p><h2 id="iphone-titre">Sur iPhone</h2></div></div>
+      <p>Apple utilise TestFlight pour installer les applications en cours de test. L’installation de TestFlight n’est nécessaire qu’une fois.</p>
+      <p class="ouvert"><b>La bêta iPhone est ouverte.</b> Installez TestFlight, puis rejoignez la bêta Madeleine en deux gestes.</p>
+      <div class="boutons-ios">
+        <a class="bouton bouton-large bouton-contour" href="https://apps.apple.com/fr/app/testflight/id899247664" rel="noreferrer noopener">1. Installer TestFlight</a>
+        <a class="bouton bouton-large" href="https://testflight.apple.com/join/WRTVBuNv" rel="noreferrer noopener">2. Rejoindre la bêta Madeleine</a>
+      </div>
+      <p class="petite-note">Vous avez déjà TestFlight ? Passez directement à l’étape 2.</p>
+      <ol class="installation-etapes">
+        <li><b>Installez TestFlight depuis l’App Store.</b> C’est l’application de test d’Apple.</li>
+        <li><b>Revenez ici et ouvrez le lien de la bêta.</b> Dans TestFlight, touchez « Accepter », puis « Installer » lorsque la version est disponible.</li>
+        <li><b>Ouvrez Madeleine.</b> Créez votre propre compte ou connectez-vous. Vous pourrez ensuite ouvrir l’application depuis son icône habituelle.</li>
+      </ol>
+      <details><summary>Et les prochaines mises à jour ?</summary><p>TestFlight vous préviendra quand une nouvelle version sera disponible. Vous pouvez activer les mises à jour automatiques dans TestFlight.</p></details>
+    </section>
+  </div>
+
+  <section class="partage-app" aria-labelledby="partage-titre">
+    <img src="../directions/img/mascotte-detouree.webp" width="456" height="608" alt="" loading="lazy">
+    <div>
+      <h2 id="partage-titre">La cuisine, ça se partage.</h2>
+      <p>Envoyez ce même lien à vos proches : chacun choisit la version adaptée à son téléphone.</p>
+      <p class="lien-a-partager">madeleine-de-gout.com/telecharger.html</p>
+      <p class="petite-note">Sur le site, un bouton « Copier le lien » s’ajoute ici quand le navigateur le permet.</p>
+    </div>
+  </section>
+
+  <section class="questions aide-installation" aria-labelledby="aide-titre">
+    <h2 id="aide-titre">Un petit coup de main ?</h2>
+    <details><summary>Le lien s’ouvre mal depuis WhatsApp</summary><p>Utilisez le menu de la page pour ouvrir le lien dans Safari sur iPhone, ou dans votre navigateur habituel sur Android. Vous pouvez aussi copier le lien affiché ci-dessus et le coller dans ce navigateur.</p></details>
+    <details><summary>Je n’arrive pas à rejoindre la bêta sur iPhone</summary><p>Vérifiez que TestFlight est installé, puis rouvrez le lien « Rejoindre la bêta Madeleine » depuis Safari. L’app nécessite iOS 18.2 ou une version ultérieure.</p></details>
+    <p class="aide-contact">Pour signaler un souci, écrivez à <a href="mailto:paul@madeleine-de-gout.com">paul@madeleine-de-gout.com</a>. Indiquez votre téléphone et ce qui se passe à l’écran, sans envoyer de mot de passe.</p>
+  </section>
+</main>
+<!-- pied --><footer class="pied"><div class="pied-int">
+  <div class="pied-marque"><img src="/images/logo.webp" alt="Madeleine de Goût" width="738" height="160" loading="lazy"><p>L’application qui prépare les dîners de la semaine de toute la famille, et un magazine sur l’alimentation qui cite ses sources.</p></div>
+  <nav aria-label="L’application"><p class="pied-titre">L’application</p><a href="application.html">Fonctionnalités</a><a href="recettes.html">Recettes</a><a href="comparatifs.html">Comparatifs</a><a href="questions.html">Questions</a><a href="telecharger.html">Télécharger</a></nav>
+  <nav aria-label="Le magazine"><p class="pied-titre">Le magazine</p><a href="magazine.html">Dernières parutions</a><a href="guides.html">Guides pratiques</a><a href="#">Notre méthode éditoriale</a><a href="comparatifs/methode.html">Méthode des comparatifs</a></nav>
+  <nav aria-label="Madeleine de Goût"><p class="pied-titre">Madeleine de Goût</p><a href="#">À propos</a><a href="#">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="mailto:paul@madeleine-de-gout.com">Nous écrire</a></nav>
+</div></footer><!-- /pied -->
+</body>
+</html>

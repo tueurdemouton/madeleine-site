@@ -1,0 +1,53 @@
+/* Pages de contenu reprises du site actuel (confidentialité, méthode des comparatifs, guides) :
+   le texte ne change pas, seul l'habillage change. Styles de lecture génériques + quelques classes héritées. */
+.texte-page { max-width: 50rem; margin: 0 auto; padding: 0 var(--goutiere); }
+.texte-page .ariane { display: flex; flex-wrap: wrap; gap: .6rem; font: 600 .875rem/1.4 var(--sans); color: var(--brun-texte); padding: 1.2rem 0 1rem; }
+.texte-page .ariane a { padding: .4rem 0; }
+.texte-page .ariane a + a::before { content: "/"; margin-right: .6rem; }
+.texte-page h1 { font: 400 clamp(2.3rem, 5.5vw, 3.8rem)/1.04 var(--titre); letter-spacing: -.01em; text-wrap: balance; margin: .4rem 0 1rem; }
+.texte-page h1 span { color: var(--lavande-encre); }
+.texte-page h2 { font: 400 clamp(1.6rem, 3vw, 2.1rem)/1.12 var(--titre); margin: 2.8rem 0 .8rem; }
+.texte-page h3 { font: 400 1.35rem/1.2 var(--titre); margin: 1.8rem 0 .5rem; }
+.texte-page p, .texte-page li { font-size: 1.06rem; line-height: 1.7; }
+.texte-page p + p, .texte-page p + ul, .texte-page ul + p, .texte-page p + ol { margin-top: .9rem; }
+.texte-page ul, .texte-page ol { padding-left: 1.3rem; }
+.texte-page li + li { margin-top: .4rem; }
+.texte-page a { color: var(--lavande-encre); font-weight: 600; }
+.texte-page img { border-radius: 1.2rem; }
+.texte-page table { width: 100%; border-collapse: collapse; background: var(--blanc); border-radius: 1.2rem; overflow: hidden; font-size: .97rem; }
+.texte-page th, .texte-page td { text-align: left; vertical-align: top; padding: .8rem 1rem; border-bottom: 1px solid var(--sable); }
+.texte-page th { font: 800 .875rem/1.3 var(--sans); background: var(--lavande-voile); color: var(--lavande-encre); }
+.texte-page .tableau { overflow-x: auto; margin: 1rem 0; }
+.texte-page details { border-top: 2px solid var(--sable); }
+.texte-page details:last-of-type { border-bottom: 2px solid var(--sable); }
+.texte-page summary { cursor: pointer; padding: 1rem 0; font: 800 1.05rem/1.35 var(--sans); }
+.texte-page details p { padding-bottom: 1rem; }
+
+/* Classes héritées du site actuel */
+.texte-page .eyebrow, .texte-page .example-label, .texte-page .toc-title { font: 800 .875rem/1.3 var(--sans); color: var(--caramel-encre); }
+.texte-page .lead { font: 400 clamp(1.15rem, 1.9vw, 1.35rem)/1.55 var(--serif); color: var(--brun-texte); }
+.texte-page .article-meta, .texte-page .maj, .texte-page .small-note, .texte-page .capture-hint { font: 600 .875rem/1.5 var(--sans); color: var(--brun-texte); }
+.texte-page .article-meta { display: flex; flex-wrap: wrap; gap: .2rem .6rem; margin-top: 1rem; }
+.texte-page .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.3rem; border-radius: 999px; background: var(--lavande-encre); color: var(--blanc); font: 800 1rem/1 var(--sans); text-decoration: none; }
+.texte-page .button:hover { background: var(--chocolat); }
+.texte-page .button-secondary { background: var(--blanc); color: var(--lavande-encre); box-shadow: inset 0 0 0 2px var(--lavande-encre); }
+.texte-page .article-actions { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; margin-top: 1.4rem; }
+.texte-page .print-button, .texte-page .print-only { display: none; }
+.texte-page .article-toc, .texte-page .article-answer, .texte-page .guide-feature, .texte-page .guide-comparison-link, .texte-page .guide-app-banner, .texte-page .article-cta, .texte-page .printable-plan { margin-top: 2rem; padding: 1.4rem 1.6rem; border-radius: 1.4rem; background: var(--blanc); box-shadow: inset 0 0 0 1px var(--sable); }
+.texte-page .article-answer, .texte-page .guide-app-banner, .texte-page .article-cta { background: var(--beurre-voile); box-shadow: none; }
+.texte-page .guide-comparison-link { background: var(--lavande-voile); box-shadow: none; }
+.texte-page .article-toc ol, .texte-page .article-toc ul { margin-top: .4rem; }
+.texte-page .guide-feature { display: grid; gap: 1.4rem; align-items: center; }
+@media (min-width: 40rem) { .texte-page .guide-feature { grid-template-columns: 1fr 11rem; } }
+.texte-page .capture-preview img, .texte-page .app-figure img { max-width: 11rem; border: .4rem solid var(--chocolat); border-radius: 1.6rem; background: var(--chocolat); }
+.texte-page .app-figure { margin: 1.6rem 0; }
+.texte-page .feature-link { font: 800 1rem/1.4 var(--sans); color: var(--lavande-encre); }
+.texte-page .step-number { display: inline-grid; place-items: center; width: 2rem; height: 2rem; margin-right: .5rem; border-radius: 50%; background: var(--lavande-voile); color: var(--lavande-encre); font: 800 .9rem/1 var(--sans); vertical-align: .1em; }
+.texte-page .week-plan { list-style: none; padding: 0; display: grid; gap: .8rem; margin-top: 1rem; }
+@media (min-width: 40rem) { .texte-page .week-plan { grid-template-columns: repeat(2, 1fr); } }
+.texte-page .week-day { margin: 0; padding: .9rem 1rem; border-radius: 1rem; background: var(--creme); }
+.texte-page .week-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: .5rem; border-radius: .8rem; }
+.texte-page .day-name { font: 800 .9rem/1.3 var(--sans); }
+.texte-page .plan-tag { display: inline-block; margin-top: .3rem; padding: .3rem .6rem; border-radius: 999px; background: var(--beurre-voile); font: 700 .8125rem/1.2 var(--sans); }
+.texte-page .method-content > section + section { margin-top: 0; }
+.texte-page .guide-comparison-link a, .texte-page .article-cta a, .texte-page .quiet-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
