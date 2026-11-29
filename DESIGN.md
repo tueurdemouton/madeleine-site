@@ -9,6 +9,13 @@ Ce fichier fait référence pour toute modification visuelle du site, à la main
 
 Maquettes : `docs/refonte/directions/` ; comparaison : `docs/refonte/DIRECTIONS.md`.
 
+> **Décisions de l'utilisateur, 29 novembre 2026** (elles priment sur la suite du document) :
+> - **Police : DM Serif Display** pour les titres, **DM Serif Text** pour la lecture des articles et **DM Sans** pour le texte et l'interface. Les mêmes pour l'app et le magazine ; Fraunces et Nunito ne sont plus utilisées sur le site. Les fichiers sont dans `docs/refonte/maquettes-v2/polices/` (OFL), et iront dans `fonts/` à la mise en production.
+> - **L'accueil présente l'application**, avec des recettes réelles du catalogue cliquables (une fiche par recette). **Le magazine est une page à part** (`/magazine/`).
+> - **Pas de menu déroulant** : les liens restent visibles, et « Le magazine » est un bouton distinct dans l'en-tête.
+> - La confidentialité est une question de la FAQ, pas une section de l'accueil.
+> - Maquettes de référence : `docs/refonte/maquettes-v2/`.
+
 ## 0. Ce que le site doit faire ressentir
 
 Une **marque**, deux **univers** :

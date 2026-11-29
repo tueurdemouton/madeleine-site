@@ -1,0 +1,15 @@
+/* Police retenue le 29 novembre 2026 : DM Serif Display (titres), DM Serif Text (lecture
+   des articles) et DM Sans (texte et interface). Même famille pour l'app et le magazine.
+   Licence OFL (polices/OFL-DM.txt). */
+@font-face { font-family: "DM Serif Display"; src: url("polices/dmserifdisplay.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Serif Display"; src: url("polices/dmserifdisplay-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "DM Serif Text"; src: url("polices/dmseriftext.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Serif Text"; src: url("polices/dmseriftext-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("polices/dmsans.woff2") format("woff2"); font-weight: 100 1000; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("polices/dmsans-italique.woff2") format("woff2"); font-weight: 100 1000; font-style: italic; font-display: swap; }
+:root {
+  --titre: "DM Serif Display", Georgia, serif;
+  --serif: "DM Serif Text", Georgia, serif;
+  --sans: "DM Sans", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+body { font-weight: 450; }

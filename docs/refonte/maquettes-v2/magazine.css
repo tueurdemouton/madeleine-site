@@ -11,3 +11,14 @@
 .une-magazine .planche img { aspect-ratio: 4 / 5; object-fit: cover; }
 .lettre img { width: 5.5rem; }
 @media (min-width: 48rem) { .lettre img { width: 7rem; } }
+
+/* Police v2 : DM Serif Display pour les titres, DM Serif Text pour lire, DM Sans pour l'interface. */
+.une h1, .titre-section, .breve h3, .lettre h2, .titre-magazine, .article h1, .article-corps h2, .questions h2, .sources h2, .associes h2, .infographie caption b, .citation blockquote, .associes li > a { font-family: var(--titre) !important; font-weight: 400 !important; letter-spacing: -.005em !important; }
+.chapo, .planche figcaption { font-family: var(--serif); }
+/* Menu toujours visible, sans déroulant : seconde ligne sur mobile */
+.tete { flex-wrap: wrap; }
+.tete .nav { display: flex; flex-wrap: wrap; order: 3; flex: 1 0 100%; gap: 0 1.2rem; }
+.tete .nav a { flex: 0 0 auto; }
+.tete .bouton-petit { display: inline-flex; }
+@media (max-width: 63.99rem) { .logo { margin-right: auto; } .logo img { width: 9rem !important; } .tete { gap: .3rem 1rem; padding-bottom: .2rem; } }
+@media (min-width: 64rem) { .tete { flex-wrap: nowrap; } .tete .nav { order: 0; flex: 0 1 auto; margin-left: auto; overflow: visible; } }

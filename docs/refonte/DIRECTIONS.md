@@ -141,3 +141,9 @@ La maquette v2 (`docs/refonte/maquettes-v2/`) en tire les conséquences :
   - puis les trois promesses, « Comment ça marche » en trois étapes, les fonctions avec leurs captures réelles, « Et aussi » (les autres fonctions), la confidentialité, les questions et l'appel final.
 - **Le magazine a sa propre page** (`magazine.html`), en style éditorial. L'accueil ne le mentionne que dans le menu et le pied de page.
 - Il manque des **captures réelles en français** de plusieurs écrans : le frigo en photo, Demande à Madeleine, la fiche recette, le profil du foyer, le mode magasin et l'itinéraire. Leur emplacement est marqué dans la maquette.
+
+### Deuxième retour, 29 novembre 2026
+
+- **Police retenue : DM Serif Display et DM Sans** (avec DM Serif Text pour la lecture), la même pour l'app et le magazine.
+- **Les recettes sont sur l'accueil** (« Ce soir, on mange quoi ? ») : 6 recettes réelles du catalogue, chacune avec sa fiche complète (`maquettes-v2/recettes/<recette>.html`, générée par `generer_recettes.py` à partir de `recettes-catalogue.json`). Une fiche comprend les temps, les portions, le niveau, les ingrédients avec leurs quantités, les étapes, la conservation et l'encart « Dans l'application ».
+- **Plus de menu déroulant** : les liens sont toujours visibles, sur deux lignes sur mobile ; « Le magazine » est un bouton chocolat bien distinct.

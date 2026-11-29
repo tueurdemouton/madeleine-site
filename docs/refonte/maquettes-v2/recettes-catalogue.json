@@ -1,0 +1,1885 @@
+{
+ "extrait_le": "2026-11-29",
+ "depot": "Meal-App",
+ "dossier": "data/recipes/generated",
+ "recettes": [
+  {
+   "recipe_key": "hachis-parmentier-rapide-012",
+   "content_version": 3,
+   "title_fr": "Hachis parmentier rapide",
+   "description_fr": "La purée cuit pendant que la viande revient, puis le plat gratine au four : compter environ une heure.",
+   "difficulty": "easy",
+   "servings": 4,
+   "times": {
+    "prep_minutes": 18,
+    "cook_minutes": 45,
+    "rest_minutes": 0,
+    "active_minutes": 35,
+    "total_minutes": 63
+   },
+   "tags": [
+    "familial",
+    "enfants",
+    "hiver",
+    "reconfortant"
+   ],
+   "ingredient_groups": [
+    {
+     "group_key": "plat",
+     "name_fr": "Pour le plat",
+     "name_en": "For the dish",
+     "order": 1
+    }
+   ],
+   "ingredients": [
+    {
+     "line_key": "boeuf",
+     "off_id": "en:beef",
+     "name_fr_snapshot": "bœuf",
+     "quantity": 600,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": "haché",
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "pommes-de-terre",
+     "off_id": "en:potato",
+     "name_fr_snapshot": "pomme de terre",
+     "quantity": 900,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": "épluchées et coupées en gros cubes",
+     "notes_fr": "Une variété farineuse type bintje donne une purée plus légère.",
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "lait",
+     "off_id": "en:milk",
+     "name_fr_snapshot": "Lait",
+     "quantity": 180,
+     "unit_code": "ml",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": "tiédi",
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "beurre",
+     "off_id": "en:butter",
+     "name_fr_snapshot": "beurre",
+     "quantity": 30,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "emmental",
+     "off_id": "en:emmental",
+     "name_fr_snapshot": "emmental",
+     "quantity": 80,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": "râpé",
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "oignon",
+     "off_id": "en:onion",
+     "name_fr_snapshot": "oignon",
+     "quantity": 1,
+     "unit_code": "piece",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": "ciselé finement",
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "sel",
+     "off_id": "en:salt",
+     "name_fr_snapshot": "sel",
+     "quantity": null,
+     "unit_code": null,
+     "quantity_text_fr": "au goût",
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "to_taste"
+    },
+    {
+     "line_key": "poivre",
+     "off_id": "en:black-pepper",
+     "name_fr_snapshot": "poivre noir",
+     "quantity": null,
+     "unit_code": null,
+     "quantity_text_fr": "au goût",
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": "fraîchement moulu",
+     "notes_fr": null,
+     "scaling_mode": "to_taste"
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "instruction_fr": "Préchauffer le four à 200 °C en chaleur statique, avec une grille au niveau indiqué pour la cuisson. Attendre que le four soit chaud avant d’enfourner.",
+     "instruction_en": "Preheat the conventional oven to 200 °C, with a rack at the level specified for baking. Wait until the oven is hot before putting the dish in.",
+     "duration_minutes": 3,
+     "timer_minutes": null,
+     "temperature_c": 200,
+     "ingredient_line_keys": [],
+     "utensil_codes": [
+      "four"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    },
+    {
+     "order": 2,
+     "instruction_fr": "Laver et éplucher les pommes de terre. Les couper en cubes réguliers de 4 cm en posant une face plate sur la planche pour les stabiliser.",
+     "instruction_en": "Wash and peel the potatoes. Cut into even 4 cm cubes with a flat side on the board to keep them steady.",
+     "duration_minutes": 3,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "pommes-de-terre"
+     ],
+     "utensil_codes": [
+      "couteau",
+      "planche-a-decouper"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    },
+    {
+     "order": 3,
+     "instruction_fr": "Placer les pommes de terre dans une casserole, couvrir d’eau froide à 2 cm au-dessus et saler légèrement. La montée en température se fera à l’étape de cuisson.",
+     "instruction_en": "Put the potatoes in a saucepan, cover with cold water by 2 cm and season lightly. Bring to the boil at the cooking step.",
+     "duration_minutes": 3,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "pommes-de-terre",
+      "sel"
+     ],
+     "utensil_codes": [
+      "casserole"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    },
+    {
+     "order": 4,
+     "instruction_fr": "Éplucher l'oignon, couper en deux dans la longueur en gardant la base attachée et poser la face plate sur la planche. Ciseler : inciser dans la longueur sans couper la base, puis couper en travers pour obtenir de petits dés de 2 à 3 mm. Écarter la base.",
+     "instruction_en": "Peel the onion, halve lengthways leaving the root end attached and lay flat on the board. Finely dice by making lengthwise cuts towards the root without cutting through it, then cutting across into 2 to 3 mm pieces. Discard the root end.",
+     "duration_minutes": 3,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "oignon"
+     ],
+     "utensil_codes": [
+      "couteau",
+      "planche-a-decouper"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    },
+    {
+     "order": 5,
+     "instruction_fr": "Porter la casserole à ébullition et laisser cuire 20 minutes à petits bouillons, jusqu'à ce qu'un couteau traverse un cube sans résistance. Démarrer à l'eau froide fait cuire les pommes de terre uniformément, de l'extérieur au cœur.",
+     "instruction_en": "Bring the saucepan to the boil and simmer gently for 20 minutes, until a knife slides through a cube without resistance. Starting in cold water cooks the potatoes evenly from the outside to the centre.",
+     "duration_minutes": 20,
+     "timer_minutes": 20,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "pommes-de-terre"
+     ],
+     "utensil_codes": [
+      "casserole"
+     ],
+     "cooking_method_codes": [
+      "bouillir"
+     ],
+     "parallel_group": "cuisson"
+    },
+    {
+     "order": 6,
+     "instruction_fr": "Pendant la cuisson des pommes de terre, prélever 10 g sur les 30 g de beurre prévus et les faire fondre dans une poêle. Faire suer l’oignon 4 minutes à feu moyen, puis ajouter le bœuf haché et l’émietter avec une spatule. Cuire environ 6 minutes en remuant, jusqu’à 71 °C à cœur, puis saler et poivrer. Garder les 20 g de beurre restants pour la purée.",
+     "instruction_en": "While the potatoes cook, melt 10 g of the listed 30 g butter in a frying pan. Soften the onion over a medium heat for 4 minutes, then add and break up the minced beef. Cook for about 6 minutes, stirring, until it reaches 71 °C, then season. Keep the remaining 20 g butter for the mash.",
+     "duration_minutes": 10,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "oignon",
+      "boeuf",
+      "beurre",
+      "sel",
+      "poivre"
+     ],
+     "utensil_codes": [
+      "poele",
+      "spatule",
+      "thermometre"
+     ],
+     "cooking_method_codes": [
+      "revenir",
+      "saisir"
+     ],
+     "parallel_group": "cuisson"
+    },
+    {
+     "order": 7,
+     "instruction_fr": "Égoutter les pommes de terre, les remettre 1 minute dans la casserole chaude hors du feu pour laisser évaporer l’humidité, puis les écraser au presse-purée avec les 20 g de beurre restants. Incorporer le lait tiède progressivement, jusqu’à obtenir une purée souple. Saler ; ne pas utiliser de mixeur, qui rendrait la purée collante.",
+     "instruction_en": "Drain the potatoes and return to the hot saucepan off the heat for 1 minute to steam dry. Mash with the remaining 20 g butter, then gradually add the warm milk until soft. Season; do not blend, as this makes the mash gluey.",
+     "duration_minutes": 5,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "pommes-de-terre",
+      "beurre",
+      "lait",
+      "sel"
+     ],
+     "utensil_codes": [
+      "passoire",
+      "saladier",
+      "cuillere-en-bois",
+      "casserole",
+      "mixeur"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    },
+    {
+     "order": 8,
+     "instruction_fr": "Étaler la viande au fond d'un plat à gratin, recouvrir de purée en lissant à la fourchette, puis strier la surface : les stries dorent et donnent du croustillant. Parsemer d'emmental râpé.",
+     "instruction_en": "Spread the meat in the bottom of an ovenproof dish, cover with the mash and smooth with a fork, then score the surface: the ridges will brown and turn crisp. Sprinkle with grated Emmental.",
+     "duration_minutes": 3,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "boeuf",
+      "pommes-de-terre",
+      "emmental"
+     ],
+     "utensil_codes": [
+      "plat-a-four"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    },
+    {
+     "order": 9,
+     "instruction_fr": "Enfourner 13 minutes à 200 °C, jusqu'à ce que le dessus soit bien doré et que la garniture bouillonne sur les bords. Servir dans le plat.",
+     "instruction_en": "Bake for 13 minutes at 200 °C, until the top is golden and the filling is bubbling around the edges. Serve in the dish.",
+     "duration_minutes": 13,
+     "timer_minutes": 13,
+     "temperature_c": 200,
+     "ingredient_line_keys": [
+      "emmental"
+     ],
+     "utensil_codes": [
+      "plat-a-four",
+      "four"
+     ],
+     "cooking_method_codes": [
+      "gratiner",
+      "cuire-au-four"
+     ],
+     "parallel_group": null
+    }
+   ],
+   "storage": {
+    "fridge_days": 3,
+    "freezer_days": 90,
+    "freezer_friendly": true,
+    "reheat_instructions_fr": "Réchauffer 20 minutes au four à 180 °C, à couvert puis à découvert pour regratiner.",
+    "food_safety_notes_fr": null
+   },
+   "batch_cooking": {
+    "batch_friendly": true,
+    "make_ahead": true,
+    "scales_well": true,
+    "recommended_multiplier": 2.0,
+    "notes_fr": "Se monte la veille et s'enfourne au dernier moment, en ajoutant 10 minutes de cuisson si le plat sort du réfrigérateur."
+   },
+   "cuisine_code": "francaise",
+   "category_code": "plat-principal",
+   "suitable_meal_slots": [
+    "lunch",
+    "dinner"
+   ],
+   "image": "hachis-parmentier",
+   "source": "generated/001-francaise.json"
+  },
+  {
+   "recipe_key": "omelette-aux-pommes-de-terre-025",
+   "content_version": 3,
+   "title_fr": "Omelette aux pommes de terre",
+   "description_fr": "Une omelette épaisse et rustique, cuite doucement des deux côtés, où les pommes de terre sont d'abord bien dorées.",
+   "difficulty": "easy",
+   "servings": 4,
+   "times": {
+    "prep_minutes": 15,
+    "cook_minutes": 30,
+    "rest_minutes": 0,
+    "active_minutes": 35,
+    "total_minutes": 45
+   },
+   "tags": [
+    "economique",
+    "familial",
+    "peu-de-vaisselle"
+   ],
+   "ingredient_groups": [
+    {
+     "group_key": "plat",
+     "name_fr": "Pour le plat",
+     "name_en": "For the dish",
+     "order": 1
+    }
+   ],
+   "ingredients": [
+    {
+     "line_key": "oeufs",
+     "off_id": "en:egg",
+     "name_fr_snapshot": "œuf",
+     "quantity": 8,
+     "unit_code": "piece",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": "battus",
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "pommes-de-terre",
+     "off_id": "en:potato",
+     "name_fr_snapshot": "pomme de terre",
+     "quantity": 500,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": "coupées en cubes de 1,5 cm",
+     "notes_fr": "Une variété à chair ferme garde sa forme à la poêle.",
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "persil",
+     "off_id": "en:parsley",
+     "name_fr_snapshot": "persil",
+     "quantity": 4,
+     "unit_code": "sprig",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": "ciselé",
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "oignon",
+     "off_id": "en:onion",
+     "name_fr_snapshot": "oignon",
+     "quantity": 1,
+     "unit_code": "piece",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": "émincé",
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "huile",
+     "off_id": "en:olive-oil",
+     "name_fr_snapshot": "huile d'olive",
+     "quantity": 25,
+     "unit_code": "ml",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "sel",
+     "off_id": "en:salt",
+     "name_fr_snapshot": "sel",
+     "quantity": null,
+     "unit_code": null,
+     "quantity_text_fr": "au goût",
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "to_taste"
+    },
+    {
+     "line_key": "poivre",
+     "off_id": "en:black-pepper",
+     "name_fr_snapshot": "poivre noir",
+     "quantity": null,
+     "unit_code": null,
+     "quantity_text_fr": "au goût",
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": "fraîchement moulu",
+     "notes_fr": null,
+     "scaling_mode": "to_taste"
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "instruction_fr": "Laver et éplucher les pommes de terre. Les couper en cubes réguliers de 1,5 cm en posant une face plate sur la planche pour les stabiliser.",
+     "instruction_en": "Wash and peel the potatoes. Cut into even 1,5 cm cubes with a flat side on the board to keep them steady.",
+     "duration_minutes": 4,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "pommes-de-terre"
+     ],
+     "utensil_codes": [
+      "couteau",
+      "planche-a-decouper"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    },
+    {
+     "order": 2,
+     "instruction_fr": "Éplucher l'oignon, couper en deux dans la longueur et poser la face plate sur la planche. Émincer, c’est-à-dire couper en fines lamelles régulières de 2 à 3 mm, en gardant les doigts repliés derrière la lame.",
+     "instruction_en": "Peel the onion, halve lengthways and place the flat side on the board. Slice into even 2 to 3 mm strips, keeping your fingertips curled behind the blade.",
+     "duration_minutes": 3,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "oignon"
+     ],
+     "utensil_codes": [
+      "couteau",
+      "planche-a-decouper"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    },
+    {
+     "order": 3,
+     "instruction_fr": "Laver et sécher le persil, retirer les grosses tiges et ciseler les feuilles finement. Casser les œufs dans un saladier, saler, poivrer et battre à la fourchette pour homogénéiser sans faire mousser.",
+     "instruction_en": "Wash and dry the parsley, remove thick stems and finely chop the leaves. Crack the eggs into a bowl, season and beat with a fork until combined but not foamy.",
+     "duration_minutes": 3,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "persil",
+      "oeufs",
+      "sel",
+      "poivre"
+     ],
+     "utensil_codes": [
+      "couteau",
+      "planche-a-decouper",
+      "saladier",
+      "fourchette"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    },
+    {
+     "order": 4,
+     "instruction_fr": "Chauffer l’huile dans une poêle antiadhésive de 24 à 26 cm à feu moyen. Ajouter les pommes de terre, les remuer 2 minutes, puis verser 3 cuillères à soupe d’eau sur le côté de la poêle et couvrir. Cuire environ 12 à 15 minutes en remuant toutes les 3 minutes. Vérifier qu’un cube se laisse transpercer facilement, puis découvrir 2 minutes pour évaporer l’eau avant d’ajouter l’oignon.",
+     "instruction_en": "Heat the oil in a 24 to 26 cm non-stick frying pan over a medium heat. Stir the potatoes for 2 minutes, then add 3 tablespoons of water at the side and cover. Cook for about 12 to 15 minutes, stirring every 3 minutes, until a cube is easily pierced. Uncover for 2 minutes to evaporate the water before adding the onion.",
+     "duration_minutes": 19,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "pommes-de-terre",
+      "huile"
+     ],
+     "utensil_codes": [
+      "poele",
+      "spatule"
+     ],
+     "cooking_method_codes": [
+      "sauter"
+     ],
+     "parallel_group": null
+    },
+    {
+     "order": 5,
+     "instruction_fr": "Ajouter l'oignon et poursuivre 4 minutes à découvert, jusqu'à ce qu'il soit fondu. Saler.",
+     "instruction_en": "Add the onion and cook, uncovered, for a further 4 minutes, until softened. Season with salt.",
+     "duration_minutes": 4,
+     "timer_minutes": 4,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "oignon",
+      "sel"
+     ],
+     "utensil_codes": [
+      "poele",
+      "spatule"
+     ],
+     "cooking_method_codes": [
+      "revenir"
+     ],
+     "parallel_group": null
+    },
+    {
+     "order": 6,
+     "instruction_fr": "Ajouter le persil aux œufs battus, puis verser le tout dans la poêle en répartissant bien les pommes de terre. Baisser à feu doux.",
+     "instruction_en": "Add the parsley to the beaten eggs, then pour into the pan, spreading the potatoes evenly. Reduce to a low heat.",
+     "duration_minutes": 1,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "persil",
+      "oeufs",
+      "pommes-de-terre"
+     ],
+     "utensil_codes": [
+      "poele"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    },
+    {
+     "order": 7,
+     "instruction_fr": "Laisser cuire 4 minutes sans remuer, jusqu'à ce que les bords soient pris et que seul le dessus reste liquide. Décoller les bords à la spatule pour vérifier que le dessous est doré.",
+     "instruction_en": "Cook for 4 minutes without stirring, until the edges are set and only the top is still liquid. Loosen the edges with a spatula to check that the underside is golden.",
+     "duration_minutes": 4,
+     "timer_minutes": 4,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "oeufs"
+     ],
+     "utensil_codes": [
+      "poele",
+      "spatule"
+     ],
+     "cooking_method_codes": [
+      "saisir"
+     ],
+     "parallel_group": null
+    },
+    {
+     "order": 8,
+     "instruction_fr": "Poser une grande assiette sur la poêle, retourner l'ensemble d'un geste franc, puis faire glisser l'omelette dans la poêle pour cuire l'autre face 3 minutes. Vérifier que le centre est pris, puis servir coupée en parts, chaude ou tiède.",
+     "instruction_en": "Place a large plate over the pan, turn everything over in a single confident movement, then slide the omelette back into the pan to cook the other side for 3 minutes. Check that the centre is set, then serve cut into wedges, hot or warm.",
+     "duration_minutes": 3,
+     "timer_minutes": 3,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "oeufs"
+     ],
+     "utensil_codes": [
+      "poele",
+      "spatule"
+     ],
+     "cooking_method_codes": [
+      "saisir"
+     ],
+     "parallel_group": null
+    }
+   ],
+   "storage": {
+    "fridge_days": 2,
+    "freezer_days": null,
+    "freezer_friendly": false,
+    "reheat_instructions_fr": "Se mange aussi très bien froide, en tranches, le lendemain.",
+    "food_safety_notes_fr": null
+   },
+   "batch_cooking": {
+    "batch_friendly": true,
+    "make_ahead": true,
+    "scales_well": false,
+    "recommended_multiplier": null,
+    "notes_fr": "Excellente froide pour un déjeuner à emporter."
+   },
+   "cuisine_code": "francaise",
+   "category_code": "plat-principal",
+   "suitable_meal_slots": [
+    "lunch",
+    "dinner"
+   ],
+   "image": "omelette-pommes-terre",
+   "source": "generated/001-francaise.json"
+  },
+  {
+   "recipe_key": "veloute-de-carottes-au-thym-041",
+   "content_version": 4,
+   "title_fr": "Velouté de carottes au thym",
+   "description_fr": "Des carottes revenues dans un peu d’huile, puis mijotées avec des pommes de terre et du thym avant d’être mixées.",
+   "difficulty": "easy",
+   "servings": 4,
+   "times": {
+    "prep_minutes": 18,
+    "cook_minutes": 28,
+    "rest_minutes": 0,
+    "active_minutes": 30,
+    "total_minutes": 46
+   },
+   "tags": [
+    "hiver",
+    "vegan",
+    "vegetarien",
+    "economique",
+    "leger"
+   ],
+   "ingredient_groups": [
+    {
+     "group_key": "plat",
+     "name_fr": "Pour le plat",
+     "name_en": "For the dish",
+     "order": 1
+    }
+   ],
+   "ingredients": [
+    {
+     "line_key": "carottes",
+     "off_id": "en:carrot",
+     "name_fr_snapshot": "carotte",
+     "quantity": 800,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": "coupées en rondelles de 1 cm",
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "pommes-de-terre",
+     "off_id": "en:potato",
+     "name_fr_snapshot": "pomme de terre",
+     "quantity": 250,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": "coupées en cubes de 2 cm",
+     "notes_fr": "Elles suffisent à lier le velouté.",
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "bouillon",
+     "off_id": "en:broth",
+     "name_fr_snapshot": "bouillon",
+     "quantity": 900,
+     "unit_code": "ml",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "thym",
+     "off_id": "en:thyme",
+     "name_fr_snapshot": "thym",
+     "quantity": 2,
+     "unit_code": "sprig",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "fixed"
+    },
+    {
+     "line_key": "oignon",
+     "off_id": "en:onion",
+     "name_fr_snapshot": "oignon",
+     "quantity": 1,
+     "unit_code": "piece",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": "émincé",
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "huile",
+     "off_id": "en:olive-oil",
+     "name_fr_snapshot": "huile d'olive",
+     "quantity": 25,
+     "unit_code": "ml",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "sel",
+     "off_id": "en:salt",
+     "name_fr_snapshot": "sel",
+     "quantity": null,
+     "unit_code": null,
+     "quantity_text_fr": "au goût",
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "to_taste"
+    },
+    {
+     "line_key": "poivre",
+     "off_id": "en:black-pepper",
+     "name_fr_snapshot": "poivre noir",
+     "quantity": null,
+     "unit_code": null,
+     "quantity_text_fr": "au goût",
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": "fraîchement moulu",
+     "notes_fr": null,
+     "scaling_mode": "to_taste"
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "instruction_fr": "Laver et éplucher les carottes, couper les extrémités et tailler en rondelles régulières de 1 cm. Si elles sont très larges, les fendre d’abord en deux dans la longueur pour obtenir des demi-rondelles de taille homogène.",
+     "instruction_en": "Wash and peel the carrots, trim the ends and cut into even 1 cm rounds. Halve very thick carrots lengthways first to make similar-sized half-rounds.",
+     "duration_minutes": 4,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "carottes"
+     ],
+     "utensil_codes": [
+      "couteau",
+      "planche-a-decouper"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    },
+    {
+     "order": 2,
+     "instruction_fr": "Laver et éplucher les pommes de terre. Les couper en cubes réguliers de 2 cm en posant une face plate sur la planche pour les stabiliser.",
+     "instruction_en": "Wash and peel the potatoes. Cut into even 2 cm cubes with a flat side on the board to keep them steady.",
+     "duration_minutes": 4,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "pommes-de-terre"
+     ],
+     "utensil_codes": [
+      "couteau",
+      "planche-a-decouper"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    },
+    {
+     "order": 3,
+     "instruction_fr": "Éplucher l'oignon, couper en deux dans la longueur et poser la face plate sur la planche. Émincer, c’est-à-dire couper en fines lamelles régulières de 2 à 3 mm, en gardant les doigts repliés derrière la lame.",
+     "instruction_en": "Peel the onion, halve lengthways and place the flat side on the board. Slice into even 2 to 3 mm strips, keeping your fingertips curled behind the blade.",
+     "duration_minutes": 4,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "oignon"
+     ],
+     "utensil_codes": [
+      "couteau",
+      "planche-a-decouper"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    },
+    {
+     "order": 4,
+     "instruction_fr": "Chauffer presque toute l'huile dans un faitout à feu moyen et faire revenir l'oignon 3 minutes, puis ajouter les carottes et les laisser 5 minutes en remuant. Leurs bords doivent commencer à dorer légèrement : ce début de caramélisation concentre leur sucre.",
+     "instruction_en": "Use a stockpot. Heat almost all the oil in a large saucepan over a medium heat and fry the onion for 3 minutes, then add the carrots and cook for 5 minutes, stirring. Their edges should start to turn lightly golden: this early caramelisation concentrates their sweetness.",
+     "duration_minutes": 8,
+     "timer_minutes": 8,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "oignon",
+      "carottes",
+      "huile"
+     ],
+     "utensil_codes": [
+      "faitout",
+      "cuillere-en-bois"
+     ],
+     "cooking_method_codes": [
+      "revenir"
+     ],
+     "parallel_group": null
+    },
+    {
+     "order": 5,
+     "instruction_fr": "Ajouter les cubes de pomme de terre, le thym et le bouillon, saler légèrement et porter à ébullition.",
+     "instruction_en": "Add the potato cubes, thyme and stock, season lightly with salt and bring to the boil.",
+     "duration_minutes": 3,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "pommes-de-terre",
+      "thym",
+      "bouillon",
+      "sel"
+     ],
+     "utensil_codes": [
+      "faitout"
+     ],
+     "cooking_method_codes": [
+      "bouillir"
+     ],
+     "parallel_group": null
+    },
+    {
+     "order": 6,
+     "instruction_fr": "Baisser le feu et laisser frémir 15 minutes, jusqu'à ce que les carottes s'écrasent facilement contre la paroi du faitout.",
+     "instruction_en": "Reduce the heat and simmer gently for 15 minutes, until the carrots squash easily against the side of the saucepan.",
+     "duration_minutes": 15,
+     "timer_minutes": 15,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "carottes",
+      "pommes-de-terre"
+     ],
+     "utensil_codes": [
+      "faitout"
+     ],
+     "cooking_method_codes": [
+      "mijoter"
+     ],
+     "parallel_group": null
+    },
+    {
+     "order": 7,
+     "instruction_fr": "Couper le feu et retirer toutes les branches de thym. Mixer au mixeur plongeant en gardant sa tête immergée ; procéder par courtes impulsions jusqu’à obtenir une texture lisse, sans prolonger inutilement à cause des pommes de terre. Ajouter un peu d’eau chaude si le velouté est trop épais.",
+     "instruction_en": "Turn off the heat and remove all thyme sprigs. Blend with a hand blender, keeping the head submerged. Use short bursts until smooth and avoid unnecessary blending because of the potatoes. Add a little hot water if too thick.",
+     "duration_minutes": 3,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "thym"
+     ],
+     "utensil_codes": [
+      "mixeur"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    },
+    {
+     "order": 8,
+     "instruction_fr": "Rectifier en sel et en poivre du moulin, et servir bien chaud avec le filet d'huile d'olive réservé.",
+     "instruction_en": "Adjust the salt and freshly ground pepper and serve hot with a drizzle of the reserved olive oil.",
+     "duration_minutes": null,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "sel",
+      "poivre",
+      "huile"
+     ],
+     "utensil_codes": [],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    }
+   ],
+   "storage": {
+    "fridge_days": 4,
+    "freezer_days": 90,
+    "freezer_friendly": true,
+    "reheat_instructions_fr": "Réchauffer à la casserole en remuant.",
+    "food_safety_notes_fr": null
+   },
+   "batch_cooking": {
+    "batch_friendly": true,
+    "make_ahead": true,
+    "scales_well": true,
+    "recommended_multiplier": 2.0,
+    "notes_fr": "Se congèle très bien, sans perte de texture."
+   },
+   "cuisine_code": "francaise",
+   "category_code": "soupe",
+   "suitable_meal_slots": [
+    "dinner"
+   ],
+   "image": "veloute-carottes-thym",
+   "source": "generated/001-francaise.json"
+  },
+  {
+   "recipe_key": "pates-aux-tomates-sechees-et-roquette-015",
+   "content_version": 3,
+   "title_fr": "Pâtes aux tomates séchées et roquette",
+   "description_fr": "Des pâtes aux tomates séchées, à la roquette poivrée et au parmesan.",
+   "difficulty": "easy",
+   "servings": 4,
+   "times": {
+    "prep_minutes": 15,
+    "cook_minutes": 17,
+    "rest_minutes": 0,
+    "active_minutes": 25,
+    "total_minutes": 32
+   },
+   "tags": [
+    "rapide",
+    "familial"
+   ],
+   "ingredient_groups": [
+    {
+     "group_key": "plat",
+     "name_fr": "Pour le plat",
+     "name_en": "For the dish",
+     "order": 1
+    }
+   ],
+   "ingredients": [
+    {
+     "line_key": "ingredient-01",
+     "off_id": "en:pasta",
+     "name_fr_snapshot": "pâtes alimentaires",
+     "quantity": 400,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-02",
+     "off_id": "en:dried-tomatoes",
+     "name_fr_snapshot": "tomates séchées",
+     "quantity": 140,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-03",
+     "off_id": "en:rocket",
+     "name_fr_snapshot": "roquette",
+     "quantity": 120,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-04",
+     "off_id": "en:parmigiano-reggiano",
+     "name_fr_snapshot": "parmesan",
+     "quantity": 70,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-05",
+     "off_id": "en:onion",
+     "name_fr_snapshot": "oignon",
+     "quantity": 1,
+     "unit_code": "piece",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-06",
+     "off_id": "en:olive-oil",
+     "name_fr_snapshot": "huile d'olive",
+     "quantity": 25,
+     "unit_code": "ml",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-07",
+     "off_id": "en:salt",
+     "name_fr_snapshot": "sel",
+     "quantity": null,
+     "unit_code": null,
+     "quantity_text_fr": "au goût",
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "to_taste"
+    },
+    {
+     "line_key": "ingredient-08",
+     "off_id": "en:black-pepper",
+     "name_fr_snapshot": "poivre noir",
+     "quantity": null,
+     "unit_code": null,
+     "quantity_text_fr": "au goût",
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "to_taste"
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "instruction_fr": "Éplucher l'oignon, couper en deux dans la longueur en gardant la base attachée et poser la face plate sur la planche. Ciseler : inciser dans la longueur sans couper la base, puis couper en travers pour obtenir de petits dés de 2 à 3 mm. Écarter la base.",
+     "instruction_en": "Peel the onion, halve lengthways leaving the root end attached and lay flat on the board. Finely dice by making lengthwise cuts towards the root without cutting through it, then cutting across into 2 to 3 mm pieces. Discard the root end.",
+     "duration_minutes": 5,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "ingredient-05"
+     ],
+     "utensil_codes": [
+      "couteau",
+      "planche-a-decouper"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    },
+    {
+     "order": 2,
+     "instruction_fr": "Si les tomates séchées sont en bocal à l’huile, les égoutter et les couper en lanières de 5 mm. Si elles sont sèches et coriaces, les couvrir d’eau chaude 10 minutes, puis égoutter et tailler.",
+     "instruction_en": "If the sun-dried tomatoes are oil-packed, drain and cut into 5 mm strips. If dry and leathery, soak in hot water for 10 minutes, drain and slice.",
+     "duration_minutes": 5,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "ingredient-02"
+     ],
+     "utensil_codes": [
+      "couteau",
+      "planche-a-decouper"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    },
+    {
+     "order": 3,
+     "instruction_fr": "Trier, laver et bien essorer la roquette. Râper le parmesan et garder la roquette au frais : elle sera ajoutée après avoir coupé le feu.",
+     "instruction_en": "Pick over, wash and thoroughly spin the rocket. Grate the parmesan and keep the rocket chilled; add it only after turning off the heat.",
+     "duration_minutes": 5,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "ingredient-03",
+      "ingredient-04"
+     ],
+     "utensil_codes": [
+      "passoire",
+      "rape"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    },
+    {
+     "order": 4,
+     "instruction_fr": "Préparer l’eau des pâtes pendant la mise en place, puis démarrer la sauce à l’étape suivante avant d’y plonger les pâtes. Cuire les pâtes sèches dans une casserole d'eau bouillante légèrement salée, à découvert, pendant 8 à 12 minutes à partir de la reprise de l'ébullition. Goûter dès le début de cette fourchette : les pâtes doivent rester légèrement fermes sous la dent, sans centre dur ou farineux. Ajuster au temps indiqué sur le paquet. Remuer dès l’ajout pour séparer les pâtes et synchroniser l’égouttage avec la fin de cuisson de la sauce.",
+     "instruction_en": "Prepare the pasta water during prep, then start the sauce in the next step before adding the pasta. Cook the dried pasta in a saucepan of lightly salted boiling water, uncovered, for 8 to 12 minutes from when the water returns to the boil. Taste from the start of this range: the pasta should still have a slight bite, with no hard or floury centre. Adjust the cooking time to the packet instructions. Stir as soon as the pasta is added and time draining to coincide with the sauce being ready.",
+     "duration_minutes": 12,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "ingredient-01",
+      "ingredient-07"
+     ],
+     "utensil_codes": [
+      "faitout",
+      "casserole"
+     ],
+     "cooking_method_codes": [
+      "bouillir"
+     ],
+     "parallel_group": null
+    },
+    {
+     "order": 5,
+     "instruction_fr": "Prendre une poêle. Pendant ce temps, faire revenir l'oignon 4 minutes dans l'huile, ajouter les tomates séchées et les réchauffer 2 minutes à feu doux.",
+     "instruction_en": "Use a frying pan. Meanwhile, fry the onion in the oil for 4 minutes, add the sun-dried tomatoes and warm through over a low heat for 2 minutes.",
+     "duration_minutes": 6,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "ingredient-02",
+      "ingredient-05",
+      "ingredient-06"
+     ],
+     "utensil_codes": [
+      "poele",
+      "spatule"
+     ],
+     "cooking_method_codes": [
+      "revenir"
+     ],
+     "parallel_group": null
+    },
+    {
+     "order": 6,
+     "instruction_fr": "Prendre un faitout. Égoutter les pâtes en gardant un peu d'eau de cuisson et les mélanger à l'oignon et aux tomates 1 minute avec cette eau. Couper le feu et incorporer la roquette pour la faire juste tomber.",
+     "instruction_en": "Use a stockpot. Drain the pasta, reserving a little cooking water, and toss with the onion and tomatoes for 1 minute, adding the reserved water. Turn off the heat and stir in the rocket just until wilted.",
+     "duration_minutes": 2,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "ingredient-01",
+      "ingredient-02",
+      "ingredient-03"
+     ],
+     "utensil_codes": [
+      "faitout",
+      "poele",
+      "passoire"
+     ],
+     "cooking_method_codes": [
+      "sauter"
+     ],
+     "parallel_group": null
+    },
+    {
+     "order": 7,
+     "instruction_fr": "Ajouter le parmesan, poivrer, goûter avant de saler et servir.",
+     "instruction_en": "Add the Parmesan, season with pepper, taste before adding salt and serve.",
+     "duration_minutes": 1,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "ingredient-04",
+      "ingredient-07",
+      "ingredient-08"
+     ],
+     "utensil_codes": [],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    }
+   ],
+   "storage": null,
+   "batch_cooking": null,
+   "cuisine_code": "italienne",
+   "category_code": "plat-principal",
+   "suitable_meal_slots": [
+    "lunch",
+    "dinner"
+   ],
+   "image": "pates-tomates-roquette",
+   "source": "generated/002-italienne.json"
+  },
+  {
+   "recipe_key": "legumes-racines-rotis-a-la-suedoise-033",
+   "content_version": 2,
+   "title_fr": "Légumes racines rôtis à la suédoise",
+   "description_fr": "Légumes racines nordiques rôtis au thym.",
+   "difficulty": "medium",
+   "servings": 6,
+   "times": {
+    "prep_minutes": 40,
+    "cook_minutes": 50,
+    "rest_minutes": 0,
+    "active_minutes": 60,
+    "total_minutes": 90
+   },
+   "tags": [
+    "familial"
+   ],
+   "ingredient_groups": [
+    {
+     "group_key": "plat",
+     "name_fr": "Ingrédients",
+     "name_en": "Ingredients",
+     "order": 1
+    }
+   ],
+   "ingredients": [
+    {
+     "line_key": "ingredient-01",
+     "off_id": "en:carrot",
+     "name_fr_snapshot": "carotte",
+     "quantity": 4.0,
+     "unit_code": "piece",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-02",
+     "off_id": "en:parsnip",
+     "name_fr_snapshot": "panais",
+     "quantity": 3.0,
+     "unit_code": "piece",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-03",
+     "off_id": "en:turnip",
+     "name_fr_snapshot": "navet",
+     "quantity": 350.0,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-04",
+     "off_id": "en:beetroot",
+     "name_fr_snapshot": "betterave",
+     "quantity": 350.0,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-05",
+     "off_id": "en:butter",
+     "name_fr_snapshot": "beurre",
+     "quantity": 75.0,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-06",
+     "off_id": "en:thyme",
+     "name_fr_snapshot": "thym",
+     "quantity": 3.0,
+     "unit_code": "sprig",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-07",
+     "off_id": "en:salt",
+     "name_fr_snapshot": "sel",
+     "quantity": null,
+     "unit_code": null,
+     "quantity_text_fr": "au goût",
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "to_taste"
+    },
+    {
+     "line_key": "ingredient-08",
+     "off_id": "en:black-pepper",
+     "name_fr_snapshot": "poivre noir",
+     "quantity": null,
+     "unit_code": null,
+     "quantity_text_fr": "au goût",
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "to_taste"
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "instruction_fr": "Laver et éplucher les carottes. Pour les tailler en dés de 2 cm, couper une fine tranche sur un côté pour stabiliser chaque carotte, puis détailler en tranches, en bâtonnets et enfin en cubes de même épaisseur.",
+     "instruction_en": "Wash and peel the carrots. To make 2 cm dice, cut a thin slice off one side to give each carrot a stable base, then cut into slices, sticks and finally cubes of the same thickness.",
+     "duration_minutes": 6,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "ingredient-01"
+     ],
+     "utensil_codes": [
+      "couteau",
+      "planche-a-decouper"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    },
+    {
+     "order": 2,
+     "instruction_fr": "Éplucher panais, navets et betteraves. Retirer les cœurs fibreux des gros panais et couper tous les légumes en dés ou bâtonnets de 2 cm, en gardant les betteraves à part pour limiter la coloration des autres légumes. Préchauffer le four à 200 °C.",
+     "instruction_en": "Peel parsnips, turnips and beetroot, trim fibrous cores from large parsnips and cut all vegetables into 2 cm dice or sticks. Keep beetroot separate to limit staining other vegetables. Preheat oven to 200 °C.",
+     "duration_minutes": 15,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "ingredient-02",
+      "ingredient-03",
+      "ingredient-04"
+     ],
+     "utensil_codes": [
+      "couteau",
+      "four"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    },
+    {
+     "order": 3,
+     "instruction_fr": "Mélanger au beurre fondu, au thym, au sel et au poivre, puis étaler sur une plaque sans superposer. Effeuiller le thym et répartir les légumes sur deux plaques si nécessaire, en séparant les betteraves sur un côté.",
+     "instruction_en": "Toss with the melted butter, thyme, salt and pepper, then spread on a baking tray without overlapping. Strip thyme and divide vegetables between two trays if needed, keeping beetroot to one side.",
+     "duration_minutes": 5,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "ingredient-05",
+      "ingredient-06",
+      "ingredient-07",
+      "ingredient-08",
+      "ingredient-01",
+      "ingredient-02",
+      "ingredient-03",
+      "ingredient-04"
+     ],
+     "utensil_codes": [
+      "plaque-de-cuisson"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    },
+    {
+     "order": 4,
+     "instruction_fr": "Rôtir 40 à 45 minutes à 200 °C en retournant à mi-cuisson jusqu'à légumes tendres.",
+     "instruction_en": "Roast for 40 to 45 minutes at 200 °C, turning halfway through, until the vegetables are tender.",
+     "duration_minutes": 45,
+     "timer_minutes": null,
+     "temperature_c": 200,
+     "ingredient_line_keys": [
+      "ingredient-01",
+      "ingredient-02",
+      "ingredient-03",
+      "ingredient-04"
+     ],
+     "utensil_codes": [
+      "four",
+      "plaque-de-cuisson"
+     ],
+     "cooking_method_codes": [
+      "rotir"
+     ],
+     "parallel_group": null
+    }
+   ],
+   "storage": null,
+   "batch_cooking": null,
+   "cuisine_code": "suedoise",
+   "category_code": "accompagnement",
+   "suitable_meal_slots": [
+    "lunch",
+    "dinner"
+   ],
+   "image": "legumes-racines-rotis",
+   "source": "generated/016-suedoise.json"
+  },
+  {
+   "recipe_key": "facile-italienne-gratin-de-pates-aux-haricots-blancs-et-mozzarella-067",
+   "content_version": 2,
+   "title_fr": "Gratin de pâtes aux haricots blancs et mozzarella",
+   "description_fr": "Gratin de pâtes aux haricots blancs et mozzarella, un plat familial aux gestes simples pour quatre personnes.",
+   "difficulty": "easy",
+   "servings": 4,
+   "times": {
+    "prep_minutes": 15,
+    "cook_minutes": 35,
+    "rest_minutes": 0,
+    "active_minutes": 35,
+    "total_minutes": 50
+   },
+   "tags": [
+    "familial"
+   ],
+   "ingredient_groups": [
+    {
+     "group_key": "plat",
+     "name_fr": "Ingrédients",
+     "name_en": "Ingredients",
+     "order": 1
+    }
+   ],
+   "ingredients": [
+    {
+     "line_key": "ingredient-01",
+     "off_id": "en:pasta",
+     "name_fr_snapshot": "pâtes alimentaires",
+     "quantity": 300.0,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-02",
+     "off_id": "en:white-beans",
+     "name_fr_snapshot": "haricots blancs",
+     "quantity": 500.0,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": "En conserve, poids égoutté ; ne pas utiliser de haricots secs.",
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-03",
+     "off_id": "en:tomato",
+     "name_fr_snapshot": "tomate",
+     "quantity": 700.0,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-04",
+     "off_id": "en:mozzarella",
+     "name_fr_snapshot": "mozzarella",
+     "quantity": 250.0,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-05",
+     "off_id": "en:olive-oil",
+     "name_fr_snapshot": "huile d'olive",
+     "quantity": 25.0,
+     "unit_code": "ml",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-06",
+     "off_id": "en:garlic",
+     "name_fr_snapshot": "ail",
+     "quantity": 2.0,
+     "unit_code": "clove",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-07",
+     "off_id": "en:oregano",
+     "name_fr_snapshot": "origan",
+     "quantity": 2.0,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-08",
+     "off_id": "en:salt",
+     "name_fr_snapshot": "sel",
+     "quantity": null,
+     "unit_code": null,
+     "quantity_text_fr": "au goût",
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "to_taste"
+    },
+    {
+     "line_key": "ingredient-09",
+     "off_id": "en:black-pepper",
+     "name_fr_snapshot": "poivre noir",
+     "quantity": null,
+     "unit_code": null,
+     "quantity_text_fr": "au goût",
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "to_taste"
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "instruction_fr": "Préchauffer le four à 200 °C. Couper les tomates en dés et hacher l'ail. Prendre une poêle. Les cuire 12 minutes dans l'huile avec origan, sel et poivre.",
+     "instruction_en": "Preheat the oven to 200 °C. Dice the tomatoes and chop the garlic. In a frying pan, cook in the oil with the oregano, salt and pepper for 12 minutes.",
+     "duration_minutes": null,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "ingredient-03",
+      "ingredient-06",
+      "ingredient-05",
+      "ingredient-07",
+      "ingredient-08",
+      "ingredient-09"
+     ],
+     "utensil_codes": [
+      "four",
+      "couteau",
+      "poele"
+     ],
+     "cooking_method_codes": [
+      "mijoter"
+     ],
+     "parallel_group": null
+    },
+    {
+     "order": 2,
+     "instruction_fr": "Cuire les pâtes sèches dans une casserole d'eau bouillante légèrement salée, à découvert, pendant 6 à 8 minutes à partir de la reprise de l'ébullition. Pour la cuisson au four qui suit, les garder très fermes : arrêter 2 minutes avant le temps du paquet. Ajuster au temps indiqué sur le paquet. Égoutter. Mélanger avec la sauce et les haricots blancs en conserve rincés.",
+     "instruction_en": "Cook the dried pasta in a saucepan of lightly salted boiling water, uncovered, for 6 to 8 minutes from when the water returns to the boil. For the baking that follows, keep it very firm: stop cooking 2 minutes before the packet time. Adjust the cooking time to the packet instructions. Drain. Mix with the sauce and rinsed tinned white beans.",
+     "duration_minutes": 8,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "ingredient-01",
+      "ingredient-02",
+      "ingredient-03"
+     ],
+     "utensil_codes": [
+      "casserole",
+      "passoire",
+      "saladier"
+     ],
+     "cooking_method_codes": [
+      "bouillir"
+     ],
+     "parallel_group": null
+    },
+    {
+     "order": 3,
+     "instruction_fr": "Verser dans un plat, répartir la mozzarella égouttée en dés et cuire 20 minutes au four, jusqu'à un fromage doré.",
+     "instruction_en": "Pour into a dish, scatter with the drained, diced mozzarella and bake for 20 minutes, until the cheese is golden.",
+     "duration_minutes": null,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "ingredient-04"
+     ],
+     "utensil_codes": [
+      "plat-a-four",
+      "couteau",
+      "four"
+     ],
+     "cooking_method_codes": [
+      "gratiner"
+     ],
+     "parallel_group": null
+    }
+   ],
+   "storage": null,
+   "batch_cooking": null,
+   "cuisine_code": "italienne",
+   "category_code": "plat-principal",
+   "suitable_meal_slots": [
+    "lunch",
+    "dinner"
+   ],
+   "image": "gratin-pates-haricots-mozzarella",
+   "source": "generated/supplement-20261024-italienne-faciles.json"
+  },
+  {
+   "recipe_key": "facile-mediterraneenne-semoule-aux-pois-chiches-et-courgettes-citronnees-001",
+   "content_version": 2,
+   "title_fr": "Semoule aux pois chiches et courgettes citronnées",
+   "description_fr": "Semoule aux pois chiches et courgettes citronnées, un plat familial aux gestes simples pour quatre personnes.",
+   "difficulty": "easy",
+   "servings": 4,
+   "times": {
+    "prep_minutes": 15,
+    "cook_minutes": 20,
+    "rest_minutes": 0,
+    "active_minutes": 35,
+    "total_minutes": 35
+   },
+   "tags": [
+    "familial",
+    "sans-four"
+   ],
+   "ingredient_groups": [
+    {
+     "group_key": "plat",
+     "name_fr": "Ingrédients",
+     "name_en": "Ingredients",
+     "order": 1
+    }
+   ],
+   "ingredients": [
+    {
+     "line_key": "ingredient-01",
+     "off_id": "en:wheat-semolina",
+     "name_fr_snapshot": "semoule de blé",
+     "quantity": 280.0,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": "Semoule de couscous précuite, grain moyen, pesée sèche.",
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-02",
+     "off_id": "en:chickpea",
+     "name_fr_snapshot": "pois chiche",
+     "quantity": 500.0,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": "En conserve, poids égoutté ; ne pas utiliser ce poids en grains secs.",
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-03",
+     "off_id": "en:courgette",
+     "name_fr_snapshot": "courgette",
+     "quantity": 700.0,
+     "unit_code": "g",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-04",
+     "off_id": "en:water",
+     "name_fr_snapshot": "eau",
+     "quantity": 340.0,
+     "unit_code": "ml",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-05",
+     "off_id": "en:olive-oil",
+     "name_fr_snapshot": "huile d'olive",
+     "quantity": 35.0,
+     "unit_code": "ml",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-06",
+     "off_id": "en:lemon",
+     "name_fr_snapshot": "citron",
+     "quantity": 1.0,
+     "unit_code": "piece",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-07",
+     "off_id": "en:cumin",
+     "name_fr_snapshot": "cumin",
+     "quantity": 1.0,
+     "unit_code": "tsp",
+     "quantity_text_fr": null,
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "linear"
+    },
+    {
+     "line_key": "ingredient-08",
+     "off_id": "en:salt",
+     "name_fr_snapshot": "sel",
+     "quantity": null,
+     "unit_code": null,
+     "quantity_text_fr": "au goût",
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "to_taste"
+    },
+    {
+     "line_key": "ingredient-09",
+     "off_id": "en:black-pepper",
+     "name_fr_snapshot": "poivre noir",
+     "quantity": null,
+     "unit_code": null,
+     "quantity_text_fr": "au goût",
+     "group_key": "plat",
+     "optional": false,
+     "preparation_fr": null,
+     "notes_fr": null,
+     "scaling_mode": "to_taste"
+    }
+   ],
+   "steps": [
+    {
+     "order": 1,
+     "instruction_fr": "Couper les courgettes en petits dés. Prendre une poêle. Les cuire 12 minutes dans 20 ml d'huile avec le cumin, le sel et le poivre. Ajouter les pois chiches en conserve rincés et chauffer 5 minutes.",
+     "instruction_en": "Finely dice the courgettes. In a frying pan, cook in 20 ml of oil with the cumin, salt and pepper for 12 minutes. Add the rinsed tinned chickpeas and heat for 5 minutes.",
+     "duration_minutes": null,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "ingredient-03",
+      "ingredient-05",
+      "ingredient-07",
+      "ingredient-08",
+      "ingredient-09",
+      "ingredient-02"
+     ],
+     "utensil_codes": [
+      "couteau",
+      "poele",
+      "passoire",
+      "spatule"
+     ],
+     "cooking_method_codes": [
+      "revenir"
+     ],
+     "parallel_group": null
+    },
+    {
+     "order": 2,
+     "instruction_fr": "Prendre une casserole. Pendant ce temps, porter l'eau à ébullition. La verser sur la semoule de couscous dans un saladier, couvrir 5 minutes puis égrainer à la fourchette avec le reste d'huile.",
+     "instruction_en": "Use a saucepan. Meanwhile, bring the water to the boil. Pour over the couscous in a mixing bowl, cover for 5 minutes, then fluff up with a fork and the remaining oil.",
+     "duration_minutes": null,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "ingredient-04",
+      "ingredient-01",
+      "ingredient-05"
+     ],
+     "utensil_codes": [
+      "casserole",
+      "saladier",
+      "fourchette"
+     ],
+     "cooking_method_codes": [
+      "reposer"
+     ],
+     "parallel_group": null
+    },
+    {
+     "order": 3,
+     "instruction_fr": "Incorporer les courgettes, les pois chiches et le jus du citron. Mélanger et servir chaud ou tiède.",
+     "instruction_en": "Stir in the courgettes, chickpeas and lemon juice. Mix and serve hot or warm.",
+     "duration_minutes": null,
+     "timer_minutes": null,
+     "temperature_c": null,
+     "ingredient_line_keys": [
+      "ingredient-03",
+      "ingredient-02",
+      "ingredient-06"
+     ],
+     "utensil_codes": [
+      "saladier",
+      "spatule"
+     ],
+     "cooking_method_codes": [],
+     "parallel_group": null
+    }
+   ],
+   "storage": null,
+   "batch_cooking": null,
+   "cuisine_code": "mediterraneenne",
+   "category_code": "plat-principal",
+   "suitable_meal_slots": [
+    "lunch",
+    "dinner"
+   ],
+   "image": "semoule-pois-chiches-courgettes",
+   "source": "generated/supplement-20261024-mediterraneenne-faciles.json"
+  }
+ ]
+}

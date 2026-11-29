@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Maquette v2 : accueil de l’application</title>
   <link rel="stylesheet" href="../directions/commun.css">
+  <link rel="stylesheet" href="polices-v2.css">
   <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -14,10 +15,9 @@
 <header class="tete">
   <a class="logo" href="index.html"><img src="/images/logo.webp" alt="Madeleine de Goût, accueil" width="738" height="160"></a>
   <nav class="nav" aria-label="Navigation principale">
-    <a href="#fonctionnalites">Fonctionnalités</a><a href="#comment">Comment ça marche</a><a href="#questions">Questions</a><a href="magazine.html" class="nav-magazine">Le magazine</a>
+    <a href="#recettes">Recettes</a><a href="#comment">Comment ça marche</a><a href="#fonctionnalites">Fonctionnalités</a><a href="#questions">Questions</a><a href="magazine.html" class="nav-magazine">Le magazine</a>
   </nav>
   <a class="bouton bouton-petit" href="/telecharger.html">Télécharger l’app</a>
-  <details class="menu-mobile"><summary>Menu</summary><nav aria-label="Navigation principale (mobile)"><a href="#fonctionnalites">Fonctionnalités</a><a href="#comment">Comment ça marche</a><a href="#questions">Questions</a><a href="magazine.html">Le magazine</a></nav></details>
 </header>
 
 <main id="contenu">
@@ -43,6 +43,15 @@
     <p><b>Les goûts de chacun</b>Ce que chaque membre aime, évite ou ne peut pas manger.</p>
     <p><b>Le frigo d’abord</b>Les ingrédients à finir entrent dans les menus.</p>
     <p><b>Une seule liste</b>Les courses de toute la semaine, rangées par rayon.</p>
+  </section>
+
+  <section id="recettes" class="recettes" aria-labelledby="recettes-titre">
+    <div class="recettes-tete">
+      <h2 id="recettes-titre">Ce soir, on mange quoi ?</h2>
+      <p>Quelques recettes du catalogue de l’application. Touchez une recette pour voir sa fiche complète, comme dans l’app.</p>
+    </div>
+    <!-- recettes:debut --><ul role="list" class="recettes-grille"><li class="recette-carte"><a href="recettes/hachis-parmentier.html"><img src="/images/plats/hachis-parmentier-640.webp" srcset="/images/plats/hachis-parmentier-320.webp 320w, /images/plats/hachis-parmentier-640.webp 640w" sizes="(min-width: 64rem) 22rem, (min-width: 48rem) 45vw, 90vw" width="640" height="480" alt="" loading="lazy"><span class="recette-titre">Hachis parmentier rapide</span><span class="recette-infos"><span>1 h 03</span><span>4 personnes</span></span></a></li><li class="recette-carte"><a href="recettes/pates-tomates-roquette.html"><img src="/images/plats/pates-tomates-roquette-640.webp" srcset="/images/plats/pates-tomates-roquette-320.webp 320w, /images/plats/pates-tomates-roquette-640.webp 640w" sizes="(min-width: 64rem) 22rem, (min-width: 48rem) 45vw, 90vw" width="640" height="480" alt="" loading="lazy"><span class="recette-titre">Pâtes aux tomates séchées et roquette</span><span class="recette-infos"><span>32 min</span><span>4 personnes</span></span></a></li><li class="recette-carte"><a href="recettes/veloute-carottes-thym.html"><img src="/images/plats/veloute-carottes-thym-640.webp" srcset="/images/plats/veloute-carottes-thym-320.webp 320w, /images/plats/veloute-carottes-thym-640.webp 640w" sizes="(min-width: 64rem) 22rem, (min-width: 48rem) 45vw, 90vw" width="640" height="480" alt="" loading="lazy"><span class="recette-titre">Velouté de carottes au thym</span><span class="recette-infos"><span>46 min</span><span>4 personnes</span><span>Vegan</span></span></a></li><li class="recette-carte"><a href="recettes/semoule-pois-chiches-courgettes.html"><img src="/images/plats/semoule-pois-chiches-courgettes-640.webp" srcset="/images/plats/semoule-pois-chiches-courgettes-320.webp 320w, /images/plats/semoule-pois-chiches-courgettes-640.webp 640w" sizes="(min-width: 64rem) 22rem, (min-width: 48rem) 45vw, 90vw" width="640" height="480" alt="" loading="lazy"><span class="recette-titre">Semoule aux pois chiches et courgettes citronnées</span><span class="recette-infos"><span>35 min</span><span>4 personnes</span></span></a></li><li class="recette-carte"><a href="recettes/gratin-pates-haricots-mozzarella.html"><img src="/images/plats/gratin-pates-haricots-mozzarella-640.webp" srcset="/images/plats/gratin-pates-haricots-mozzarella-320.webp 320w, /images/plats/gratin-pates-haricots-mozzarella-640.webp 640w" sizes="(min-width: 64rem) 22rem, (min-width: 48rem) 45vw, 90vw" width="640" height="480" alt="" loading="lazy"><span class="recette-titre">Gratin de pâtes aux haricots blancs et mozzarella</span><span class="recette-infos"><span>50 min</span><span>4 personnes</span></span></a></li><li class="recette-carte"><a href="recettes/omelette-pommes-terre.html"><img src="/images/plats/omelette-pommes-terre-640.webp" srcset="/images/plats/omelette-pommes-terre-320.webp 320w, /images/plats/omelette-pommes-terre-640.webp 640w" sizes="(min-width: 64rem) 22rem, (min-width: 48rem) 45vw, 90vw" width="640" height="480" alt="" loading="lazy"><span class="recette-titre">Omelette aux pommes de terre</span><span class="recette-infos"><span>45 min</span><span>4 personnes</span></span></a></li></ul><!-- recettes:fin -->
+    <p class="recettes-suite"><a class="bouton" href="/telecharger.html">Voir toutes les recettes dans l’app</a></p>
   </section>
 
   <section id="comment" class="etapes" aria-labelledby="comment-titre">

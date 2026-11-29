@@ -5,20 +5,22 @@
 body { font-size: 1.0625rem; }
 h1, h2, h3 { font-family: var(--sans); }
 
-.tete { display: flex; align-items: center; gap: 1rem; max-width: var(--page); margin: 0 auto; padding: 1rem var(--goutiere); }
+.tete { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; max-width: var(--page); margin: 0 auto; padding: .9rem var(--goutiere) .4rem; }
 .logo { margin-right: auto; }
 .logo img { width: 12rem; }
-.nav { display: none; gap: .25rem; }
-.nav a { font: 800 .95rem/1 var(--sans); text-decoration: none; padding: .85rem .9rem; border-radius: 999px; }
-.nav a:hover { background: var(--lavande-voile); }
-.nav .nav-magazine { margin-left: .5rem; padding-left: 1.2rem; border-left: 2px solid var(--sable); border-radius: 0; }
-.nav .nav-magazine:hover { background: none; color: var(--lavande-encre); }
-.menu-mobile summary { list-style: none; cursor: pointer; font: 800 .95rem/1 var(--sans); padding: .8rem 1rem; border-radius: 999px; background: var(--lavande-voile); }
-.menu-mobile summary::-webkit-details-marker { display: none; }
-.menu-mobile[open] nav { position: absolute; left: var(--goutiere); right: var(--goutiere); margin-top: .6rem; display: grid; background: var(--blanc); border-radius: 1.2rem; padding: .5rem; z-index: 10; box-shadow: 0 0 0 1px var(--sable); }
-.menu-mobile nav a { padding: .95rem 1rem; font: 800 1.05rem/1.2 var(--sans); text-decoration: none; border-radius: .8rem; }
-@media (min-width: 64rem) { .nav { display: flex; } .menu-mobile { display: none; } }
-@media (max-width: 63.99rem) { .logo img { width: 8.5rem; } .tete { gap: .6rem; } }
+.nav { order: 3; flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .2rem; padding: .2rem 0 .5rem; }
+.nav a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 2.75rem; font: 700 .95rem/1 var(--sans); text-decoration: none; padding: 0 .85rem; border-radius: 999px; }
+.nav a:first-child { padding-left: 0; }
+.nav a:hover, .nav a[aria-current] { color: var(--lavande-encre); }
+.nav .nav-magazine { padding: 0 1rem; background: var(--chocolat); color: var(--creme); }
+.nav .nav-magazine:hover { background: var(--lavande-encre); color: var(--blanc); }
+@media (min-width: 64rem) {
+  .tete { flex-wrap: nowrap; padding-bottom: .9rem; }
+  .nav { order: 0; flex: 0 1 auto; margin: 0; padding: 0; overflow: visible; }
+  .nav a:first-child { padding-left: .85rem; }
+  .nav .nav-magazine { margin-left: .6rem; }
+}
+@media (max-width: 63.99rem) { .logo img { width: 9rem; } }
 
 .bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.4rem; background: var(--lavande-encre); color: var(--blanc); font: 800 1rem/1 var(--sans); text-decoration: none; border-radius: 999px; }
 .bouton:hover { background: var(--chocolat); }
@@ -29,11 +31,11 @@ h1, h2, h3 { font-family: var(--sans); }
 .hero { max-width: var(--page); margin: 0 auto; padding: 1.5rem var(--goutiere) 3rem; display: grid; gap: 2.5rem; align-items: center; }
 @media (min-width: 64rem) { .hero { grid-template-columns: 1.1fr 1fr; padding-top: 3rem; padding-bottom: 4.5rem; } }
 .hero-app { display: inline-block; font: 800 .95rem/1 var(--sans); color: var(--lavande-encre); background: var(--lavande-voile); padding: .55rem .85rem; border-radius: 999px; }
-.hero h1 { font: 900 clamp(2.4rem, 5.6vw, 4.4rem)/1.02 var(--sans); letter-spacing: -.025em; margin: 1.1rem 0 1.1rem; max-width: 14ch; text-wrap: balance; }
-.hero-chapo { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.55; color: var(--brun-texte); max-width: 32rem; font-weight: 600; }
+.hero h1 { font: 400 clamp(2.6rem, 6vw, 4.8rem)/1 var(--titre); letter-spacing: -.01em; margin: 1.1rem 0 1.1rem; max-width: 14ch; text-wrap: balance; }
+.hero-chapo { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.55; color: var(--brun-texte); max-width: 32rem; font-weight: 450; }
 .stores { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.8rem; }
-.store { display: inline-flex; align-items: center; gap: .7rem; min-height: 3.5rem; padding: .5rem 1.3rem .5rem 1rem; background: var(--blanc); border: 2px solid var(--chocolat); border-radius: 1rem; text-decoration: none; font: 900 1.1rem/1.1 var(--sans); }
-.store small { display: block; font-size: .75rem; font-weight: 700; color: var(--brun-texte); }
+.store { display: inline-flex; align-items: center; gap: .7rem; min-height: 3.5rem; padding: .5rem 1.3rem .5rem 1rem; background: var(--blanc); border: 2px solid var(--chocolat); border-radius: 1rem; text-decoration: none; font: 700 1.1rem/1.1 var(--sans); }
+.store small { display: block; font-size: .8125rem; font-weight: 700; color: var(--brun-texte); }
 .store img { width: 1.6rem; height: 1.6rem; }
 .store:hover { background: var(--lavande-voile); }
 .hero-note { margin-top: .9rem; font: 700 .875rem/1.4 var(--sans); color: var(--brun-texte); }
@@ -47,28 +49,28 @@ h1, h2, h3 { font-family: var(--sans); }
 /* Trois promesses : du texte, pas des cartes */
 .promesses { max-width: var(--page); margin: 0 auto; padding: 0 var(--goutiere); display: grid; gap: 1.25rem; }
 @media (min-width: 48rem) { .promesses { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
-.promesses p { padding-top: 1rem; border-top: 3px solid var(--caramel); color: var(--brun-texte); font-weight: 600; }
+.promesses p { padding-top: 1rem; border-top: 3px solid var(--caramel); color: var(--brun-texte); font-weight: 450; }
 .promesses p:nth-child(2) { border-top-color: var(--lavande); }
 .promesses p:nth-child(3) { border-top-color: var(--pervenche); }
-.promesses b { display: block; font: 900 1.25rem/1.25 var(--sans); color: var(--chocolat); margin-bottom: .3rem; }
+.promesses b { display: block; font: 400 1.4rem/1.2 var(--titre); color: var(--chocolat); margin-bottom: .3rem; }
 
 /* Comment ça marche : une vraie séquence, donc numérotée */
 .etapes { max-width: var(--page); margin: 5rem auto 0; padding: 0 var(--goutiere); }
-.etapes h2, .autres h2, .questions h2 { font: 900 clamp(1.9rem, 3.6vw, 2.8rem)/1.08 var(--sans); letter-spacing: -.02em; margin-bottom: 1.8rem; }
+.etapes h2, .autres h2, .questions h2 { font: 400 clamp(1.9rem, 3.6vw, 2.8rem)/1.08 var(--titre); letter-spacing: -.02em; margin-bottom: 1.8rem; }
 .etapes ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; counter-reset: e; }
 @media (min-width: 48rem) { .etapes ol { grid-template-columns: repeat(3, 1fr); } }
 .etapes li { counter-increment: e; background: var(--blanc); border-radius: var(--rayon); padding: 1.5rem 1.5rem 1.7rem; }
-.etapes li::before { content: counter(e); display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--beurre); font: 900 1.25rem/1 var(--sans); margin-bottom: 1rem; }
-.etapes h3 { font: 900 1.3rem/1.2 var(--sans); margin-bottom: .4rem; }
-.etapes p { color: var(--brun-texte); font-weight: 600; }
+.etapes li::before { content: counter(e); display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--beurre); font: 400 1.25rem/1 var(--titre); margin-bottom: 1rem; }
+.etapes h3 { font: 400 1.3rem/1.2 var(--titre); margin-bottom: .4rem; }
+.etapes p { color: var(--brun-texte); font-weight: 450; }
 
 /* Fonctionnalités : capture réelle + texte, en alternance */
 .fonction { max-width: 62rem; margin: 5rem auto 0; padding: 0 var(--goutiere); display: grid; gap: 2rem; align-items: center; }
 @media (min-width: 48rem) { .fonction { grid-template-columns: 17rem 1fr; gap: 4rem; } .fonction-inverse { grid-template-columns: 1fr 17rem; } .fonction-inverse img { order: 2; } }
 .fonction img { width: min(60vw, 17rem); justify-self: center; border: .45rem solid var(--chocolat); border-radius: 2rem; background: var(--chocolat); }
 .fonction-nom { font: 800 .95rem/1 var(--sans); color: var(--caramel-encre); }
-.fonction h2 { font: 900 clamp(1.7rem, 3vw, 2.4rem)/1.1 var(--sans); letter-spacing: -.02em; margin: .6rem 0 .8rem; }
-.fonction p:last-child { font-size: 1.1rem; color: var(--brun-texte); font-weight: 600; max-width: 32rem; }
+.fonction h2 { font: 400 clamp(1.7rem, 3vw, 2.4rem)/1.1 var(--titre); letter-spacing: -.02em; margin: .6rem 0 .8rem; }
+.fonction p:last-child { font-size: 1.1rem; color: var(--brun-texte); font-weight: 450; max-width: 32rem; }
 
 .autres { max-width: var(--page); margin: 6rem auto 0; padding: 0 var(--goutiere); }
 .autres ul { display: grid; gap: 1rem; }
@@ -76,27 +78,27 @@ h1, h2, h3 { font-family: var(--sans); }
 @media (min-width: 64rem) { .autres ul { grid-template-columns: repeat(3, 1fr); } }
 .autres li { background: var(--lavande-voile); border-radius: var(--rayon); padding: 1.4rem 1.5rem; }
 .autres li:nth-child(3n+2) { background: var(--beurre-voile); }
-.autres h3 { font: 900 1.2rem/1.25 var(--sans); margin-bottom: .3rem; }
-.autres p { color: var(--brun-texte); font-weight: 600; }
+.autres h3 { font: 400 1.2rem/1.25 var(--titre); margin-bottom: .3rem; }
+.autres p { color: var(--brun-texte); font-weight: 450; }
 .note { margin-top: 1rem; font: 700 .8125rem/1.4 var(--sans); color: var(--brun-texte); }
 
 .confiance { max-width: 62rem; margin: 6rem auto 0; padding: 2rem var(--goutiere); display: grid; gap: 1.5rem; align-items: center; }
 @media (min-width: 48rem) { .confiance { grid-template-columns: 10rem 1fr; gap: 2.5rem; } }
 .confiance img { width: 7.5rem; }
-.confiance h2 { font: 900 clamp(1.7rem, 3vw, 2.3rem)/1.1 var(--sans); margin-bottom: .8rem; }
-.confiance ul { margin: 0 0 1rem; padding-left: 1.2rem; font-weight: 600; }
+.confiance h2 { font: 400 clamp(1.7rem, 3vw, 2.3rem)/1.1 var(--titre); margin-bottom: .8rem; }
+.confiance ul { margin: 0 0 1rem; padding-left: 1.2rem; font-weight: 450; }
 .confiance li { padding: .2rem 0; }
 
 .questions { max-width: 50rem; margin: 5rem auto 0; padding: 0 var(--goutiere); }
 .questions details { border-top: 2px solid var(--sable); }
 .questions details:last-of-type { border-bottom: 2px solid var(--sable); }
 .questions summary { cursor: pointer; padding: 1.1rem 0; font: 800 1.1rem/1.35 var(--sans); }
-.questions details p { padding-bottom: 1.1rem; color: var(--brun-texte); font-weight: 600; }
+.questions details p { padding-bottom: 1.1rem; color: var(--brun-texte); font-weight: 450; }
 .questions a { color: var(--lavande-encre); }
 
 .final { margin: 6rem auto 0; max-width: calc(var(--page) - 2 * var(--goutiere)); background: var(--lavande); border-radius: 2rem; padding: clamp(2.5rem, 6vw, 4rem) var(--goutiere); text-align: center; }
 @media (max-width: 78rem) { .final { margin-left: var(--goutiere); margin-right: var(--goutiere); } }
-.final h2 { font: 900 clamp(1.9rem, 4vw, 3rem)/1.08 var(--sans); max-width: 24ch; text-wrap: balance; margin: 0 auto; color: var(--chocolat); }
+.final h2 { font: 400 clamp(1.9rem, 4vw, 3rem)/1.08 var(--titre); max-width: 24ch; text-wrap: balance; margin: 0 auto; color: var(--chocolat); }
 .final .stores { justify-content: center; }
 
 .pied { max-width: var(--page); margin: 0 auto; padding: 3rem var(--goutiere); display: grid; gap: 1rem; }
@@ -104,3 +106,27 @@ h1, h2, h3 { font-family: var(--sans); }
 .pied img { width: 9rem; }
 .pied nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; justify-content: flex-end; }
 .pied nav a { padding: .6rem 0; font: 800 .9rem/1.2 var(--sans); }
+
+/* Recettes du catalogue : la vitrine de ce que l'app propose */
+.recettes { max-width: var(--page); margin: 4.5rem auto 0; padding: 0 var(--goutiere); }
+.recettes-tete { display: grid; gap: .6rem; margin-bottom: 1.6rem; }
+@media (min-width: 64rem) { .recettes-tete { grid-template-columns: 1fr 1fr; align-items: end; gap: 3rem; } }
+.recettes h2 { font: 400 clamp(2rem, 4vw, 3rem)/1.05 var(--titre); }
+.recettes-tete p { color: var(--brun-texte); max-width: 30rem; }
+.recettes-grille { display: grid; gap: 1.5rem 1rem; grid-template-columns: 1fr; }
+@media (min-width: 30rem) { .recettes-grille { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64rem) { .recettes-grille { grid-template-columns: repeat(3, 1fr); gap: 2rem 1.5rem; } }
+.recette-carte a { display: grid; gap: .5rem; text-decoration: none; }
+.recette-carte img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 1.2rem; transition: transform .2s ease; }
+.recette-carte a:hover img { transform: scale(1.015); }
+.recette-titre { font: 400 1.35rem/1.2 var(--titre); }
+.recette-carte a:hover .recette-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.recette-infos { display: flex; flex-wrap: wrap; gap: .35rem; }
+.recette-infos span { font: 700 .8125rem/1 var(--sans); padding: .45rem .6rem; border-radius: 999px; background: var(--beurre-voile); }
+.recette-infos span:nth-child(3) { background: var(--lavande-voile); }
+.recettes-suite { margin-top: 2rem; text-align: center; }
+
+@media (max-width: 47.99rem) { .nav a[href="#comment"] { display: none; } .nav a { padding: 0 .6rem; } }
+@media (max-width: 22rem) { .logo img { width: 7.5rem; } .tete .bouton-petit { padding: 0 .8rem; } }
+.hero-app { border-radius: 1rem; line-height: 1.25; }
+.autres-recettes h2 { margin-bottom: 1.5rem; }
