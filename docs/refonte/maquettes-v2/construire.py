@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Maquette v2 : une page par recette du catalogue, et les cartes de l'accueil.
+"""Maquette v2 : construit les parties communes de toutes les pages.
+
+- L'en-tête et le pied de page, identiques partout (entre <!-- tete --> et <!-- /tete -->,
+  <!-- pied --> et <!-- /pied -->), avec le lien de la rubrique en cours marqué aria-current.
+- Une page par recette du catalogue, et les cartes de l'accueil et de la page Recettes.
 
 Source : recettes-catalogue.json, extrait le 29 novembre 2026 de
 Meal-App/data/recipes/generated (les sept recettes dont le site a déjà les visuels,
@@ -7,7 +11,7 @@ voir images/plats/README.md). Aucune valeur n'est inventée : temps, portions,
 ingrédients, étapes et conservation viennent du catalogue. Les valeurs
 nutritionnelles ne sont pas affichées : elles sont calculées dans l'app.
 
-Usage : python3 docs/refonte/maquettes-v2/generer_recettes.py
+Usage : python3 docs/refonte/maquettes-v2/construire.py
 """
 from html import escape
 from pathlib import Path
@@ -63,6 +67,41 @@ def nom(i: dict) -> str:
     return n
 
 
+NAV = [('recettes.html', 'Recettes', 'recettes'), ('fonctionnalites.html', 'Fonctionnalités', 'fonctionnalites'),
+       ('magazine.html', 'Magazine', 'magazine')]
+# Rubrique de chaque page : le lien correspondant de l'en-tête est marqué.
+RUBRIQUE = {'index.html': None, 'recettes.html': 'recettes', 'fonctionnalites.html': 'fonctionnalites',
+            'questions.html': None, 'magazine.html': 'magazine', 'article.html': 'magazine'}
+
+
+def tete(rubrique, page: str, r: str = '') -> str:
+    liens = ''
+    for href, texte, cle in NAV:
+        courant = ' aria-current="page"' if href == page else (' aria-current="true"' if cle == rubrique else '')
+        classe = ' class="nav-magazine"' if cle == 'magazine' else ''
+        liens += f'<a href="{r}{href}"{classe}{courant}>{texte}</a>'
+    return ('<header class="tete"><div class="tete-int">\n'
+            f'  <a class="logo" href="{r}index.html"><img src="/images/logo.webp" alt="Madeleine de Goût, accueil" width="738" height="160"></a>\n'
+            f'  <nav class="nav" aria-label="Navigation principale">{liens}</nav>\n'
+            '  <a class="bouton bouton-petit" href="/telecharger.html">Télécharger l’app</a>\n'
+            '</div></header>')
+
+
+def pied(r: str = '') -> str:
+    return ('<footer class="pied"><div class="pied-int">\n'
+            '  <div class="pied-marque"><img src="/images/logo.webp" alt="Madeleine de Goût" width="738" height="160" loading="lazy">'
+            '<p>L’application qui prépare les dîners de la semaine de toute la famille, et un magazine sur l’alimentation qui cite ses sources.</p></div>\n'
+            f'  <nav aria-label="L’application"><p class="pied-titre">L’application</p><a href="{r}fonctionnalites.html">Fonctionnalités</a><a href="{r}recettes.html">Recettes</a><a href="{r}questions.html">Questions</a><a href="/telecharger.html">Télécharger</a></nav>\n'
+            f'  <nav aria-label="Le magazine"><p class="pied-titre">Le magazine</p><a href="{r}magazine.html">Dernières parutions</a><a href="/guides/">Guides pratiques</a><a href="/comparatifs/">Comparatifs</a><a href="#">Notre méthode éditoriale</a></nav>\n'
+            '  <nav aria-label="Madeleine de Goût"><p class="pied-titre">Madeleine de Goût</p><a href="#">À propos</a><a href="#">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="mailto:paul@madeleine-de-gout.com">Nous écrire</a></nav>\n'
+            '</div></footer>')
+
+
+def habiller(html: str, rubrique, page: str, r: str = '') -> str:
+    html = re.sub(r'<!-- tete -->.*?<!-- /tete -->', lambda m: f'<!-- tete -->{tete(rubrique, page, r)}<!-- /tete -->', html, flags=re.S)
+    return re.sub(r'<!-- pied -->.*?<!-- /pied -->', lambda m: f'<!-- pied -->{pied(r)}<!-- /pied -->', html, flags=re.S)
+
+
 def carte(r: dict, prefixe: str = 'recettes/') -> str:
     t = r['times']
     regime = next((ETIQUETTES[x] for x in r['tags'] if x in ('vegan', 'vegetarien')), '')
@@ -115,15 +154,11 @@ def page(r: dict) -> str:
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
-<p class="maquette-bandeau">Maquette v2 · fiche recette. Contenu réel du catalogue de l’application. <a href="../index.html">Retour à l’accueil</a></p>
-<header class="tete">
-  <a class="logo" href="../index.html"><img src="/images/logo.webp" alt="Madeleine de Goût, accueil" width="738" height="160"></a>
-  <nav class="nav" aria-label="Navigation principale"><a href="../index.html#recettes" aria-current="true">Recettes</a><a href="../index.html#comment">Comment ça marche</a><a href="../index.html#fonctionnalites">Fonctionnalités</a><a href="../index.html#questions">Questions</a><a href="../magazine.html" class="nav-magazine">Le magazine</a></nav>
-  <a class="bouton bouton-petit" href="/telecharger.html">Télécharger l’app</a>
-</header>
+<p class="maquette-bandeau">Maquette v2 · fiche recette. Contenu réel du catalogue de l’application. <a href="../recettes.html">Toutes les recettes</a></p>
+<!-- tete --><!-- /tete -->
 <main id="contenu">
   <article class="recette">
-    <nav class="ariane" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a><a href="../index.html#recettes">Recettes</a></nav>
+    <nav class="ariane" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a><a href="../recettes.html">Recettes</a></nav>
     <div class="recette-tete">
       <figure class="recette-image">
         <img src="/images/plats/{r["image"]}-640.webp" srcset="/images/plats/{r["image"]}-320.webp 320w, /images/plats/{r["image"]}-640.webp 640w" sizes="(min-width: 64rem) 34rem, 100vw" width="640" height="480" alt="{escape(r["title_fr"])}, visuel du catalogue" fetchpriority="high">
@@ -158,10 +193,7 @@ def page(r: dict) -> str:
     <ul role="list" class="recettes-grille">{autres}</ul>
   </section>
 </main>
-<footer class="pied">
-  <img src="/images/logo.webp" alt="Madeleine de Goût" width="738" height="160">
-  <nav aria-label="Pied de page"><a href="../magazine.html">Le magazine</a><a href="/comparatifs/">Comparatifs</a><a href="#">À propos</a><a href="#">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a></nav>
-</footer>
+<!-- pied --><!-- /pied -->
 </body>
 </html>
 '''
@@ -169,11 +201,20 @@ def page(r: dict) -> str:
 
 (ICI / 'recettes').mkdir(exist_ok=True)
 for r in RECETTES:
-    (ICI / 'recettes' / f'{r["image"]}.html').write_text(page(r), encoding='utf-8')
-# Cartes de l'accueil, entre deux marqueurs
-accueil = ICI / 'index.html'
-html = accueil.read_text(encoding='utf-8')
-cartes = '<ul role="list" class="recettes-grille">' + ''.join(carte(r) for r in RECETTES[:6]) + '</ul>'
-html = re.sub(r'<!-- recettes:debut -->.*?<!-- recettes:fin -->', f'<!-- recettes:debut -->{cartes}<!-- recettes:fin -->', html, flags=re.S)
-accueil.write_text(html, encoding='utf-8')
-print(f'{len(RECETTES)} fiches recettes, {min(6, len(RECETTES))} cartes sur l’accueil')
+    (ICI / 'recettes' / f'{r["image"]}.html').write_text(habiller(page(r), 'recettes', '', '../'), encoding='utf-8')
+
+
+def cartes(html: str, recettes: list) -> str:
+    grille = '<ul role="list" class="recettes-grille">' + ''.join(carte(r) for r in recettes) + '</ul>'
+    return re.sub(r'<!-- recettes:debut -->.*?<!-- recettes:fin -->', lambda m: f'<!-- recettes:debut -->{grille}<!-- recettes:fin -->', html, flags=re.S)
+
+
+for nom_page, rubrique in RUBRIQUE.items():
+    chemin = ICI / nom_page
+    html = chemin.read_text(encoding='utf-8')
+    if nom_page == 'index.html':
+        html = cartes(html, RECETTES[:6])
+    elif nom_page == 'recettes.html':
+        html = cartes(html, RECETTES)
+    chemin.write_text(habiller(html, rubrique, nom_page), encoding='utf-8')
+print(f'{len(RECETTES)} fiches recettes, {len(RUBRIQUE)} pages habillées')

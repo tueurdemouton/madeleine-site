@@ -145,5 +145,12 @@ La maquette v2 (`docs/refonte/maquettes-v2/`) en tire les conséquences :
 ### Deuxième retour, 29 novembre 2026
 
 - **Police retenue : DM Serif Display et DM Sans** (avec DM Serif Text pour la lecture), la même pour l'app et le magazine.
-- **Les recettes sont sur l'accueil** (« Ce soir, on mange quoi ? ») : 6 recettes réelles du catalogue, chacune avec sa fiche complète (`maquettes-v2/recettes/<recette>.html`, générée par `generer_recettes.py` à partir de `recettes-catalogue.json`). Une fiche comprend les temps, les portions, le niveau, les ingrédients avec leurs quantités, les étapes, la conservation et l'encart « Dans l'application ».
+- **Les recettes sont sur l'accueil** (« Ce soir, on mange quoi ? ») : 6 recettes réelles du catalogue, chacune avec sa fiche complète (`maquettes-v2/recettes/<recette>.html`, générée par `construire.py`, anciennement `generer_recettes.py` à partir de `recettes-catalogue.json`). Une fiche comprend les temps, les portions, le niveau, les ingrédients avec leurs quantités, les étapes, la conservation et l'encart « Dans l'application ».
 - **Plus de menu déroulant** : les liens sont toujours visibles, sur deux lignes sur mobile ; « Le magazine » est un bouton chocolat bien distinct.
+
+### Troisième retour, 29 novembre 2026
+
+- **Le magazine doit appartenir au même site.** L'ancienne page reprenait la direction A : cadre, filets, autre en-tête. Désormais le magazine et ses articles ont le même en-tête, le même pied de page, les mêmes cartes arrondies et le même fond crème que l'accueil. Le magazine se reconnaît à ses rubriques, à sa une et au DM Serif Text des articles.
+- **Plus d'ancres dans le menu.** « Recettes », « Fonctionnalités » et « Questions » faisaient défiler l'accueil ; ce sont maintenant des pages : `recettes.html` (tout le catalogue de la maquette), `fonctionnalites.html` (comment ça marche, captures, « Et aussi »), `questions.html`. L'en-tête garde trois liens, Recettes, Fonctionnalités et Magazine ; Questions est dans le pied de page et au bas des pages de l'app.
+- L'accueil garde l'essentiel (premier écran, recettes, comment ça marche) et ajoute une vitrine de trois articles du magazine pour passer d'un univers à l'autre.
+- En-tête et pied sont écrits par `maquettes-v2/construire.py` dans toutes les pages, pour qu'ils restent identiques.

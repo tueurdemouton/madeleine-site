@@ -1,24 +1,35 @@
-/* Le magazine sur sa propre page : la une sans encart d'application. */
-.titre-magazine { font: 400 1.5rem/1 var(--serif); font-variation-settings: "opsz" 72; padding-left: 1.2rem; border-left: var(--filet); }
-.titre-magazine a { text-decoration: none; }
-@media (max-width: 63.99rem) { .titre-magazine { display: none; } }
-.rubriques { margin-top: 0; }
-.une-magazine { align-items: center; }
-@media (min-width: 64rem) {
-  .une-magazine { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem; }
-  .une-magazine .une-texte { padding-right: 0; border-right: 0; }
-}
-.une-magazine .planche img { aspect-ratio: 4 / 5; object-fit: cover; }
-.lettre img { width: 5.5rem; }
-@media (min-width: 48rem) { .lettre img { width: 7rem; } }
+/* Le magazine dans l'habillage du site : même en-tête, même pied, mêmes cartes que l'app.
+   Ce qui le distingue : les rubriques, la une et la typographie de lecture (DM Serif Text). */
+.rubriques { max-width: var(--page); margin: 1.6rem auto 0; padding: 0 var(--goutiere); display: flex; flex-wrap: wrap; gap: .5rem; }
+.rubriques a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; background: var(--blanc); font: 700 .9rem/1.2 var(--sans); text-decoration: none; box-shadow: inset 0 0 0 1px var(--sable); }
+.rubriques a:hover { background: var(--lavande-voile); color: var(--lavande-encre); }
+.rubriques a[aria-current] { background: var(--chocolat); color: var(--creme); box-shadow: none; }
+.rubriques .recherche::before { content: ""; width: .8rem; height: .8rem; margin-right: .45rem; border: 2px solid currentColor; border-radius: 50%; }
 
-/* Police v2 : DM Serif Display pour les titres, DM Serif Text pour lire, DM Sans pour l'interface. */
-.une h1, .titre-section, .breve h3, .lettre h2, .titre-magazine, .article h1, .article-corps h2, .questions h2, .sources h2, .associes h2, .infographie caption b, .citation blockquote, .associes li > a { font-family: var(--titre) !important; font-weight: 400 !important; letter-spacing: -.005em !important; }
-.chapo, .planche figcaption { font-family: var(--serif); }
-/* Menu toujours visible, sans déroulant : seconde ligne sur mobile */
-.tete { flex-wrap: wrap; }
-.tete .nav { display: flex; flex-wrap: wrap; order: 3; flex: 1 0 100%; gap: 0 1.2rem; }
-.tete .nav a { flex: 0 0 auto; }
-.tete .bouton-petit { display: inline-flex; }
-@media (max-width: 63.99rem) { .logo { margin-right: auto; } .logo img { width: 9rem !important; } .tete { gap: .3rem 1rem; padding-bottom: .2rem; } }
-@media (min-width: 64rem) { .tete { flex-wrap: nowrap; } .tete .nav { order: 0; flex: 0 1 auto; margin-left: auto; overflow: visible; } }
+.etiquette { display: inline-block; background: var(--beurre); color: var(--chocolat); font: 800 .8125rem/1 var(--sans); padding: .5rem .75rem; border-radius: 999px; }
+.chapo { font: 400 clamp(1.1rem, 1.7vw, 1.3rem)/1.55 var(--serif); color: var(--brun-texte); max-width: 40rem; }
+.signature { margin-top: 1.1rem; font: 700 .875rem/1.4 var(--sans); display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.signature span { font-weight: 600; color: var(--brun-texte); }
+
+/* La une : une grande carte, image et texte */
+.une { max-width: var(--page); margin: 2rem auto 0; padding: 0 var(--goutiere); display: grid; gap: 1.5rem; align-items: center; }
+@media (min-width: 64rem) { .une { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3.5rem; } }
+.une-image img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 1.6rem; }
+@media (min-width: 64rem) { .une-image img { aspect-ratio: 5 / 4; } }
+.une h2 { font: 400 clamp(2rem, 4vw, 3.2rem)/1.05 var(--titre); letter-spacing: -.01em; margin: 1rem 0 1rem; text-wrap: balance; }
+.une h2 a { text-decoration: none; }
+.une h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+.une-credit { margin-top: 1rem; font: 600 .8125rem/1.4 var(--sans); color: var(--brun-texte); }
+
+.parutions { max-width: var(--page); margin: 4.5rem auto 0; padding: 0 var(--goutiere); }
+.parutions h2 { font: 400 clamp(1.9rem, 3.6vw, 2.6rem)/1.08 var(--titre); margin-bottom: 1.6rem; }
+
+/* La lettre du dimanche : le même encart beurre que l'app */
+.lettre { max-width: calc(var(--page) - 2 * var(--goutiere)); margin: 5rem auto 0; display: grid; grid-template-columns: 5rem 1fr; gap: 1.25rem; align-items: center; padding: 1.6rem; background: var(--beurre); border-radius: 1.6rem; }
+@media (max-width: 78rem) { .lettre { margin-left: var(--goutiere); margin-right: var(--goutiere); } }
+@media (min-width: 48rem) { .lettre { grid-template-columns: 8rem 1fr; padding: 2rem 2.5rem; gap: 2rem; } }
+.lettre h2 { font: 400 clamp(1.6rem, 3vw, 2.2rem)/1.1 var(--titre); margin-bottom: .4rem; }
+.lettre p { margin-bottom: 1rem; max-width: 34rem; font-weight: 500; }
+.lettre .bouton { background: var(--chocolat); }
+.lettre .bouton:hover { background: var(--lavande-encre); }
+@media (max-width: 29.99rem) { .lettre { grid-template-columns: 1fr; } .lettre img { width: 4.5rem; } }

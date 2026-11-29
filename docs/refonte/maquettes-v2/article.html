@@ -6,19 +6,18 @@
   <title>Maquette v2 : article du magazine</title>
   <link rel="stylesheet" href="../directions/commun.css">
   <link rel="stylesheet" href="polices-v2.css">
-  <link rel="stylesheet" href="../directions/a-cahier/cahier.css">
-  <link rel="stylesheet" href="../directions/a-cahier/cahier-article.css">
+  <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="magazine.css">
+  <link rel="stylesheet" href="article.css">
 </head>
 <body class="article-page">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
-<p class="maquette-bandeau">Maquette v2 · article du magazine (gabarit vulgarisation scientifique). Contenu réel, sources vérifiées. <a href="magazine.html">Retour au magazine</a></p>
-<div class="page">
-  <header class="tete">
-    <a class="logo" href="index.html"><img src="/images/logo.webp" alt="Madeleine de Goût, accueil" width="738" height="160"></a>
-    <nav class="nav" aria-label="Navigation principale"><a href="index.html">L’application</a><a href="magazine.html" aria-current="true">Le magazine</a><a href="index.html#recettes">Recettes</a><a href="#">À propos</a></nav>
-    <a class="bouton bouton-petit" href="/telecharger.html">Télécharger l’app</a>
-  </header>
+<p class="maquette-bandeau">Maquette v2 · article du magazine (gabarit vulgarisation scientifique), dans l’habillage du site. Contenu réel, sources vérifiées. <a href="magazine.html">Retour au magazine</a></p>
+<!-- tete --><header class="tete"><div class="tete-int">
+  <a class="logo" href="index.html"><img src="/images/logo.webp" alt="Madeleine de Goût, accueil" width="738" height="160"></a>
+  <nav class="nav" aria-label="Navigation principale"><a href="recettes.html">Recettes</a><a href="fonctionnalites.html">Fonctionnalités</a><a href="magazine.html" class="nav-magazine" aria-current="true">Magazine</a></nav>
+  <a class="bouton bouton-petit" href="/telecharger.html">Télécharger l’app</a>
+</div></header><!-- /tete -->
   <main id="contenu">
     <article class="article">
       <header class="article-tete">
@@ -54,9 +53,13 @@
       </div>
     </article>
     <section class="associes" aria-labelledby="associes-titre"><h2 id="associes-titre">À lire aussi</h2><ul role="list"><li><img src="/images/plats/legumes-racines-rotis-320.webp" width="320" height="240" alt="" loading="lazy"><p class="rubrique">Organisation et menus</p><a href="/guides/organiser-repas-famille-gouts-differents/">Organiser les repas d’une famille aux goûts différents</a></li><li><img src="/images/plats/veloute-carottes-thym-320.webp" width="320" height="240" alt="" loading="lazy"><p class="rubrique">Cuisine et techniques</p><a href="#">Batch cooking d’hiver : préparer cinq dîners familiaux</a></li><li><img src="/images/plats/pates-tomates-roquette-320.webp" width="320" height="240" alt="" loading="lazy"><p class="rubrique">Comparatifs</p><a href="/comparatifs/madeleine-vs-jow/">Madeleine ou Jow : le panier connecté ou le quotidien du foyer ?</a></li></ul></section>
-    <section class="lettre champ champ-lilas" aria-labelledby="lettre-titre"><img src="/images/mascotte.webp" width="600" height="640" alt="" loading="lazy"><div><h2 id="lettre-titre">La lettre du dimanche</h2><p>Une étude expliquée, une idée de menu et une recette, chaque dimanche. Sans publicité.</p><a class="bouton bouton-clair" href="mailto:paul@madeleine-de-gout.com?subject=Inscription%20%C3%A0%20la%20lettre">S’inscrire par e-mail</a></div></section>
+    <section class="lettre" aria-labelledby="lettre-titre"><img src="/images/mascotte.webp" width="600" height="640" alt="" loading="lazy"><div><h2 id="lettre-titre">La lettre du dimanche</h2><p>Une étude expliquée, une idée de menu et une recette, chaque dimanche. Sans publicité.</p><a class="bouton" href="mailto:paul@madeleine-de-gout.com?subject=Inscription%20%C3%A0%20la%20lettre">S’inscrire par e-mail</a></div></section>
   </main>
-  <footer id="apropos" class="pied"><div><img src="/images/logo.webp" alt="Madeleine de Goût" width="738" height="160"><p>Un magazine sur l’alimentation et une application pour organiser les dîners du foyer. Chaque article cite ses sources.</p></div><nav aria-label="Pied de page"><a href="#">À propos</a><a href="#">Notre méthode éditoriale</a><a href="#">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="#">Flux RSS</a></nav></footer>
-</div>
+<!-- pied --><footer class="pied"><div class="pied-int">
+  <div class="pied-marque"><img src="/images/logo.webp" alt="Madeleine de Goût" width="738" height="160" loading="lazy"><p>L’application qui prépare les dîners de la semaine de toute la famille, et un magazine sur l’alimentation qui cite ses sources.</p></div>
+  <nav aria-label="L’application"><p class="pied-titre">L’application</p><a href="fonctionnalites.html">Fonctionnalités</a><a href="recettes.html">Recettes</a><a href="questions.html">Questions</a><a href="/telecharger.html">Télécharger</a></nav>
+  <nav aria-label="Le magazine"><p class="pied-titre">Le magazine</p><a href="magazine.html">Dernières parutions</a><a href="/guides/">Guides pratiques</a><a href="/comparatifs/">Comparatifs</a><a href="#">Notre méthode éditoriale</a></nav>
+  <nav aria-label="Madeleine de Goût"><p class="pied-titre">Madeleine de Goût</p><a href="#">À propos</a><a href="#">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="mailto:paul@madeleine-de-gout.com">Nous écrire</a></nav>
+</div></footer><!-- /pied -->
 </body>
 </html>
