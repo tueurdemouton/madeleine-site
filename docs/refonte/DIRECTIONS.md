@@ -1,0 +1,132 @@
+# Trois directions artistiques — à choisir avant la refonte
+
+Les trois directions prolongent sur le web les trois propositions des carrousels Instagram (`usine-editoriale/direction-artistique/`). **Un seul choix vaut pour le site et pour les carrousels.**
+
+Elles partagent le même socle (`DESIGN.md` §1 à §9) :
+- la palette de l'app ;
+- Fraunces et Nunito ;
+- le logo et la mascotte ;
+- la même structure de page et le même contenu réel.
+
+Ce qui change, c'est la composition, le traitement typographique et le signe distinctif.
+
+**Maquettes navigables** : ouvrir `docs/refonte/directions/<direction>/index.html` et `article.html` avec `scripts/qa/rendu.py`, ou dans un navigateur depuis la racine du dépôt.
+- L'article est réel : l'étude Food Control 2026 sur les mycotoxines, et chaque phrase renvoie à un extrait de source.
+- Les autres titres d'articles sont des exemples du calendrier éditorial.
+- Les images d'ouverture sont générées par IA et signalées comme telles.
+
+**Contrôles passés par les 6 pages** (Chromium et WebKit, 390, 820 et 1440 px) :
+- axe-core WCAG 2.2 AA sans violation ;
+- aucun débordement ;
+- un seul `h1` ;
+- contrastes calculés.
+
+Premiers écrans sur ordinateur, dans l'ordre A, B, C :
+
+![Premiers écrans](captures/directions/premiers-ecrans-ordi.webp)
+
+## A — « Le Cahier »
+
+*Un carnet de laboratoire culinaire. Papier crème, encre chocolat, filets fins, figures numérotées.*
+
+![A, accueil](captures/directions/a-cahier-accueil.webp)
+![A, article](captures/directions/a-cahier-article.webp)
+
+**Accueil :**
+- une page encadrée d'un filet chocolat ;
+- en tête, une ligne de date (« Samedi 29 novembre 2026 ») et une devise (« Science, cuisine et nutrition, vérifiées ») ;
+- la une sur deux tiers, **l'encart de l'application sur le dernier tiers, séparé par un filet vertical**, comme l'encart d'un journal ;
+- les rubriques présentées comme une table des matières ;
+- les captures de l'app traitées en « planches » légendées (« Fig. 2 »).
+
+**Article :**
+- texte en Fraunces (on lit un livre) ;
+- notes numérotées ;
+- sommaire en marge ;
+- infographie en barres lavande dans un cadre blanc ;
+- encadré beurre ;
+- citation entre deux filets.
+
+| Points forts | Limites |
+|---|---|
+| La plus **crédible** pour un média scientifique ; ressemble à NYT Cooking ou Cook's Illustrated sans les copier | La plus sobre : l'univers app y est moins « fun » |
+| L'app et le magazine sont visibles **dans le même premier écran**, sur ordinateur | Les filets et cadres doivent rester parfaitement alignés : exigeante en finition |
+| Fonctionne avec des images moyennes : le cadre et la légende les valorisent | Proche de l'esthétique « broadsheet » souvent associée aux pages générées. La différence tient aux couleurs de la charte, aux figures numérotées et au logo manuscrit |
+| Très facile à produire automatiquement : peu de variantes | |
+
+## B — « Grand Format »
+
+*Le reportage. Aplats chocolat, photos plein cadre, Fraunces très fin en grand corps, filet beurre.*
+
+![B, accueil](captures/directions/b-grand-format-accueil.webp)
+![B, article](captures/directions/b-grand-format-article.webp)
+
+**Accueil :**
+- l'ouverture photo occupe tout l'écran, avec le titre posé dessus ;
+- puis l'application sur fond crème, avec un très grand téléphone qui déborde dans la section suivante ;
+- le magazine en grande image avec une liste de titres ;
+- les fonctions sur fond nuit.
+
+**Article :**
+- ouverture sombre centrée, avec un chapô en italique beurre ;
+- photo pleine largeur ;
+- lecture sur crème avec une lettrine ;
+- infographie sur fond chocolat qui sort de la colonne ;
+- citation en très grand.
+
+| Points forts | Limites |
+|---|---|
+| La plus **spectaculaire** et la plus « magazine haut de gamme » | **Exige une photo excellente pour chaque article.** Aujourd'hui, seules des images générées sont disponibles |
+| Les titres fins en grand corps sont très élégants | Sur ordinateur, **l'app n'apparaît pas dans le premier écran** (seulement le bouton de l'en-tête) |
+| | Le fond chocolat rend le site plus lourd à lire longtemps ; les pages de lecture doivent revenir au crème |
+| | Le logo doit exister en version crème. La version actuelle est une recoloration provisoire |
+
+## C — « Gourmand »
+
+*Les aplats de la charte, la fenêtre madeleine, le fil pointillé.*
+
+![C, accueil](captures/directions/c-gourmand-accueil.webp)
+![C, article](captures/directions/c-gourmand-article.webp)
+
+**Accueil :**
+- deux champs côte à côte : **l'application** (beurre, avec la mascotte et la capture dans une fenêtre madeleine) et **la une du magazine** (pervenche) ;
+- les rubriques en pastilles de couleur ;
+- des cartes de rubrique colorées ;
+- un fil pointillé entre les sections.
+
+**Article :**
+- en-tête dans la couleur de la rubrique ;
+- image dans la fenêtre madeleine ;
+- texte en Nunito, comme dans l'app ;
+- encadrés en aplats.
+
+| Points forts | Limites |
+|---|---|
+| La plus **proche de l'app** et la plus chaleureuse ; la mascotte y est chez elle | Le risque d'un site « ludique » qui affaiblit la crédibilité scientifique |
+| **App et magazine visibles et égaux dans le premier écran**, sur tous les formats | Les cartes colorées arrondies frôlent le défaut « cartes partout ». Règle : 3 champs colorés au plus par écran |
+| La fenêtre madeleine est un signe **propre à la marque** | La forme festonnée, dessinée ici par programme, devra être redessinée par un illustrateur pour être vraiment belle |
+| Bien adaptée à Instagram | |
+
+## Recommandation
+
+**A — Le Cahier**, en lui empruntant **la fenêtre madeleine de C pour l'univers application seulement** : page `/application/`, encart de l'accueil, page de téléchargement.
+
+- Votre objectif premier est la crédibilité d'un média professionnel sur l'alimentation et la science. A est la direction qui la sert le mieux, avec les images dont vous disposez aujourd'hui.
+- A est la seule à montrer l'app et le magazine **dans le même premier écran sur ordinateur, sans hiérarchie confuse** : la une domine, l'app est l'encart. Sur mobile, le bouton « Télécharger l'app » reste dans l'en-tête.
+- La fenêtre madeleine donne à l'univers app la chaleur qui manque à A, sans entrer dans les articles.
+- B est à garder en réserve pour des **dossiers exceptionnels** (un gabarit « grand format » occasionnel), le jour où il y aura de vraies photographies.
+
+## Ce que je ferai après votre choix
+
+1. Mettre à jour `DESIGN.md` §10 et réduire Fraunces aux axes utiles (moins de 60 Ko par fichier).
+2. Écrire une feuille de style unique qui remplace `style.css` et `design.css`, sans changer aucune URL.
+3. Construire `scripts/build_magazine.py`, le schéma de contenu, `/magazine/`, les rubriques, la recherche statique et le flux Atom.
+4. Refaire, une par une, l'accueil, `/application/`, les guides et les comparatifs (le générateur), puis `/telecharger.html`, en gardant ses deux parcours. Chaque page passe par le skill `madeleine-visual-quality-assurance` avant de passer à la suivante.
+5. Ajouter `/a-propos/`, la méthode éditoriale et `/mentions-legales/`. Pour les mentions légales, j'aurai besoin de l'éditeur, de l'adresse et du directeur de la publication.
+
+## Décisions qui vous reviennent
+
+- **La direction** (A, B ou C, ou A avec la fenêtre de C).
+- **La lettre d'information** : lien e-mail, service d'envoi (gratuit au début, données chez un sous-traitant) ou inscription dans l'app.
+- **La signature des articles** : votre nom, ou « la rédaction de Madeleine de Goût » avec la méthode publiée.
+- **Les informations des mentions légales.**

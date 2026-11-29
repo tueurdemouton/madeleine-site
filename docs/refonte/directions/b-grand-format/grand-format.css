@@ -1,0 +1,98 @@
+/* Direction B — « Grand Format » : le reportage.
+   Aplats chocolat, photos plein cadre, Fraunces très fin en grand corps, filet beurre.
+   Les pages de lecture reviennent au crème pour le confort. */
+:root { --nuit: #2B1D13; --filet-beurre: 2px solid var(--beurre); }
+body { background: var(--chocolat); color: var(--creme); }
+.page { overflow-x: clip; }
+
+.tete { display: flex; align-items: center; gap: 1.5rem; max-width: var(--page); margin: 0 auto; padding: 1.1rem var(--goutiere); border-top: var(--filet-beurre); }
+.logo img { width: 12rem; }
+.nav { display: none; margin-left: auto; gap: 1.75rem; }
+.nav a { font: 700 .95rem/1 var(--sans); text-decoration: none; padding: .9rem 0; color: var(--creme); }
+.nav a[aria-current] { color: var(--beurre); }
+.nav a:hover { color: var(--beurre); }
+.menu-mobile { margin-left: auto; }
+.menu-mobile summary { list-style: none; cursor: pointer; font: 800 .95rem/1 var(--sans); padding: .85rem .2rem; }
+.menu-mobile summary::-webkit-details-marker { display: none; }
+.menu-mobile[open] nav { position: absolute; left: 0; right: 0; margin-top: .9rem; display: grid; background: var(--nuit); z-index: 10; border-block: var(--filet-beurre); }
+.menu-mobile nav a { padding: 1rem var(--goutiere); font: 700 1.05rem/1.2 var(--sans); text-decoration: none; }
+.tete .bouton-petit { display: none; }
+@media (min-width: 64rem) { .nav { display: flex; } .menu-mobile { display: none; } .tete .bouton-petit { display: inline-flex; } }
+
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.4rem; background: var(--beurre); color: var(--chocolat); font: 800 1rem/1 var(--sans); text-decoration: none; border-radius: 999px; }
+.bouton:hover { background: var(--creme); }
+.bouton-petit { min-height: 2.75rem; font-size: .9rem; }
+.surtitre { font: 700 .95rem/1.3 var(--sans); color: var(--beurre); }
+.surtitre::before { content: ""; display: block; width: 2.5rem; border-top: var(--filet-beurre); margin-bottom: .8rem; }
+
+/* Ouverture : la photo occupe l'écran, le titre se pose dessus */
+.ouverture { position: relative; min-height: min(92vh, 52rem); display: grid; align-items: end; isolation: isolate; }
+.ouverture-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.ouverture::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(43 29 19 / .1) 0%, rgb(43 29 19 / .62) 45%, rgb(43 29 19 / .94) 100%); }
+.ouverture-texte { width: 100%; max-width: var(--page); margin: 0 auto; padding: 0 var(--goutiere) clamp(2rem, 6vw, 4.5rem); }
+.ouverture h1 { font: 220 clamp(2.6rem, 7.4vw, 6.4rem)/1 var(--serif); font-variation-settings: "opsz" 144; letter-spacing: -.03em; margin: .6rem 0 1rem; max-width: 15ch; text-wrap: balance; }
+.ouverture h1 a { text-decoration: none; }
+.ouverture h1 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .1em; }
+.ouverture .chapo { font: italic 300 clamp(1.15rem, 2vw, 1.5rem)/1.45 var(--serif); color: var(--beurre); max-width: 34rem; }
+.credit { margin-top: 1.2rem; font: 600 .8125rem/1.3 var(--sans); color: rgb(255 248 233 / .8); }
+
+/* Application : passage au crème, le téléphone en très grand */
+.app { position: relative; z-index: 1; background: var(--creme); color: var(--chocolat); display: grid; gap: 2rem; padding: clamp(3rem, 8vw, 6rem) var(--goutiere) 0; }
+@media (min-width: 64rem) { .app { grid-template-columns: 1fr 1fr; padding-left: max(var(--goutiere), calc((100vw - var(--page)) / 2 + var(--goutiere))); padding-right: max(var(--goutiere), calc((100vw - var(--page)) / 2 + var(--goutiere))); align-items: center; } }
+.app .surtitre { color: var(--caramel-encre); }
+.app .surtitre::before { border-top-color: var(--caramel); }
+.app h2 { font: 250 clamp(2.3rem, 5vw, 4.4rem)/1.02 var(--serif); font-variation-settings: "opsz" 144; letter-spacing: -.025em; margin: .6rem 0 1rem; }
+.app-texte > p:not(.surtitre) { font-size: 1.15rem; max-width: 30rem; color: var(--brun-texte); }
+.actions { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; margin-top: 1.6rem; padding-bottom: 2rem; }
+.actions .bouton { background: var(--chocolat); color: var(--creme); }
+.actions span { font: 600 .875rem/1.3 var(--sans); color: var(--brun-texte); }
+.app-ecran { justify-self: center; width: min(70vw, 22rem); margin-bottom: -8rem; }
+.app-ecran img { border-radius: 2.2rem; border: 8px solid var(--nuit); }
+.app-ecran figcaption { position: absolute; left: -9999px; }
+
+.magazine { max-width: var(--page); margin: 0 auto; padding: clamp(10rem, 14vw, 12rem) var(--goutiere) 4rem; }
+.magazine-tete { display: grid; gap: 1rem; border-top: var(--filet-beurre); padding-top: 1rem; margin-bottom: 2rem; }
+@media (min-width: 64rem) { .magazine-tete { grid-template-columns: auto 1fr; align-items: baseline; gap: 3rem; } }
+.magazine h2 { font: 250 clamp(2.4rem, 5vw, 4rem)/1 var(--serif); font-variation-settings: "opsz" 144; }
+.magazine-tete nav { display: flex; flex-wrap: wrap; gap: .2rem 1.3rem; justify-content: flex-end; }
+.magazine-tete nav a { font: 700 .95rem/1 var(--sans); text-decoration: none; padding: .7rem 0; }
+.magazine-tete nav a:hover { color: var(--beurre); }
+.magazine-grille { display: grid; gap: 2.5rem; }
+@media (min-width: 64rem) { .magazine-grille { grid-template-columns: 1.5fr 1fr; gap: 4rem; } }
+.grand img { aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 1.2rem; }
+.rubrique { font: 700 .875rem/1.3 var(--sans); color: var(--beurre); }
+.grand h3 { font: 300 clamp(1.8rem, 3.2vw, 2.6rem)/1.1 var(--serif); font-variation-settings: "opsz" 96; margin: .5rem 0 .7rem; }
+.grand h3 a, .liste a { text-decoration: none; }
+.grand h3 a:hover, .liste a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.grand > p:last-child { color: rgb(255 248 233 / .82); max-width: 36rem; }
+.liste li { padding: 1.2rem 0; border-top: 1px solid rgb(255 248 233 / .22); }
+.liste li:first-child { border-top: 0; padding-top: 0; }
+.liste a { display: block; margin-top: .3rem; font: 350 1.4rem/1.25 var(--serif); font-variation-settings: "opsz" 48; }
+
+.fonctions { background: var(--nuit); padding: 4rem var(--goutiere); }
+.fonctions h2, .recettes h2 { max-width: var(--page); margin: 0 auto 2rem; font: 250 clamp(2rem, 4vw, 3.2rem)/1.05 var(--serif); font-variation-settings: "opsz" 144; border-top: var(--filet-beurre); padding-top: 1rem; }
+.fonctions-grille { max-width: var(--page); margin: 0 auto; display: grid; gap: 2rem; }
+@media (min-width: 48rem) { .fonctions-grille { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
+.fonctions img { width: min(100%, 15rem); border-radius: 1.6rem; border: 6px solid #120c08; margin-bottom: 1rem; }
+.fonctions figcaption { color: rgb(255 248 233 / .85); max-width: 20rem; }
+.fonctions b { display: block; font: 350 1.35rem/1.2 var(--serif); color: var(--creme); margin-bottom: .3rem; }
+
+.recettes { padding: 4rem var(--goutiere); }
+.recettes-liste { max-width: var(--page); margin: 0 auto; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 1fr); gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
+.recettes-liste li { scroll-snap-align: start; }
+.recettes-liste img { aspect-ratio: 4 / 5; object-fit: cover; }
+.recettes-liste a { display: block; margin-top: .7rem; font: 350 1.25rem/1.25 var(--serif); text-decoration: none; }
+.note { max-width: var(--page); margin: 1rem auto 0; font: 600 .8125rem/1.4 var(--sans); color: rgb(255 248 233 / .75); }
+
+.lettre { background: var(--beurre); color: var(--chocolat); text-align: center; padding: clamp(3rem, 7vw, 5rem) var(--goutiere); }
+.lettre h2 { font: 250 clamp(2.2rem, 5vw, 3.8rem)/1 var(--serif); font-variation-settings: "opsz" 144; margin-bottom: .8rem; }
+.lettre p { max-width: 30rem; margin: 0 auto 1.5rem; font-size: 1.1rem; }
+.lettre .bouton { background: var(--chocolat); color: var(--creme); }
+
+.pied { max-width: var(--page); margin: 0 auto; display: grid; gap: 1.5rem; padding: 3rem var(--goutiere); border-top: var(--filet-beurre); }
+@media (min-width: 48rem) { .pied { grid-template-columns: 1fr 1fr; } }
+.pied img { width: 10rem; margin-bottom: .6rem; }
+.pied p { color: rgb(255 248 233 / .8); max-width: 28rem; font-size: .95rem; }
+.pied nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; align-content: start; }
+.pied nav a { padding: .6rem 0; font: 700 .9rem/1.2 var(--sans); }
+:focus-visible { outline-color: var(--beurre); }

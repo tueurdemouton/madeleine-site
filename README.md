@@ -223,3 +223,15 @@ d'attribution d'origine sont présentes dans les SVG.
 Sources :
 - https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/brands/android.svg
 - https://github.com/FortAwesome/Font-Awesome/blob/7.3.1/svgs/brands/apple.svg
+
+## Refonte en cours — branche `refonte/identite-media` (29 novembre 2026)
+
+Rien n'est publié tant que cette branche n'est pas fusionnée dans `main`.
+
+- Audit, benchmark, architecture et trois directions artistiques : `docs/refonte/`.
+- Le système visuel : `DESIGN.md`.
+- Les outils et skills installés, avec leur provenance : `docs/refonte/OUTILS.md`.
+- Les skills du projet : `.claude/skills/madeleine-*`.
+- Contrôle visuel réel avec Playwright : `uv run scripts/qa/rendu.py --help`.
+
+`check_site.py` ignore désormais `docs/` (documentation et maquettes, pas des pages publiques). Avant la fusion, les maquettes `docs/refonte/directions/` seront retirées ou gardées hors de la publication.

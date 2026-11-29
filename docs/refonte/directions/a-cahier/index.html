@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maquette A, Le Cahier : accueil</title>
+  <link rel="stylesheet" href="../commun.css">
+  <link rel="stylesheet" href="cahier.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<p class="maquette-bandeau">Maquette A « Le Cahier » · accueil. Les titres d’articles autres que l’étude et le guide sont des exemples. <a href="article.html">Voir l’article</a></p>
+<div class="page">
+  <header class="tete">
+    <a class="logo" href="index.html"><img src="/images/logo.webp" alt="Madeleine de Goût, accueil" width="738" height="160"></a>
+    <details class="menu-mobile">
+      <summary>Menu</summary>
+      <nav aria-label="Navigation principale (mobile)">
+        <a href="#application">L’application</a><a href="#fonctionnalites">Fonctionnalités</a><a href="#magazine">Le magazine</a><a href="#recettes">Recettes</a><a href="#apropos">À propos</a>
+      </nav>
+    </details>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#application">L’application</a><a href="#fonctionnalites">Fonctionnalités</a><a href="#magazine" aria-current="page">Le magazine</a><a href="#recettes">Recettes</a><a href="#apropos">À propos</a>
+    </nav>
+    <a class="bouton bouton-petit" href="/telecharger.html">Télécharger l’app</a>
+  </header>
+  <p class="ligne-date"><span>Samedi 29 novembre 2026</span><span>Science, cuisine et nutrition, vérifiées</span></p>
+
+  <main id="contenu">
+    <section class="une" aria-labelledby="une-titre">
+      <article class="une-article">
+        <p class="etiquette">Nouvelle étude</p>
+        <h1 id="une-titre"><a href="article.html">212 produits végétaux testés : tous contenaient des mycotoxines, sous les seuils de l’UE</a></h1>
+        <p class="chapo">Des chercheurs ont analysé 92 substituts de viande et 120 boissons végétales. Ce que l’étude montre, et ce qu’elle ne dit pas.</p>
+        <p class="signature">Par la rédaction de Madeleine de Goût <span>5 minutes de lecture</span></p>
+        <figure class="planche">
+          <img src="../img/vegetal-large-1088.webp" srcset="../img/vegetal-large-1000.webp 1000w, ../img/vegetal-large-1088.webp 1088w" sizes="(min-width: 64rem) 46rem, 100vw" width="1088" height="652" alt="Un steak végétal coupé en deux, un verre de lait d’avoine, des graines de soja, des flocons d’avoine et des amandes sur un linge crème">
+          <figcaption><b>Fig. 1</b> Les ingrédients de base des produits testés. Illustration générée par IA.</figcaption>
+        </figure>
+      </article>
+
+      <aside id="application" class="encart-app" aria-labelledby="app-titre">
+        <p class="encart-surtitre">L’application Madeleine</p>
+        <h2 id="app-titre">Les dîners de la semaine, pour toute la tablée</h2>
+        <p>Les goûts de chacun, ce qu’il reste au frigo, une seule liste de courses rangée par rayon.</p>
+        <figure class="specimen">
+          <img src="/images/application/menus-semaine-360.webp" width="360" height="808" alt="Capture réelle de la bêta : les dîners de la semaine regroupés par jour">
+          <figcaption><b>Fig. 2</b> « Ma semaine », capture de la bêta.</figcaption>
+        </figure>
+        <a class="bouton" href="/telecharger.html">Essayer gratuitement</a>
+        <p class="note">Bêta ouverte sur Android et iPhone</p>
+      </aside>
+    </section>
+
+    <nav class="rubriques" aria-label="Rubriques du magazine">
+      <a href="#">Science de l’assiette</a><a href="#">Nutrition</a><a href="#">Cuisine et techniques</a><a href="#">Organisation et menus</a><a href="#">Comparatifs</a><a href="#" class="recherche">Rechercher</a>
+    </nav>
+
+    <section id="magazine" class="parutions" aria-labelledby="parutions-titre">
+      <h2 id="parutions-titre" class="titre-section">Dernières parutions</h2>
+      <div class="colonnes">
+        <article class="breve">
+          <img src="/images/plats/legumes-racines-rotis-640.webp" width="640" height="480" alt="" loading="lazy">
+          <p class="rubrique">Organisation et menus</p>
+          <h3><a href="/guides/organiser-repas-famille-gouts-differents/">Organiser les repas d’une famille aux goûts différents</a></h3>
+          <p>Une base commune, des soirs pressés anticipés et les petits ajouts à part.</p>
+        </article>
+        <article class="breve">
+          <img src="/images/plats/veloute-carottes-thym-640.webp" width="640" height="480" alt="" loading="lazy">
+          <p class="rubrique">Cuisine et techniques</p>
+          <h3><a href="#">Batch cooking d’hiver : préparer cinq dîners familiaux</a></h3>
+          <p>Exemple de titre du calendrier éditorial.</p>
+        </article>
+        <article class="breve">
+          <img src="/images/plats/pates-tomates-roquette-640.webp" width="640" height="480" alt="" loading="lazy">
+          <p class="rubrique">Comparatifs</p>
+          <h3><a href="/comparatifs/madeleine-vs-jow/">Madeleine ou Jow : le panier connecté ou le quotidien du foyer ?</a></h3>
+          <p>Un tableau sourcé, des critères de choix et un cas à essayer.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="fonctionnalites" class="planche-app" aria-labelledby="planche-titre">
+      <div class="planche-texte">
+        <h2 id="planche-titre" class="titre-section">Ce que fait l’application</h2>
+        <ol class="legendes">
+          <li><b>Les goûts du foyer.</b> Chacun indique ce qu’il aime et ce qu’il évite ; les dîners en tiennent compte.</li>
+          <li><b>Un plat à changer ?</b> Remplacez un repas sans refaire toute la semaine.</li>
+          <li><b>La liste suit les repas.</b> Les ingrédients sont regroupés par rayon, « J’ai déjà » retire ce que vous avez.</li>
+        </ol>
+        <a class="lien" href="#">Toutes les fonctionnalités</a>
+      </div>
+      <div class="planche-captures">
+        <figure><img src="/images/application/remplacer-plat-360.webp" width="360" height="808" alt="Capture réelle : remplacer un plat dans la semaine" loading="lazy"><figcaption><b>Fig. 3</b> Remplacer un plat</figcaption></figure>
+        <figure><img src="/images/application/liste-courses-360.webp" width="360" height="808" alt="Capture réelle : la liste de courses rangée par rayon" loading="lazy"><figcaption><b>Fig. 4</b> La liste de courses</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="recettes" class="recettes" aria-labelledby="recettes-titre">
+      <h2 id="recettes-titre" class="titre-section">Recettes de la semaine</h2>
+      <ul role="list" class="recettes-liste">
+        <li><img src="/images/plats/hachis-parmentier-320.webp" width="320" height="240" alt="" loading="lazy"><a href="#">Hachis parmentier</a></li>
+        <li><img src="/images/plats/semoule-pois-chiches-courgettes-320.webp" width="320" height="240" alt="" loading="lazy"><a href="#">Semoule aux pois chiches et courgettes</a></li>
+        <li><img src="/images/plats/omelette-pommes-terre-320.webp" width="320" height="240" alt="" loading="lazy"><a href="#">Omelette aux pommes de terre</a></li>
+        <li><img src="/images/plats/gratin-pates-haricots-mozzarella-320.webp" width="320" height="240" alt="" loading="lazy"><a href="#">Gratin de pâtes, haricots blancs et mozzarella</a></li>
+      </ul>
+      <p class="note">Visuels du catalogue Madeleine, générés par IA.</p>
+    </section>
+
+    <section class="lettre" aria-labelledby="lettre-titre">
+      <img src="/images/mascotte.webp" width="600" height="640" alt="" loading="lazy">
+      <div>
+        <h2 id="lettre-titre">La lettre du dimanche</h2>
+        <p>Une étude expliquée, une idée de menu et une recette, chaque dimanche. Sans publicité, désinscription en un message.</p>
+        <a class="bouton bouton-clair" href="mailto:paul@madeleine-de-gout.com?subject=Inscription%20%C3%A0%20la%20lettre">S’inscrire par e-mail</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="apropos" class="pied">
+    <div><img src="/images/logo.webp" alt="Madeleine de Goût" width="738" height="160"><p>Un magazine sur l’alimentation et une application pour organiser les dîners du foyer. Chaque article cite ses sources.</p></div>
+    <nav aria-label="Pied de page"><a href="#">À propos</a><a href="#">Notre méthode éditoriale</a><a href="#">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="#">Flux RSS</a></nav>
+  </footer>
+</div>
+</body>
+</html>

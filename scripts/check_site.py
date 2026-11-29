@@ -237,7 +237,8 @@ class Page(HTMLParser):
 
 PAGES = {}
 for path in sorted(ROOT.rglob('*.html')):
-    if any(part.startswith('.') or part == 'preview' for part in path.relative_to(ROOT).parts):
+    # docs/ contient la documentation et les maquettes de travail, pas des pages publiques.
+    if any(part.startswith('.') or part in {'preview', 'docs'} for part in path.relative_to(ROOT).parts):
         continue
     page = Page(path)
     page.feed(path.read_text(encoding='utf-8'))
