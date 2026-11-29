@@ -20,6 +20,8 @@ REMOTE_LINKS = {
     'paprikaapp.zendesk.com', 'www.plantoeat.com', 'www.anylist.com',
     'www.getbring.com', 'www.marmiton.org', 'www.vorwerk.com',
     'support-france.vorwerk.com', 'www.mealime.com',
+    # Sources des articles du magazine
+    'www.sante.fr', 'sante.fr', 'impactco2.fr', 'www.sciencedaily.com', 'doi.org', 'fr.wikipedia.org',
 }
 ORIGIN = 'https://madeleine-de-gout.com'
 
@@ -120,6 +122,12 @@ class Page(HTMLParser):
         if a.get('target') == '_blank':
             check({'noopener', 'noreferrer'} <= set(a.get('rel', '').split()), where,
                   'nouvel onglet externe non isolé')
+        for candidate in a.get('srcset', '').split(','):
+            if candidate.strip():
+                source = urlsplit(candidate.split()[0])
+                check(not source.scheme and not source.netloc, where, 'image responsive externe interdite')
+                target = local_target(self.path, source.path)
+                check(ROOT in target.parents and target.is_file(), where, f'image responsive absente : {source.path}')
         for key in ['href', 'src']:
             if key not in a:
                 continue
@@ -181,9 +189,7 @@ class Page(HTMLParser):
             check((self.policy or {}).get(directive) == ["'self'"], self.path.name,
                   f'{directive} doit rester local')
         expected_scripts = {
-            'index.html': ['effects.js', 'tour.js'],
-            'telecharger.html': ['download.js', 'effects.js'],
-            'comparatifs/index.html': ['comparisons.js'],
+            'telecharger.html': ['download.js'],
         }
         allowed = expected_scripts.get(relative, [])
         check(self.scripts == allowed, self.path.name, 'liste des scripts locaux inattendue')
@@ -237,8 +243,8 @@ class Page(HTMLParser):
 
 PAGES = {}
 for path in sorted(ROOT.rglob('*.html')):
-    # docs/ contient la documentation et les maquettes de travail, pas des pages publiques.
-    if any(part.startswith('.') or part in {'preview', 'docs'} for part in path.relative_to(ROOT).parts):
+    # docs/ (documentation, maquettes) et scripts/ (gabarits du générateur) ne sont pas des pages publiques.
+    if any(part.startswith('.') or part in {'preview', 'docs', 'scripts'} for part in path.relative_to(ROOT).parts):
         continue
     page = Page(path)
     page.feed(path.read_text(encoding='utf-8'))
@@ -267,9 +273,11 @@ except OSError as error:
 for path in ROOT.glob('*.css'):
     css = path.read_text()
     check(not re.search(r'@import|url\(\s*[\'"]?(?:https?:|//|data:)', css, re.I), path.name, 'ressource CSS externe interdite')
+    for resource in re.findall(r'url\(\s*[\'"]?(/[^\'")?]+)', css):
+        check((ROOT / resource.lstrip('/')).is_file(), path.name, f'ressource CSS absente : {resource}')
 check((ROOT / '.nojekyll').exists(), '.nojekyll', 'publication statique non déclarée')
 check((ROOT / 'CNAME').read_text().strip() == 'madeleine-de-gout.com', 'CNAME', 'domaine modifié')
-check((ROOT / 'fonts/OFL.txt').exists(), 'police', 'licence absente')
+check((ROOT / 'fonts/OFL-DM.txt').exists(), 'police', 'licence absente')
 planning = ROOT / 'guides/organiser-repas-famille-gouts-differents/planning-repas-famille.pdf'
 check(planning.is_file() and planning.read_bytes().startswith(b'%PDF-'),
       'planning-repas-famille.pdf', 'planning PDF absent ou invalide')

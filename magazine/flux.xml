@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="fr">
+  <title>Le magazine de Madeleine de Goût</title>
+  <subtitle>Alimentation, cuisine et science, avec leurs sources</subtitle>
+  <link href="https://madeleine-de-gout.com/magazine/"/>
+  <link rel="self" href="https://madeleine-de-gout.com/magazine/flux.xml"/>
+  <id>https://madeleine-de-gout.com/magazine/</id>
+  <updated>2026-11-29T08:00:00+01:00</updated>
+  <author><name>La rédaction de Madeleine de Goût</name></author>
+  <entry>
+    <title>212 produits végétaux testés : tous contenaient des mycotoxines, sous les seuils de l’UE</title>
+    <link href="https://madeleine-de-gout.com/magazine/mycotoxines-produits-vegetaux/"/>
+    <id>https://madeleine-de-gout.com/magazine/mycotoxines-produits-vegetaux/</id>
+    <updated>2026-11-29T08:00:00+01:00</updated>
+    <summary>Des chercheurs ont analysé 92 substituts de viande et 120 boissons végétales. Ce que l’étude montre, et ce qu’elle ne dit pas.</summary>
+  </entry>
+  <entry>
+    <title>Les protéines du dîner : de quoi la famille a-t-elle besoin ?</title>
+    <link href="https://madeleine-de-gout.com/magazine/proteines-du-diner/"/>
+    <id>https://madeleine-de-gout.com/magazine/proteines-du-diner/</id>
+    <updated>2026-11-29T08:00:00+01:00</updated>
+    <summary>Faut-il de la viande ou du poisson tous les soirs ? Les repères officiels proposent plutôt d’alterner sur la semaine les sources animales et végétales.</summary>
+  </entry>
+  <entry>
+    <title>Les légumes de décembre, du marché à l’assiette</title>
+    <link href="https://madeleine-de-gout.com/magazine/legumes-de-decembre/"/>
+    <id>https://madeleine-de-gout.com/magazine/legumes-de-decembre/</id>
+    <updated>2026-11-29T08:00:00+01:00</updated>
+    <summary>Poireaux, choux, courges et racines : ce que l’outil de l’ADEME classe de saison en décembre, ce que disent ses chiffres, et des idées pour les cuisiner en famille.</summary>
+  </entry>
+  <entry>
+    <title>Batch cooking d’hiver : cinq dîners préparés le dimanche</title>
+    <link href="https://madeleine-de-gout.com/magazine/batch-cooking-hiver/"/>
+    <id>https://madeleine-de-gout.com/magazine/batch-cooking-hiver/</id>
+    <updated>2026-11-29T08:00:00+01:00</updated>
+    <summary>Une séance de cuisine le dimanche pour des soirs de semaine plus calmes : les plats qui s’y prêtent, l’ordre des préparations et les règles de conservation à respecter.</summary>
+  </entry>
+  <entry>
+    <title>Organiser les repas d’une famille aux goûts différents</title>
+    <link href="https://madeleine-de-gout.com/guides/organiser-repas-famille-gouts-differents/"/>
+    <id>https://madeleine-de-gout.com/guides/organiser-repas-famille-gouts-differents/</id>
+    <updated>2026-11-18T08:00:00+01:00</updated>
+    <summary>Une base commune, des soirs pressés anticipés et les petits ajouts à part.</summary>
+  </entry>
+</feed>

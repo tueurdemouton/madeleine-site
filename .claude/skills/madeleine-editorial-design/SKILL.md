@@ -12,7 +12,7 @@ Le principe : **le contenu arrive en données structurées ; un seul générateu
 Références :
 - `docs/refonte/ARCHITECTURE.md` : gabarits, URL, moteur ;
 - `DESIGN.md` §4 : composants ;
-- maquette du gabarit « vulgarisation », générée depuis un contenu unique : `docs/refonte/directions/generer_articles.py`.
+- gabarit article généré par `scripts/site/construire.py` à partir de `scripts/site/articles_magazine.py` (un article = un dictionnaire de blocs et de sources) ; `scripts/build_site.py` produit les pages publiques.
 
 ## Anatomie commune (dans cet ordre)
 

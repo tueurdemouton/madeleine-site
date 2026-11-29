@@ -17,7 +17,7 @@ La référence détaillée est `DESIGN.md`, à la racine du dépôt. Ce skill en
 
 | Élément | Fichier | Règles |
 |---|---|---|
-| Logo manuscrit chocolat + cœur lavande | `images/logo.webp` (738×160) | Ne pas le redessiner ni le recolorer, sauf la version crème sur fond chocolat (`docs/refonte/directions/img/logo-creme.webp`, provisoire : à refaire depuis le fichier source). Largeur minimale de 8,5rem. |
+| Logo manuscrit chocolat + cœur lavande | `images/logo.webp` (738×160) | Ne pas le redessiner ni le recolorer, sauf la version crème sur fond chocolat (provisoire, retirée avec les maquettes : à refaire depuis le fichier source). Largeur minimale de 8,5rem. |
 | Mascotte : lapin cuisinier jaune, toque, marmite lavande | `images/mascotte.webp` | Elle **agit** (signe la lettre, accompagne l'app). Jamais posée sur du texte, jamais déformée, jamais plus d'une fois par écran. |
 | Icône | `images/icon-192.png`, `favicon.ico` | Déclarée sur l'accueil pour Google (voir README). |
 | Palette de la charte | `DESIGN.md` §1 | Sept couleurs de l'app + teintes « encre » dérivées pour le contraste. **Aucune autre couleur.** |

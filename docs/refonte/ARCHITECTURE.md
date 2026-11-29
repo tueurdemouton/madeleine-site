@@ -49,7 +49,7 @@ Logo     L'application   Recettes   Comparatifs   Magazine     [Télécharger l'
   - les articles mènent à l'app par un encart discret.
 - **Une seule place par type de contenu.** Les comparatifs ne sont plus une rubrique du magazine ; les guides pratiques en restent une.
 
-Maquettes : `docs/refonte/maquettes-v2/`. L'en-tête et le pied sont écrits dans chaque page par `construire.py`.
+Sources : `scripts/site/`. L'en-tête et le pied sont écrits dans chaque page par `construire.py`, puis `scripts/build_site.py` produit le site public.
 
 ## Plan des URL
 
@@ -98,7 +98,7 @@ Un seul gabarit HTML d'article, avec des blocs facultatifs ; le **type** choisit
 | Recette | photo, titre, temps, portions | ingrédients, étapes, « dans l'app » | `Recipe` |
 | Infographie | le graphique en ouverture | tableau de données accessible, source | `Article` + `Dataset` si les données sont publiées |
 
-Les maquettes `docs/refonte/directions/*/article.html` montrent le gabarit « vulgarisation » avec un vrai contenu vérifié.
+Le gabarit « vulgarisation » est en ligne sur `/magazine/mycotoxines-produits-vegetaux/` avec un vrai contenu vérifié.
 
 ## Moteur éditorial (publication automatisée)
 

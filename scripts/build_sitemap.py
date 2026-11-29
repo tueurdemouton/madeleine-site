@@ -26,7 +26,7 @@ def build():
     ET.register_namespace('', NAMESPACE)
     root = ET.Element(f'{{{NAMESPACE}}}urlset')
     for path in sorted(ROOT.rglob('*.html')):
-        if any(part.startswith('.') or part == 'preview' for part in path.relative_to(ROOT).parts):
+        if any(part.startswith('.') or part in {'preview', 'docs', 'scripts'} for part in path.relative_to(ROOT).parts):
             continue
         metadata = Metadata()
         metadata.feed(path.read_text(encoding='utf-8'))

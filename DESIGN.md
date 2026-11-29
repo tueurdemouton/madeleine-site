@@ -7,7 +7,7 @@ Ce fichier fait référence pour toute modification visuelle du site, à la main
 > - Les valeurs propres à chaque direction sont au §10.
 > - Une fois le choix fait, supprimer les deux autres variantes du §10 et mettre à jour cet encadré.
 
-Maquettes : `docs/refonte/directions/` ; comparaison : `docs/refonte/DIRECTIONS.md`.
+Les maquettes A, B et C ont été retirées après le choix (historique git) ; comparaison : `docs/refonte/DIRECTIONS.md`.
 
 > **Décisions de l'utilisateur, 29 novembre 2026** (elles priment sur la suite du document) :
 > - **Police : DM Serif Display** pour les titres, **DM Serif Text** pour la lecture des articles et **DM Sans** pour le texte et l'interface. Les mêmes pour l'app et le magazine ; Fraunces et Nunito ne sont plus utilisées sur le site. Les fichiers sont dans `docs/refonte/maquettes-v2/polices/` (OFL), et iront dans `fonts/` à la mise en production.
@@ -16,7 +16,7 @@ Maquettes : `docs/refonte/directions/` ; comparaison : `docs/refonte/DIRECTIONS.
 > - **Un seul habillage pour tout le site** : même en-tête, même pied de page, mêmes couleurs, cartes et polices pour l'app et le magazine. Le magazine se distingue par ses rubriques et sa typographie de lecture, pas par une autre mise en page.
 > - **Chaque lien du menu ouvre une vraie page** : L'application, Recettes, Comparatifs, Magazine (Questions dans le pied de page), jamais une ancre dans l'accueil. Les règles et leur raison : `docs/refonte/ARCHITECTURE.md`, « Navigation et ergonomie ».
 > - La confidentialité est une question de la FAQ, pas une section de l'accueil.
-> - Maquettes de référence : `docs/refonte/maquettes-v2/`.
+> - **Le site est généré** : sources dans `scripts/site/` (gabarits, CSS, données, `construire.py`), site public écrit par `scripts/build_site.py`. Ne jamais modifier une page publique à la main.
 
 ## 0. Ce que le site doit faire ressentir
 
@@ -258,7 +258,7 @@ Les marques d'un site « généré » relevées à l'audit, et les défauts type
 - **Titres** : Fraunces 700–800, `opsz` 144, `SOFT` 100, `WONK` 1.
 - **Texte d'article** : Nunito 450, 18 px.
 - **Signature** :
-  - la **fenêtre madeleine**, une arche festonnée (`docs/refonte/directions/img/fenetre-madeleine.svg`, en masque CSS) ;
+  - la **fenêtre madeleine**, une arche festonnée (maquette retirée, voir l'historique git) ;
   - le **fil pointillé** chocolat entre les sections ;
   - la pastille inclinée.
 - **Risque** : l'aspect « carte arrondie » si les champs se multiplient. Trois champs colorés au plus par écran.

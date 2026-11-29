@@ -1,6 +1,18 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://madeleine-de-gout.com/a-propos/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/a-propos/methode-editoriale/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/application/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/application/questions/</loc>
+  </url>
+  <url>
     <loc>https://madeleine-de-gout.com/comparatifs/</loc>
   </url>
   <url>
@@ -56,6 +68,60 @@
   </url>
   <url>
     <loc>https://madeleine-de-gout.com/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/magazine/batch-cooking-hiver/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/magazine/de-saison/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/magazine/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/magazine/legumes-de-decembre/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/magazine/mycotoxines-produits-vegetaux/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/magazine/nutrition/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/magazine/organisation-et-budget/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/magazine/proteines-du-diner/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/magazine/science-de-l-assiette/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/mentions-legales/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/recettes/gratin-pates-haricots-mozzarella/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/recettes/hachis-parmentier/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/recettes/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/recettes/legumes-racines-rotis/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/recettes/omelette-pommes-terre/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/recettes/pates-tomates-roquette/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/recettes/semoule-pois-chiches-courgettes/</loc>
+  </url>
+  <url>
+    <loc>https://madeleine-de-gout.com/recettes/veloute-carottes-thym/</loc>
   </url>
   <url>
     <loc>https://madeleine-de-gout.com/telecharger.html</loc>

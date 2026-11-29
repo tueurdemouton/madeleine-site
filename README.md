@@ -234,4 +234,20 @@ Rien n'est publié tant que cette branche n'est pas fusionnée dans `main`.
 - Les skills du projet : `.claude/skills/madeleine-*`.
 - Contrôle visuel réel avec Playwright : `uv run scripts/qa/rendu.py --help`.
 
-`check_site.py` ignore désormais `docs/` (documentation et maquettes, pas des pages publiques). Avant la fusion, les maquettes `docs/refonte/directions/` seront retirées ou gardées hors de la publication.
+`check_site.py` ignore désormais `docs/` (documentation et maquettes, pas des pages publiques). Les maquettes ont été retirées : les sources du site vivent dans `scripts/site/` et `robots.txt` exclut `/docs/` et `/scripts/` de l'exploration.
+
+## Construire le site
+
+Le site public est généré. Ne modifiez pas une page publique à la main : modifiez les sources dans `scripts/site/`, puis lancez :
+
+```bash
+python3 scripts/build_site.py && python3 scripts/build_sitemap.py && python3 scripts/check_site.py
+```
+
+- `scripts/site/gabarits/` : pages écrites à la main (accueil, application, questions, téléchargement, à propos…) ;
+- `scripts/site/articles_magazine.py` : articles du magazine, avec leurs sources ;
+- `scripts/site/recettes-catalogue.json` et `scripts/comparisons.json` : recettes et comparatifs ;
+- `scripts/site/css/` : assemblés dans `site.css` ;
+- `scripts/site/importes/` : copies figées des pages reprises telles quelles (confidentialité, guide, méthode des comparatifs).
+
+La CI relance la construction et échoue si le résultat diffère de ce qui est commité, ou si une page publique n'a plus de source.

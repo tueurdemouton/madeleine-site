@@ -1,0 +1,42 @@
+/* Guide pratique : gabarit article du magazine (article.css). Ici seulement ce qui est propre aux guides :
+   étapes numérotées, semaine d'exemple, captures de l'app, encart final. Texte du guide inchangé. */
+.guide-article .article-tete .kicker { display: block; }
+.guide-article h1 span { color: var(--lavande-encre); }
+.guide-article .article-actions { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; margin-top: 1.4rem; font: 600 .875rem/1.4 var(--sans); color: var(--brun-texte); }
+.guide-article .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.3rem; border-radius: 999px; background: var(--lavande-encre); color: var(--blanc); font: 800 1rem/1 var(--sans); text-decoration: none; }
+.guide-article .button:hover { background: var(--chocolat); }
+.guide-article .button-secondary { background: var(--blanc); color: var(--lavande-encre); box-shadow: inset 0 0 0 2px var(--lavande-encre); }
+.guide-article .print-only { display: none; }
+.guide-article .section-title-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .6rem 1.5rem; }
+@media print { .tete, .pied, .mag-tete, .article-marge, .print-button, .article-cta, .guide-comparison-link, .guide-back { display: none !important; } .guide-article .print-only { display: block; } body { background: #fff; } }
+.guide-article .sommaire .toc-title { font: 800 .875rem/1.3 var(--sans); margin-bottom: .4rem; }
+.guide-article .en-bref { font-family: var(--sans); font-size: 1.06rem; }
+.guide-article .encadre .example-label { font: 800 .8125rem/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--caramel-encre); margin-bottom: .3rem; }
+.guide-article .article-corps h3 { font: 400 1.4rem/1.2 var(--titre); margin: 1.8rem 0 .6rem; }
+.guide-article .step-number { display: inline-grid; place-items: center; width: 2rem; height: 2rem; margin-right: .45rem; border-radius: 50%; background: var(--lavande-voile); color: var(--lavande-encre); font: 800 .9rem/1 var(--sans); vertical-align: .15em; }
+.guide-article .printable-plan { margin-top: 2.5rem; padding: 1.4rem 1.5rem; border-radius: 1.2rem; background: var(--blanc); }
+.guide-article .week-plan { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: 1rem; font-family: var(--sans); }
+@media (min-width: 40rem) { .guide-article .week-plan { grid-template-columns: repeat(2, 1fr); } }
+.guide-article .week-day { margin: 0; }
+.guide-article .week-photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .5rem; margin: .3rem 0 .6rem; }
+.guide-article .day-name { font: 800 .75rem/1.3 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--caramel-encre); }
+.guide-article .week-day h3 { font: 400 1.2rem/1.2 var(--titre); margin: 0 0 .3rem; }
+.guide-article .week-day p { font-size: .95rem; color: var(--brun-texte); margin: 0; }
+.guide-article .plan-tag { display: inline-block; margin-top: .5rem; padding: .3rem .6rem; border-radius: 999px; background: var(--beurre-voile); font: 700 .8125rem/1.2 var(--sans); }
+.guide-article .planning-notes { margin-top: 1.2rem; font-family: var(--sans); font-size: .97rem; }
+.guide-article .editorial-list { padding-left: 1.3rem; }
+.guide-article .editorial-list li + li { margin-top: .6rem; }
+.guide-article .app-figure { margin: 1.8rem 0; display: grid; gap: 1.2rem; align-items: center; font-family: var(--sans); font-size: 1rem; }
+@media (min-width: 40rem) { .guide-article .app-figure { grid-template-columns: 10rem 1fr; } }
+.guide-article .app-figure img { width: 10rem; border: .4rem solid var(--chocolat); border-radius: 1.6rem; background: var(--chocolat); }
+.guide-article .app-figure figcaption p { color: var(--brun-texte); margin-top: .3rem; }
+.guide-article .capture-hint { display: inline-flex; align-items: center; min-height: 2.75rem; font: 700 .875rem/1.3 var(--sans); color: var(--lavande-encre); }
+.guide-article .article-cta { margin-top: 2rem; padding: 1.4rem 1.5rem; border-radius: 1.2rem; background: var(--beurre); display: grid; gap: .9rem; justify-items: start; font-family: var(--sans); font-size: 1rem; }
+.guide-article .article-cta .button { background: var(--chocolat); }
+.guide-article .quiet-link { display: inline-flex; align-items: center; min-height: 2.75rem; font: 700 .95rem/1.3 var(--sans); color: var(--chocolat); }
+.guide-article .guide-back { margin-top: 2rem; font-family: var(--sans); font-size: 1rem; }
+.guide-article .guide-back a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--lavande-encre); font-weight: 700; }
+.guide-article .guide-comparison-link { margin-top: 3rem; padding: 1.4rem 1.5rem; border-radius: 1.2rem; background: var(--lavande-voile); max-width: 52rem; }
+.guide-article .guide-comparison-link h2 { font: 400 1.6rem/1.15 var(--titre); margin-bottom: .4rem; }
+.guide-article .guide-comparison-link a { color: var(--lavande-encre); font-weight: 700; }
+.guide-article .article-tete .meta { display: flex; flex-wrap: wrap; gap: .2rem .6rem; }

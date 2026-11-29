@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /docs/
+Disallow: /scripts/
 
 Sitemap: https://madeleine-de-gout.com/sitemap.xml

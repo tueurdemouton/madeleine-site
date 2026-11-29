@@ -1,0 +1,261 @@
+/* Socle commun à toutes les pages : en-tête, pied, boutons, cartes recettes.
+   Crème, lavande, mascotte, captures réelles ; DM Serif Display et DM Sans (polices-v2.css).
+   Le magazine (magazine.css, article.css) s'ajoute par-dessus, sans changer l'habillage. */
+:root { --rayon: 1.5rem; }
+body { font-size: 1.0625rem; }
+h1, h2, h3 { font-family: var(--sans); }
+
+/* En-tête commun à toutes les pages (accueil, recettes, fonctionnalités, magazine, articles).
+   Trois liens vers de vraies pages, toujours visibles, sans menu déroulant. Collé en haut à partir de la tablette. */
+.tete { background: var(--creme); }
+@media (min-width: 48rem) { .tete { position: sticky; top: 0; z-index: 20; background: rgb(255 248 233 / .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--sable); } }
+.tete-int { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; max-width: var(--page); margin: 0 auto; padding: .8rem var(--goutiere) .5rem; }
+.logo { margin-right: auto; }
+.logo img { width: 11rem; }
+.nav { order: 3; flex: 1 0 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: .5rem; }
+.nav a { flex: 0 0 auto; position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; font: 700 .875rem/1 var(--sans); text-decoration: none; }
+.nav a:hover { color: var(--lavande-encre); }
+.nav a[aria-current] { color: var(--lavande-encre); }
+.nav a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: .3rem; height: 3px; border-radius: 3px; background: var(--lavande); }
+@media (min-width: 48rem) { .nav { justify-content: flex-start; column-gap: 2rem; } .nav a { font-size: .95rem; } }
+@media (min-width: 64rem) {
+  .tete-int { flex-wrap: nowrap; padding-bottom: .8rem; gap: 2rem; }
+  .logo { margin-right: 0; }
+  .nav { order: 0; flex: 1 1 auto; justify-content: center; column-gap: 2.2rem; }
+}
+@media (max-width: 63.99rem) { .logo img { width: 9rem; } }
+@media (max-width: 24rem) { .tete .logo img { width: 7.5rem !important; } .tete .bouton-petit { padding: 0 .8rem; } .nav a { font-size: .8125rem; } }
+/* Très petits écrans (moins de 360 px) : les quatre liens sur deux lignes alignées */
+@media (max-width: 22.4rem) { .nav { display: grid; grid-template-columns: 1fr 1fr; } .nav a { justify-self: start; } }
+
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.4rem; background: var(--lavande-encre); color: var(--blanc); font: 800 1rem/1 var(--sans); text-decoration: none; border-radius: 999px; }
+.bouton:hover { background: var(--chocolat); }
+.bouton-petit { min-height: 2.75rem; padding: 0 1rem; font-size: .9rem; }
+.lien { font: 800 1rem/1.4 var(--sans); color: var(--lavande-encre); }
+
+/* Premier écran : ce qu'est l'app, le téléphone, la mascotte */
+.hero { max-width: var(--page); margin: 0 auto; padding: 1.5rem var(--goutiere) 3rem; display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 64rem) { .hero { grid-template-columns: 1.1fr 1fr; padding-top: 3rem; padding-bottom: 4.5rem; } }
+.hero-app { display: inline-block; font: 800 .95rem/1 var(--sans); color: var(--lavande-encre); background: var(--lavande-voile); padding: .55rem .85rem; border-radius: 999px; }
+.hero h1 { font: 400 clamp(2.6rem, 6vw, 4.8rem)/1 var(--titre); letter-spacing: -.01em; margin: 1.1rem 0 1.1rem; max-width: 14ch; text-wrap: balance; }
+.hero-chapo { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.55; color: var(--brun-texte); max-width: 32rem; font-weight: 450; }
+.stores { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.8rem; }
+.store { display: inline-flex; align-items: center; gap: .7rem; min-height: 3.5rem; padding: .5rem 1.3rem .5rem 1rem; background: var(--blanc); border: 2px solid var(--chocolat); border-radius: 1rem; text-decoration: none; font: 700 1.1rem/1.1 var(--sans); }
+.store small { display: block; font-size: .8125rem; font-weight: 700; color: var(--brun-texte); }
+.store img { width: 1.6rem; height: 1.6rem; }
+.store:hover { background: var(--lavande-voile); }
+.hero-note { margin-top: .9rem; font: 700 .875rem/1.4 var(--sans); color: var(--brun-texte); }
+
+.hero-visuel { position: relative; display: grid; place-items: center; padding: 1.5rem 0; min-height: 26rem; }
+.hero-fond { position: absolute; inset: 8% 4% 0; background: var(--lavande); border-radius: 50% 50% var(--rayon) var(--rayon) / 38% 38% var(--rayon) var(--rayon); }
+.telephone { position: relative; width: min(62vw, 19rem); border: .55rem solid var(--chocolat); border-radius: 2.2rem; background: var(--chocolat); }
+.hero-mascotte { position: absolute; width: clamp(7rem, 30%, 10.5rem); left: 0; bottom: -.5rem; }
+@media (min-width: 64rem) { .hero-mascotte { left: -1.5rem; } }
+
+/* Trois promesses : du texte, pas des cartes */
+.promesses { max-width: var(--page); margin: 0 auto; padding: 0 var(--goutiere); display: grid; gap: 1.25rem; }
+@media (min-width: 48rem) { .promesses { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+.promesses p { padding-top: 1rem; border-top: 3px solid var(--caramel); color: var(--brun-texte); font-weight: 450; }
+.promesses p:nth-child(2) { border-top-color: var(--lavande); }
+.promesses p:nth-child(3) { border-top-color: var(--pervenche); }
+.promesses b { display: block; font: 400 1.4rem/1.2 var(--titre); color: var(--chocolat); margin-bottom: .3rem; }
+
+/* Comment ça marche : une vraie séquence, donc numérotée */
+.etapes { max-width: var(--page); margin: 5rem auto 0; padding: 0 var(--goutiere); }
+.etapes h2, .autres h2, .questions h2 { font: 400 clamp(1.9rem, 3.6vw, 2.8rem)/1.08 var(--titre); letter-spacing: -.02em; margin-bottom: 1.8rem; }
+.etapes ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; counter-reset: e; }
+@media (min-width: 48rem) { .etapes ol { grid-template-columns: repeat(3, 1fr); } }
+.etapes li { counter-increment: e; background: var(--blanc); border-radius: var(--rayon); padding: 1.5rem 1.5rem 1.7rem; }
+.etapes li::before { content: counter(e); display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--beurre); font: 400 1.25rem/1 var(--titre); margin-bottom: 1rem; }
+.etapes h3 { font: 400 1.3rem/1.2 var(--titre); margin-bottom: .4rem; }
+.etapes p { color: var(--brun-texte); font-weight: 450; }
+
+/* Fonctionnalités : capture réelle + texte, en alternance */
+.fonction { max-width: 62rem; margin: 5rem auto 0; padding: 0 var(--goutiere); display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 48rem) { .fonction { grid-template-columns: 17rem 1fr; gap: 4rem; } .fonction-inverse { grid-template-columns: 1fr 17rem; } .fonction-inverse img { order: 2; } }
+.fonction img { width: min(60vw, 17rem); justify-self: center; border: .45rem solid var(--chocolat); border-radius: 2rem; background: var(--chocolat); }
+.fonction-nom { font: 800 .95rem/1 var(--sans); color: var(--caramel-encre); }
+.fonction h2 { font: 400 clamp(1.7rem, 3vw, 2.4rem)/1.1 var(--titre); letter-spacing: -.02em; margin: .6rem 0 .8rem; }
+.fonction p:last-child { font-size: 1.1rem; color: var(--brun-texte); font-weight: 450; max-width: 32rem; }
+
+.autres { max-width: var(--page); margin: 6rem auto 0; padding: 0 var(--goutiere); }
+.autres ul { display: grid; gap: 1rem; }
+@media (min-width: 48rem) { .autres ul { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64rem) { .autres ul { grid-template-columns: repeat(3, 1fr); } }
+.autres li { background: var(--lavande-voile); border-radius: var(--rayon); padding: 1.4rem 1.5rem; }
+.autres li:nth-child(3n+2) { background: var(--beurre-voile); }
+.autres h3 { font: 400 1.2rem/1.25 var(--titre); margin-bottom: .3rem; }
+.autres p { color: var(--brun-texte); font-weight: 450; }
+.note { margin-top: 1rem; font: 700 .8125rem/1.4 var(--sans); color: var(--brun-texte); }
+
+.confiance { max-width: 62rem; margin: 6rem auto 0; padding: 2rem var(--goutiere); display: grid; gap: 1.5rem; align-items: center; }
+@media (min-width: 48rem) { .confiance { grid-template-columns: 10rem 1fr; gap: 2.5rem; } }
+.confiance img { width: 7.5rem; }
+.confiance h2 { font: 400 clamp(1.7rem, 3vw, 2.3rem)/1.1 var(--titre); margin-bottom: .8rem; }
+.confiance ul { margin: 0 0 1rem; padding-left: 1.2rem; font-weight: 450; }
+.confiance li { padding: .2rem 0; }
+
+.questions { max-width: 50rem; margin: 5rem auto 0; padding: 0 var(--goutiere); }
+.questions details { border-top: 2px solid var(--sable); }
+.questions details:last-of-type { border-bottom: 2px solid var(--sable); }
+.questions summary { cursor: pointer; padding: 1.1rem 0; font: 800 1.1rem/1.35 var(--sans); }
+.questions details p { padding-bottom: 1.1rem; color: var(--brun-texte); font-weight: 450; }
+.questions a { color: var(--lavande-encre); }
+
+.final { margin: 6rem auto 0; max-width: calc(var(--page) - 2 * var(--goutiere)); background: var(--lavande); border-radius: 2rem; padding: clamp(2.5rem, 6vw, 4rem) var(--goutiere); text-align: center; }
+@media (max-width: 78rem) { .final { margin-left: var(--goutiere); margin-right: var(--goutiere); } }
+.final h2 { font: 400 clamp(1.9rem, 4vw, 3rem)/1.08 var(--titre); max-width: 24ch; text-wrap: balance; margin: 0 auto; color: var(--chocolat); }
+.final .stores { justify-content: center; }
+
+/* Pied de page commun : trois colonnes de liens, pas d'ancres */
+.pied { margin-top: 6rem; background: var(--blanc); }
+.pied-int { max-width: var(--page); margin: 0 auto; padding: 3rem var(--goutiere) 2.5rem; display: grid; gap: 2rem; }
+@media (min-width: 48rem) { .pied-int { grid-template-columns: 1.4fr repeat(3, 1fr); } }
+.pied-marque img { width: 9rem; margin-bottom: .8rem; }
+.pied-marque p { color: var(--brun-texte); font-size: .95rem; max-width: 20rem; }
+.pied nav { display: grid; align-content: start; }
+.pied-titre { font: 800 .8125rem/1.3 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--caramel-encre); margin-bottom: .3rem; }
+.pied nav a { padding: .5rem 0; font: 600 .95rem/1.3 var(--sans); text-decoration: none; }
+.pied nav a:hover { color: var(--lavande-encre); text-decoration: underline; }
+
+/* Recettes du catalogue : la vitrine de ce que l'app propose */
+.recettes { max-width: var(--page); margin: 4.5rem auto 0; padding: 0 var(--goutiere); }
+.recettes-tete { display: grid; gap: .6rem; margin-bottom: 1.6rem; }
+@media (min-width: 64rem) { .recettes-tete { grid-template-columns: 1fr 1fr; align-items: end; gap: 3rem; } }
+.recettes h2 { font: 400 clamp(2rem, 4vw, 3rem)/1.05 var(--titre); }
+.recettes-tete p { color: var(--brun-texte); max-width: 30rem; }
+.recettes-grille { display: grid; gap: 1.5rem 1rem; grid-template-columns: 1fr; }
+@media (min-width: 30rem) { .recettes-grille { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64rem) { .recettes-grille { grid-template-columns: repeat(3, 1fr); gap: 2rem 1.5rem; } }
+.recette-carte a { display: grid; gap: .5rem; text-decoration: none; }
+.recette-carte img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 1.2rem; transition: transform .2s ease; }
+.recette-carte a:hover img { transform: scale(1.015); }
+.recette-titre { font: 400 1.35rem/1.2 var(--titre); }
+.recette-carte a:hover .recette-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.recette-infos { display: flex; flex-wrap: wrap; gap: .35rem; }
+.recette-infos span { font: 700 .8125rem/1 var(--sans); padding: .45rem .6rem; border-radius: 999px; background: var(--beurre-voile); }
+.recette-infos span:nth-child(3) { background: var(--lavande-voile); }
+.recettes-suite { margin-top: 2rem; text-align: center; }
+
+.hero-app { border-radius: 1rem; line-height: 1.25; }
+.autres-recettes h2 { margin-bottom: 1.5rem; }
+
+/* En-tête de page intérieure (Recettes, Fonctionnalités, Questions, Magazine) */
+.page-tete { max-width: var(--page); margin: 0 auto; padding: 2.5rem var(--goutiere) 0; }
+@media (min-width: 64rem) { .page-tete { padding-top: 3.5rem; } }
+.page-tete h1 { font: 400 clamp(2.4rem, 5.5vw, 4.2rem)/1.02 var(--titre); letter-spacing: -.01em; max-width: 18ch; text-wrap: balance; }
+.page-tete p { margin-top: .9rem; font-size: clamp(1.1rem, 1.6vw, 1.25rem); line-height: 1.55; color: var(--brun-texte); max-width: 38rem; }
+.surtitre { display: block; font: 800 .875rem/1.2 var(--sans); color: var(--caramel-encre); margin-bottom: .8rem; }
+.suite { max-width: var(--page); margin: 1.6rem auto 0; padding: 0 var(--goutiere); }
+.lien-fleche { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; font: 800 1rem/1.2 var(--sans); color: var(--lavande-encre); text-decoration: none; }
+.lien-fleche::after { content: "→"; transition: transform .2s ease; }
+.lien-fleche:hover::after { transform: translateX(.2rem); }
+.lien-fleche:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+/* Accueil : le magazine en trois articles, pour passer d'un univers à l'autre */
+.vitrine-magazine { max-width: var(--page); margin: 6rem auto 0; padding: 0 var(--goutiere); }
+.vitrine-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .5rem 2rem; margin-bottom: 1.6rem; }
+.vitrine-tete h2 { font: 400 clamp(2rem, 4vw, 3rem)/1.05 var(--titre); }
+.vitrine-tete p { color: var(--brun-texte); max-width: 34rem; margin-top: .4rem; }
+
+/* Grille d'articles, partagée par l'accueil et le magazine */
+.articles-grille { display: grid; gap: 1.8rem 1.5rem; }
+@media (min-width: 48rem) { .articles-grille { grid-template-columns: repeat(3, 1fr); } }
+.article-carte a { display: grid; gap: .45rem; text-decoration: none; }
+.article-carte img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 1.2rem; margin-bottom: .35rem; transition: transform .2s ease; }
+.article-carte a:hover img { transform: scale(1.015); }
+.article-rubrique-nom { font: 800 .8125rem/1.3 var(--sans); color: var(--caramel-encre); }
+.article-carte-titre { font: 400 1.35rem/1.2 var(--titre); }
+.article-carte a:hover .article-carte-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.article-carte-resume { color: var(--brun-texte); font-size: .97rem; }
+@media (max-width: 47.99rem) {
+  .article-carte a { grid-template-columns: 7rem 1fr; column-gap: 1rem; align-items: start; }
+  .article-carte img { grid-row: 1 / span 3; margin: 0; border-radius: .9rem; }
+  .article-carte-titre { font-size: 1.15rem; }
+  .article-carte-resume { display: none; }
+}
+
+/* Questions sur leur propre page */
+.questions-page { margin-top: 2.5rem; }
+.questions-page details:first-of-type { border-top: 2px solid var(--sable); }
+.aide { max-width: 50rem; margin: 2.5rem auto 0; padding: 0 var(--goutiere); color: var(--brun-texte); }
+.aide a { color: var(--lavande-encre); font-weight: 700; }
+.toutes-recettes { margin-top: 2.5rem; }
+.recettes-app { margin-top: 2.5rem; display: grid; gap: 1rem; align-items: center; background: var(--beurre); border-radius: 1.6rem; padding: 1.6rem 1.8rem; }
+@media (min-width: 48rem) { .recettes-app { grid-template-columns: 1fr auto; gap: 2rem; } }
+.recettes-app h2 { font: 400 clamp(1.5rem, 2.6vw, 2rem)/1.15 var(--titre); margin-bottom: .3rem; }
+.recettes-app p { font-weight: 500; }
+.recettes-app .bouton { background: var(--chocolat); }
+.etapes-page { margin-top: 3.5rem; }
+.etapes-suite { margin-top: 1.4rem; }
+.questions-page, .aide { max-width: var(--page); }
+.questions-page > details { max-width: 50rem; }
+
+/* Bloc « Comparer » de l'accueil et de la page de l'application */
+.comparer { max-width: var(--page); margin: 6rem auto 0; padding: 0 var(--goutiere); }
+.comparer-int { display: grid; gap: 1.6rem; padding: clamp(1.6rem, 4vw, 2.8rem); border-radius: 2rem; background: var(--blanc); box-shadow: inset 0 0 0 1px var(--sable); }
+@media (min-width: 64rem) { .comparer-int { grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: center; } }
+.comparer h2 { font: 400 clamp(1.9rem, 3.6vw, 2.6rem)/1.08 var(--titre); margin-bottom: .6rem; }
+.comparer p { color: var(--brun-texte); margin-bottom: .6rem; max-width: 32rem; }
+.comparer-liens { display: grid; gap: .6rem; }
+@media (min-width: 30rem) { .comparer-liens { grid-template-columns: 1fr 1fr; } }
+.comparer-liens a { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 3.2rem; padding: .6rem 1rem; border-radius: 1rem; background: var(--lavande-voile); font: 700 .95rem/1.25 var(--sans); text-decoration: none; }
+.comparer-liens a::after { content: "→"; color: var(--lavande-encre); }
+.comparer-liens a:hover { background: var(--lavande); color: var(--blanc); }
+.comparer-liens a:hover::after { color: var(--blanc); }
+
+/* ---------- Accueil v3 : comprendre l'app au premier écran ---------- */
+/* Un téléphone : la capture iPhone dans un cadre sombre arrondi */
+.iphone { margin: 0; border: .4rem solid #1c140e; border-radius: 2.3rem; background: #1c140e; overflow: hidden; box-shadow: 0 1.2rem 2.4rem -1.2rem rgb(62 42 27 / .45); }
+.iphone img { width: 100%; height: auto; border-radius: 1.9rem; }
+
+.accroche { max-width: var(--page); margin: 0 auto; padding: 1.4rem var(--goutiere) 2.5rem; display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 64rem) { .accroche { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; padding-top: 2.6rem; padding-bottom: 4rem; } }
+.accroche h1 { font: 400 clamp(2.3rem, 5.2vw, 4.2rem)/1.02 var(--titre); letter-spacing: -.01em; margin: .9rem 0 .9rem; max-width: 16ch; text-wrap: balance; }
+.accroche .hero-chapo { max-width: 34rem; }
+.atouts { display: grid; gap: .7rem; margin: 1.3rem 0 0; }
+.atouts li { position: relative; padding-left: 2.2rem; color: var(--brun-texte); font-weight: 450; line-height: 1.45; }
+.atouts li::before { content: ""; position: absolute; left: 0; top: .1rem; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--lavande-encre); }
+.atouts li::after { content: ""; position: absolute; left: .5rem; top: .38rem; width: .38rem; height: .68rem; border: solid var(--blanc); border-width: 0 .17rem .17rem 0; transform: rotate(45deg); }
+.atouts b { display: block; color: var(--chocolat); font-weight: 800; }
+.accroche .stores { margin-top: 1.5rem; }
+
+.accroche-telephones { position: relative; display: grid; grid-template-columns: 1fr 1.3fr 1fr; align-items: end; padding: 1.5rem .5rem 0; min-height: 0; }
+.accroche-fond { position: absolute; inset: 12% 0 6%; background: var(--lavande); border-radius: 50% 50% var(--rayon) var(--rayon) / 34% 34% var(--rayon) var(--rayon); }
+.accroche-telephones .iphone { position: relative; }
+.iphone-centre { z-index: 2; grid-column: 2; grid-row: 1; }
+.iphone-cote { grid-row: 1; margin-bottom: 1.6rem; opacity: .97; }
+.iphone-gauche { grid-column: 1; transform: rotate(-5deg) translateX(18%); }
+.iphone-droite { grid-column: 3; transform: rotate(5deg) translateX(-18%); }
+.accroche-mascotte { position: absolute; z-index: 3; width: clamp(5.5rem, 22%, 9rem); left: -.5rem; bottom: -1rem; }
+@media (max-width: 47.99rem) { .accroche-telephones { padding-top: .5rem; } .iphone { border-width: .3rem; border-radius: 1.6rem; } .iphone img { border-radius: 1.3rem; } }
+
+/* Comment ça marche : chaque étape avec sa capture */
+.parcours, .fonctions { max-width: var(--page); margin: 5rem auto 0; padding: 0 var(--goutiere); }
+.parcours-tete h2 { font: 400 clamp(1.9rem, 3.8vw, 2.8rem)/1.08 var(--titre); margin-bottom: 1.8rem; }
+.parcours-etapes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; counter-reset: p; }
+@media (min-width: 64rem) { .parcours-etapes { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+.parcours-etapes li { counter-increment: p; display: grid; grid-template-columns: minmax(0, 8.5rem) 1fr; gap: 1.2rem; align-items: center; background: var(--blanc); border-radius: 1.8rem; padding: 1.2rem; }
+@media (min-width: 64rem) { .parcours-etapes li { grid-template-columns: 1fr; padding: 1.6rem 1.6rem 1.8rem; align-items: start; } .parcours-etapes .iphone { width: 72%; justify-self: center; } }
+.parcours-etapes h3::before { content: counter(p); display: inline-grid; place-items: center; width: 2rem; height: 2rem; margin-right: .55rem; border-radius: 50%; background: var(--beurre); font: 400 1.05rem/1 var(--titre); vertical-align: .12em; }
+.parcours-etapes h3, .fonctions-liste h3 { font: 400 1.35rem/1.2 var(--titre); margin-bottom: .4rem; }
+.parcours-etapes p, .fonctions-liste p { color: var(--brun-texte); font-weight: 450; }
+
+/* Les fonctions du quotidien */
+.fonctions-liste { display: grid; gap: 1.2rem; }
+@media (min-width: 64rem) { .fonctions-liste { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+.fonctions-liste li { display: grid; grid-template-columns: minmax(0, 8.5rem) 1fr; gap: 1.2rem; align-items: center; padding: 1.2rem; border-radius: 1.8rem; background: var(--lavande-voile); }
+.fonctions-liste li:nth-child(2) { background: var(--beurre-voile); }
+@media (min-width: 64rem) { .fonctions-liste li { grid-template-columns: 1fr; padding: 1.6rem; align-items: start; } .fonctions-liste .iphone { width: 70%; justify-self: center; } }
+.fonctions-suite { margin-top: 1.4rem; }
+.accroche h1 { font-size: clamp(2.1rem, 4.2vw, 3.5rem); max-width: 17ch; }
+@media (min-width: 64rem) { .accroche { padding-top: 2rem; } .accroche .hero-chapo { font-size: 1.15rem; } }
+@media (max-width: 47.99rem) {
+  .accroche { padding-top: 1rem; gap: 1.6rem; }
+  .accroche .hero-app { font-size: .8125rem; padding: .45rem .7rem; }
+  .accroche h1 { margin: .7rem 0 .6rem; }
+  .accroche .hero-chapo { font-size: 1.02rem; line-height: 1.5; }
+  .atouts { gap: .55rem; margin-top: 1rem; }
+  .atouts li { font-size: .97rem; line-height: 1.4; }
+  .accroche .stores { margin-top: 1.1rem; }
+}
