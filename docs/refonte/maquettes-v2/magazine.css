@@ -81,3 +81,9 @@
 .mag-index-titre { display: block; font: 600 1rem/1.35 var(--sans); }
 .mag-index-titre a { text-decoration: none; }
 .mag-index-titre a:hover { text-decoration: underline; }
+
+/* Manchette compacte : pages d'article et de guide */
+.mag-tete-compacte .mag-manchette { padding: 1.3rem 0 .7rem; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 1.2rem; }
+.mag-tete-compacte .mag-titre { font-size: clamp(1.8rem, 3.6vw, 2.5rem); }
+.mag-tete-compacte .mag-devise { grid-column: auto; font-size: .95rem; }
+@media (max-width: 47.99rem) { .mag-tete-compacte .mag-devise { display: none; } }

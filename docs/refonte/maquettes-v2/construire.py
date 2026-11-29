@@ -379,6 +379,13 @@ def manchette(r: str = '', titre_niveau: str = 'p') -> str:
             '<p class="mag-date">Samedi 29 novembre 2026</p></div>')
 
 
+def manchette_compacte(rubrique: str, r: str = '') -> str:
+    """En-tête du magazine sur les pages d'article : même manchette et mêmes rubriques, en plus petit."""
+    return (f'<div class="mag-tete mag-tete-compacte"><div class="mag-manchette"><p class="mag-titre"><a href="{r}magazine.html">Le magazine</a></p>'
+            '<p class="mag-devise">Alimentation, cuisine et science, avec leurs sources</p></div>'
+            f'{rubriques_nav(rubrique, r)}</div>')
+
+
 def titre_article(a: dict, r: str, balise: str = 'span', classe: str = 'mag-carte-titre') -> str:
     t = escape(a['titre'])
     return f'<{balise} class="{classe}">' + (f'<a href="{r}{a["lien"]}">{t}</a>' if a['reel'] else t) + f'</{balise}>'
@@ -441,24 +448,29 @@ def page_magazine() -> str:
 
 
 def page_rubrique(cle: str, nom: str, page: str, description: str) -> str:
+    r = '../' if '/' in page else ''
     items = [a for a in ARTICLES if a['rubrique'] == cle]
-    liste = (f'<div class="mag-grille">{"".join(carte_article(a, "../", "h2") for a in items)}</div>' if items else
+    liste = (f'<div class="mag-grille">{"".join(carte_article(a, r, "h2") for a in items)}</div>' if items else
              '<p class="mag-vide">Les premiers articles de cette rubrique sont en préparation.</p>')
     return gabarit(f'{nom} — le magazine, maquette v2', 'Maquette v2 · page de rubrique du magazine. Les titres sans lien sont des exemples du calendrier éditorial.', f"""  <div class="mag-tete">
-    {manchette('../')}
-    {rubriques_nav(cle, '../')}
+    {manchette(r)}
+    {rubriques_nav(cle, r)}
   </div>
   <header class="mag-rubrique-tete"><h1>{nom}</h1><p>{description}</p></header>
-  <section class="mag-section mag-section-rubrique" aria-label="Articles">{liste}</section>""", ['magazine.css'], '../')
+  <section class="mag-section mag-section-rubrique" aria-label="Articles">{liste}</section>""", ['magazine.css'], r)
 
 
 # Pages de contenu reprises telles quelles du site actuel (le texte ne change pas),
 # placées dans l'habillage de la maquette. Fil d'Ariane recréé, scripts retirés.
 RACINE = ICI.parents[2]
+# Classes du guide actuel → classes du gabarit article du magazine
+GABARIT_ARTICLE = {'guide-hero': 'article-tete', 'eyebrow': 'kicker', 'lead': 'chapo', 'article-meta': 'meta',
+                   'guide-layout': 'article-grille', 'guide-sidebar': 'article-marge', 'article-toc': 'sommaire',
+                   'article-content': 'article-corps', 'article-answer': 'en-bref', 'article-example': 'encadre',
+                   'article-faq': 'questions'}
 IMPORTS = [  # (source, destination, titre, rubrique, fil d'Ariane [(texte, lien)])
     ('confidentialite.html', 'confidentialite.html', 'Politique de confidentialité', None, []),
     ('comparatifs/methode/index.html', 'comparatifs/methode.html', 'Notre méthode de comparaison', 'comparatifs', [('Comparatifs', 'comparatifs.html')]),
-    ('guides/index.html', 'guides.html', 'Guides pratiques', 'magazine', [('Magazine', 'magazine.html')]),
     ('guides/organiser-repas-famille-gouts-differents/index.html', 'guides/organiser-repas-famille-gouts-differents.html',
      'Organiser les repas d’une famille aux goûts différents', 'magazine', [('Magazine', 'magazine.html'), ('Guides pratiques', 'guides.html')]),
 ]
@@ -474,18 +486,21 @@ for source, dest, titre, rubrique, fil in IMPORTS:
     contenu = re.sub(r'href="(?!/|#|https?:|mailto:)([^"]+)"', lambda m: f'href="{dossier}{m.group(1)}"', contenu)
     ariane = ''.join(f'<a href="{r}{lien}">{texte}</a>' for texte, lien in [('Accueil', 'index.html'), *fil])
     corps = f'<div class="texte-page"><nav class="ariane" aria-label="Fil d’Ariane">{ariane}</nav>{contenu}</div>'
-    if dest == 'guides.html':
-        corps = f'<div class="mag-tete">{manchette()}{rubriques_nav("guides")}</div>' + corps
+    if dest.startswith('guides/'):
+        # Un guide du magazine : manchette, puis le même gabarit que les articles (article.css)
+        for ancien, nouveau in GABARIT_ARTICLE.items():
+            contenu = re.sub(r'class="([^"]*)"', lambda m, a=ancien, n=nouveau: 'class="' + ' '.join(n if c == a else c for c in m.group(1).split()) + '"', contenu)
+        corps = (f'{manchette_compacte("guides", r)}<div class="article guide-article">'
+                 f'<nav class="ariane" aria-label="Fil d’Ariane">{ariane}</nav>{contenu}</div>')
     bandeau = f'Maquette v2 · texte de /{source.removesuffix("index.html")} repris sans changement, dans le nouvel habillage.'
     (ICI / dest).parent.mkdir(exist_ok=True)
-    feuilles = ['texte.css', 'magazine.css'] if dest == 'guides.html' else ['texte.css']
+    feuilles = ['magazine.css', 'article.css', 'guide.css'] if dest.startswith('guides/') else ['texte.css']
     (ICI / dest).write_text(habiller(gabarit(f'{titre} — maquette v2', bandeau, corps, feuilles, r), rubrique, '', r), encoding='utf-8')
 
 (ICI / 'magazine').mkdir(exist_ok=True)
 (ICI / 'magazine.html').write_text(page_magazine(), encoding='utf-8')
 for cle, nom_rub, chemin_page, description in RUBRIQUES_MAG:
-    if chemin_page.startswith('magazine/'):
-        (ICI / chemin_page).write_text(habiller(page_rubrique(cle, nom_rub, chemin_page, description), 'magazine', '', '../'), encoding='utf-8')
+    (ICI / chemin_page).write_text(habiller(page_rubrique(cle, nom_rub, chemin_page, description), 'magazine', '', '../' if '/' in chemin_page else ''), encoding='utf-8')
 
 
 
@@ -506,6 +521,8 @@ for nom_page, rubrique in RUBRIQUE.items():
         html = cartes(html, RECETTES[:6])
     elif nom_page == 'recettes.html':
         html = cartes(html, RECETTES)
+    if nom_page == 'article.html':
+        html = re.sub(r'<!-- manchette -->.*?<!-- /manchette -->', lambda m: f'<!-- manchette -->{manchette_compacte("science")}<!-- /manchette -->', html, flags=re.S)
     vitrine = '<div class="mag-grille">' + ''.join(carte_article(x) for x in ARTICLES[:3]) + '</div>'
     html = re.sub(r'<!-- vitrine:debut -->.*?<!-- vitrine:fin -->', lambda m: f'<!-- vitrine:debut -->{vitrine}<!-- vitrine:fin -->', html, flags=re.S)
     html = re.sub(r'<!-- comparer:debut -->.*?<!-- comparer:fin -->', lambda m: f'<!-- comparer:debut -->{bloc_comparer()}<!-- comparer:fin -->', html, flags=re.S)
