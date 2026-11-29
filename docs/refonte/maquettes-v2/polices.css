@@ -1,0 +1,25 @@
+/* Comparaison des polices candidates. Chaque option redéfinit --titre et --texte. */
+@font-face { font-family: "Figtree"; src: url("polices/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("polices/bricolage.woff2") format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: "Young Serif"; src: url("polices/youngserif.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("polices/instrumentsans.woff2") format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: "DM Serif Display"; src: url("polices/dmserifdisplay.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("polices/dmsans.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; }
+
+.planche-titre { max-width: var(--page); margin: 2rem auto 0; padding: 0 var(--goutiere); font: 800 1.6rem/1.2 var(--sans); }
+.option { margin-top: 3rem; padding-bottom: 4rem; border-bottom: 6px solid var(--chocolat); }
+.option-tete { max-width: var(--page); margin: 0 auto; padding: 1rem var(--goutiere); background: var(--chocolat); color: var(--creme); border-radius: 1rem; }
+@media (max-width: 78rem) { .option-tete { margin: 0 var(--goutiere); } }
+.option-tete .option-nom { font: 800 1.3rem/1.2 var(--sans) !important; letter-spacing: 0 !important; margin: 0 0 .2rem; }
+.option-tete p { font: 600 .95rem/1.4 var(--sans) !important; color: var(--creme) !important; }
+.option .hero h2 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); line-height: 1.02; margin: 1.1rem 0; max-width: 14ch; text-wrap: balance; }
+.option .fonction { margin-top: 3rem; }
+
+.option .hero h2, .option .etapes h2, .option .etapes h3, .option .fonction h2 { font-family: var(--titre) !important; font-weight: var(--titre-poids) !important; letter-spacing: var(--titre-espace, -.01em) !important; font-variation-settings: var(--titre-axes, normal); }
+.option p, .option li, .option .store, .option .hero-app, .option .fonction-nom, .option .hero-note { font-family: var(--texte) !important; }
+.option .hero-chapo, .option .etapes p, .option .fonction p:last-child, .option .promesses p { font-weight: var(--texte-poids, 500) !important; }
+
+.p1 { --titre: "Fraunces", serif; --titre-poids: 650; --titre-axes: "opsz" 144, "SOFT" 100, "WONK" 0; --texte: "Figtree", sans-serif; --texte-poids: 500; }
+.p2 { --titre: "Bricolage Grotesque", sans-serif; --titre-poids: 700; --titre-espace: -.03em; --texte: "Bricolage Grotesque", sans-serif; --texte-poids: 450; }
+.p3 { --titre: "Young Serif", serif; --titre-poids: 400; --titre-espace: -.015em; --texte: "Instrument Sans", sans-serif; --texte-poids: 500; }
+.p4 { --titre: "DM Serif Display", serif; --titre-poids: 400; --titre-espace: -.01em; --texte: "DM Sans", sans-serif; --texte-poids: 450; }
