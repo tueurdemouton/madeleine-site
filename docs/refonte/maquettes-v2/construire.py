@@ -366,6 +366,90 @@ ARTICLES = [
 ]
 
 
+# ---------- Articles rédigés (articles_magazine.py), au gabarit article du magazine ----------
+import sys
+sys.path.insert(0, str(ICI))
+from articles_magazine import ARTICLES_REDIGES, CONSULTE  # noqa: E402
+
+
+def appels(texte: str) -> str:
+    """[1] ou [1,2] → renvois vers les sources (texte déjà en HTML de confiance, écrit par nous)."""
+    def un(m):
+        liens = ''.join(f'<a href="#source-{n}" aria-label="Source {n}">{n}</a>' for n in m.group(1).split(','))
+        return f'<sup class="appel">{liens}</sup>'
+    return re.sub(r'\[(\d+(?:,\d+)*)\]', un, texte)
+
+
+def bloc_article(b, r: str) -> str:
+    genre = b[0]
+    if genre == 'p':
+        return f'<p>{appels(b[1])}</p>'
+    if genre in ('ul', 'ol'):
+        return f'<{genre} class="liste-article">' + ''.join(f'<li>{appels(x)}</li>' for x in b[1]) + f'</{genre}>'
+    if genre == 'encadre':
+        return f'<aside class="encadre"><h3>{b[1]}</h3><p>{appels(b[2])}</p></aside>'
+    if genre == 'tableau':
+        _, titre, note, entetes, lignes = b
+        tete = ''.join(f'<th scope="col">{e}</th>' for e in entetes)
+        corps = ''.join('<tr>' + f'<th scope="row">{l[0]}</th>' + ''.join(f'<td>{c}</td>' for c in l[1:]) + '</tr>' for l in lignes)
+        return (f'<figure class="tableau-article"><table><caption><b>{titre}</b><span>{note}</span></caption>'
+                f'<thead><tr>{tete}</tr></thead><tbody>{corps}</tbody></table></figure>')
+    if genre == 'recettes':
+        par_image = {x['image']: x for x in RECETTES}
+        return (f'<aside class="recettes-article"><h3>{b[1]}</h3><ul role="list" class="recettes-grille">'
+                + ''.join(carte(par_image[x], f'{r}recettes/') for x in b[2]) + '</ul></aside>')
+    raise ValueError(genre)
+
+
+def page_article_redige(a: dict) -> str:
+    r = '../'
+    nom_rub, page_rub = NOM_RUBRIQUE[a['rubrique']], PAGE_RUBRIQUE[a['rubrique']]
+    mots = len(re.sub(r'<[^>]+>', ' ', json.dumps(a, ensure_ascii=False)).split())
+    duree = max(3, round(mots / 200))
+    sommaire = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in a['sections']) + '<li><a href="#questions">Vos questions</a></li><li><a href="#sources">Sources</a></li>'
+    sections = ''.join(f'<section aria-labelledby="{i}"><h2 id="{i}">{t}</h2>' + ''.join(bloc_article(b, r) for b in blocs) + '</section>' for i, t, blocs in a['sections'])
+    essentiel = ''.join(f'<li>{appels(x)}</li>' for x in a['essentiel'])
+    questions = ''.join(f'<details><summary>{q}</summary><p>{appels(rep)}</p></details>' for q, rep in a['questions'])
+    sources = ''.join(f'<li id="source-{i}">{escape(t)}. ' + (f'<a href="{u}" rel="noopener noreferrer">{u.split("//")[1].split("/")[0]}</a>, consulté le {CONSULTE}' if u else 'Consultées le ' + CONSULTE) + '.</li>'
+                      for i, (t, u) in enumerate(a['sources'], 1))
+    autres = [x for x in ARTICLES if x['reel'] and x.get('slug') != a['slug']][:3]
+    associes = ''.join(carte_article(x, r) for x in autres)
+    titre_promo, texte_promo = a['promo']
+    corps = f"""<!-- manchette -->{manchette_compacte(a['rubrique'], r)}<!-- /manchette -->
+  <article class="article">
+    <header class="article-tete">
+      <nav class="ariane" aria-label="Fil d’Ariane"><a href="{r}index.html">Accueil</a><a href="{r}magazine.html">Le magazine</a><a href="{r}{page_rub}">{nom_rub}</a></nav>
+      <p class="article-rubrique"><a class="kicker" href="{r}{page_rub}">{nom_rub}</a><span>{a['type']}</span></p>
+      <h1>{a['titre']}</h1>
+      <p class="chapo">{a['chapo']}</p>
+      <div class="meta"><p class="auteur">Par la rédaction de Madeleine de Goût</p><p><time datetime="2026-11-29">Publié le 29 novembre 2026</time><span>{duree} minutes de lecture</span></p></div>
+    </header>
+    <figure class="article-image"><img src="{r}img/{a['image']}-1536.webp" srcset="{r}img/{a['image']}-800.webp 800w, {r}img/{a['image']}-1536.webp 1536w" sizes="(min-width: 75rem) 68rem, 100vw" width="1536" height="1024" alt="{a['alt']}" fetchpriority="high"><figcaption>{a['legende']} <span class="credit">Illustration générée par IA.</span></figcaption></figure>
+    <div class="article-grille">
+      <aside class="article-marge"><nav class="sommaire" aria-labelledby="sommaire-titre"><h2 id="sommaire-titre">Dans cet article</h2><ol>{sommaire}</ol></nav></aside>
+      <div class="article-corps">
+        <section class="en-bref" aria-labelledby="bref-titre"><h2 id="bref-titre">L’essentiel</h2><ul>{essentiel}</ul></section>
+        {sections}
+        <aside class="promo" aria-labelledby="promo-titre"><img src="/images/mascotte.webp" width="600" height="640" alt="" loading="lazy"><div><h2 id="promo-titre">{titre_promo}</h2><p>{texte_promo}</p><a class="lien" href="{r}telecharger.html">Découvrir l’application</a></div></aside>
+        <section id="questions" class="questions" aria-labelledby="questions-titre"><h2 id="questions-titre">Vos questions</h2>{questions}</section>
+        <section id="sources" class="sources" aria-labelledby="sources-titre"><h2 id="sources-titre">Sources</h2><ol>{sources}</ol>
+          <p class="methode">Chaque affirmation de cet article renvoie à l’une de ces sources ; les conseils de cuisine sans renvoi sont des conseils pratiques. Texte préparé avec l’aide d’outils d’IA, puis vérifié phrase par phrase. <a href="#">Notre méthode éditoriale</a></p></section>
+      </div>
+    </div>
+  </article>
+  <section class="associes mag-section" aria-labelledby="associes-titre"><div class="mag-section-tete"><h2 id="associes-titre">À lire aussi</h2></div><div class="mag-grille">{associes}</div></section>"""
+    return gabarit(f'{a["titre"]} — maquette v2', f'Maquette v2 · article du magazine ({a["type"].lower()}). Rédigé le 29 novembre 2026 à partir de sources officielles citées en bas de page.', corps, ['magazine.css', 'article.css'], r)
+
+
+# Les articles rédigés remplacent les titres d'exemple de leur rubrique
+for a in ARTICLES_REDIGES:
+    ARTICLES[:] = [x for x in ARTICLES if x['reel'] or x['rubrique'] != a['rubrique']]
+    ARTICLES.append({'titre': a['titre'], 'rubrique': a['rubrique'], 'chapo': a['chapo'], 'slug': a['slug'],
+                     'lien': f'magazine/{a["slug"]}.html', 'image': f'img/{a["image"]}-800.webp', 'l': 800, 'h': 533,
+                     'date': '29 novembre 2026', 'duree': '', 'reel': True})
+ARTICLES[:] = [x for x in ARTICLES if x['reel']]
+
+
 def rubriques_nav(actuelle: str | None, r: str = '') -> str:
     liens = ''
     for cle, nom, page, _ in RUBRIQUES_MAG:
@@ -393,7 +477,7 @@ def titre_article(a: dict, r: str, balise: str = 'span', classe: str = 'mag-cart
 
 def carte_article(a: dict, r: str = '', titre: str = 'h3') -> str:
     image = f'<img src="{a["image"] if a["image"].startswith("/") else r + a["image"]}" width="{a["l"]}" height="{a["h"]}" alt="" loading="lazy">'
-    meta = f'<p class="mag-meta">{a["date"]} · {a["duree"]}</p>' if a['reel'] else '<p class="mag-meta mag-exemple">Titre d’exemple</p>'
+    meta = f'<p class="mag-meta">{" · ".join(x for x in (a["date"], a["duree"]) if x)}</p>' if a['reel'] else '<p class="mag-meta mag-exemple">Titre d’exemple</p>'
     return (f'<article class="mag-carte">{image}<p class="kicker">{NOM_RUBRIQUE[a["rubrique"]]}</p>'
             f'{titre_article(a, r, titre)}<p class="mag-chapo">{escape(a["chapo"])}</p>{meta}</article>')
 
@@ -498,6 +582,8 @@ for source, dest, titre, rubrique, fil in IMPORTS:
     (ICI / dest).write_text(habiller(gabarit(f'{titre} — maquette v2', bandeau, corps, feuilles, r), rubrique, '', r), encoding='utf-8')
 
 (ICI / 'magazine').mkdir(exist_ok=True)
+for a in ARTICLES_REDIGES:
+    (ICI / 'magazine' / f'{a["slug"]}.html').write_text(habiller(page_article_redige(a), 'magazine', '', '../'), encoding='utf-8')
 (ICI / 'magazine.html').write_text(page_magazine(), encoding='utf-8')
 for cle, nom_rub, chemin_page, description in RUBRIQUES_MAG:
     (ICI / chemin_page).write_text(habiller(page_rubrique(cle, nom_rub, chemin_page, description), 'magazine', '', '../' if '/' in chemin_page else ''), encoding='utf-8')

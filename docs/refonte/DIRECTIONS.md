@@ -167,3 +167,18 @@ La maquette v2 (`docs/refonte/maquettes-v2/`) en tire les conséquences :
 - Rubriques tirées de la ligne éditoriale : Science de l'assiette, Nutrition, De saison, Organisation et budget, Guides pratiques. Chacune a sa page (`maquettes-v2/magazine/*.html`, et `guides.html`).
 - Contenus réels : l'étude et le guide. Les autres titres sont des exemples du calendrier éditorial, marqués « Titre d'exemple » et sans lien.
 - Tout est généré par `construire.py` (liste `ARTICLES`), comme le moteur éditorial le fera.
+
+### Cinquième retour, 29 novembre 2026 : les articles et l'accueil
+
+- **Un article par rubrique vide**, rédigé à partir de sources officielles lues le jour même (Santé.fr pour l'Anses et Santé publique France, l'outil Impact CO2 de l'ADEME, les fiches du catalogue de l'app) :
+  - Nutrition : « Les protéines du dîner » ;
+  - De saison : « Les légumes de décembre » ;
+  - Organisation et budget : « Batch cooking d'hiver ».
+
+  Les images ont été générées par ChatGPT (outil image_gen) et sont signalées comme telles. ChatGPT a relu les faits à partir des extraits de sources ; ses 21 remarques ont été appliquées, sauf trois qui portaient sur des fonctions de l'app visibles dans les captures. Les titres d'exemple ont disparu du magazine.
+- **Accueil refait avec des captures iPhone**, prises sur un simulateur dédié avec le foyer de démonstration du serveur local :
+  - le premier écran dit tout de suite ce que fait l'app (trois atouts) et montre trois iPhone : la semaine, la liste de courses et une fiche recette ;
+  - « Comment ça marche » s'appuie sur trois captures (quels repas, menus prêts, courses) ;
+  - une section « Et pour tous les soirs » présente Demande à Madeleine, les recettes avec ce qu'on a et la fiche chiffrée.
+
+  Les captures sont dans `maquettes-v2/img/iphone/`. La page L'application les utilise aussi.

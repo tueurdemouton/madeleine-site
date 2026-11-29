@@ -203,3 +203,59 @@ h1, h2, h3 { font-family: var(--sans); }
 .comparer-liens a::after { content: "→"; color: var(--lavande-encre); }
 .comparer-liens a:hover { background: var(--lavande); color: var(--blanc); }
 .comparer-liens a:hover::after { color: var(--blanc); }
+
+/* ---------- Accueil v3 : comprendre l'app au premier écran ---------- */
+/* Un téléphone : la capture iPhone dans un cadre sombre arrondi */
+.iphone { margin: 0; border: .4rem solid #1c140e; border-radius: 2.3rem; background: #1c140e; overflow: hidden; box-shadow: 0 1.2rem 2.4rem -1.2rem rgb(62 42 27 / .45); }
+.iphone img { width: 100%; height: auto; border-radius: 1.9rem; }
+
+.accroche { max-width: var(--page); margin: 0 auto; padding: 1.4rem var(--goutiere) 2.5rem; display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 64rem) { .accroche { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; padding-top: 2.6rem; padding-bottom: 4rem; } }
+.accroche h1 { font: 400 clamp(2.3rem, 5.2vw, 4.2rem)/1.02 var(--titre); letter-spacing: -.01em; margin: .9rem 0 .9rem; max-width: 16ch; text-wrap: balance; }
+.accroche .hero-chapo { max-width: 34rem; }
+.atouts { display: grid; gap: .7rem; margin: 1.3rem 0 0; }
+.atouts li { position: relative; padding-left: 2.2rem; color: var(--brun-texte); font-weight: 450; line-height: 1.45; }
+.atouts li::before { content: ""; position: absolute; left: 0; top: .1rem; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--lavande-encre); }
+.atouts li::after { content: ""; position: absolute; left: .5rem; top: .38rem; width: .38rem; height: .68rem; border: solid var(--blanc); border-width: 0 .17rem .17rem 0; transform: rotate(45deg); }
+.atouts b { display: block; color: var(--chocolat); font-weight: 800; }
+.accroche .stores { margin-top: 1.5rem; }
+
+.accroche-telephones { position: relative; display: grid; grid-template-columns: 1fr 1.3fr 1fr; align-items: end; padding: 1.5rem .5rem 0; min-height: 0; }
+.accroche-fond { position: absolute; inset: 12% 0 6%; background: var(--lavande); border-radius: 50% 50% var(--rayon) var(--rayon) / 34% 34% var(--rayon) var(--rayon); }
+.accroche-telephones .iphone { position: relative; }
+.iphone-centre { z-index: 2; grid-column: 2; grid-row: 1; }
+.iphone-cote { grid-row: 1; margin-bottom: 1.6rem; opacity: .97; }
+.iphone-gauche { grid-column: 1; transform: rotate(-5deg) translateX(18%); }
+.iphone-droite { grid-column: 3; transform: rotate(5deg) translateX(-18%); }
+.accroche-mascotte { position: absolute; z-index: 3; width: clamp(5.5rem, 22%, 9rem); left: -.5rem; bottom: -1rem; }
+@media (max-width: 47.99rem) { .accroche-telephones { padding-top: .5rem; } .iphone { border-width: .3rem; border-radius: 1.6rem; } .iphone img { border-radius: 1.3rem; } }
+
+/* Comment ça marche : chaque étape avec sa capture */
+.parcours, .fonctions { max-width: var(--page); margin: 5rem auto 0; padding: 0 var(--goutiere); }
+.parcours-tete h2 { font: 400 clamp(1.9rem, 3.8vw, 2.8rem)/1.08 var(--titre); margin-bottom: 1.8rem; }
+.parcours-etapes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; counter-reset: p; }
+@media (min-width: 64rem) { .parcours-etapes { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+.parcours-etapes li { counter-increment: p; display: grid; grid-template-columns: minmax(0, 8.5rem) 1fr; gap: 1.2rem; align-items: center; background: var(--blanc); border-radius: 1.8rem; padding: 1.2rem; }
+@media (min-width: 64rem) { .parcours-etapes li { grid-template-columns: 1fr; padding: 1.6rem 1.6rem 1.8rem; align-items: start; } .parcours-etapes .iphone { width: 72%; justify-self: center; } }
+.parcours-etapes h3::before { content: counter(p); display: inline-grid; place-items: center; width: 2rem; height: 2rem; margin-right: .55rem; border-radius: 50%; background: var(--beurre); font: 400 1.05rem/1 var(--titre); vertical-align: .12em; }
+.parcours-etapes h3, .fonctions-liste h3 { font: 400 1.35rem/1.2 var(--titre); margin-bottom: .4rem; }
+.parcours-etapes p, .fonctions-liste p { color: var(--brun-texte); font-weight: 450; }
+
+/* Les fonctions du quotidien */
+.fonctions-liste { display: grid; gap: 1.2rem; }
+@media (min-width: 64rem) { .fonctions-liste { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+.fonctions-liste li { display: grid; grid-template-columns: minmax(0, 8.5rem) 1fr; gap: 1.2rem; align-items: center; padding: 1.2rem; border-radius: 1.8rem; background: var(--lavande-voile); }
+.fonctions-liste li:nth-child(2) { background: var(--beurre-voile); }
+@media (min-width: 64rem) { .fonctions-liste li { grid-template-columns: 1fr; padding: 1.6rem; align-items: start; } .fonctions-liste .iphone { width: 70%; justify-self: center; } }
+.fonctions-suite { margin-top: 1.4rem; }
+.accroche h1 { font-size: clamp(2.1rem, 4.2vw, 3.5rem); max-width: 17ch; }
+@media (min-width: 64rem) { .accroche { padding-top: 2rem; } .accroche .hero-chapo { font-size: 1.15rem; } }
+@media (max-width: 47.99rem) {
+  .accroche { padding-top: 1rem; gap: 1.6rem; }
+  .accroche .hero-app { font-size: .8125rem; padding: .45rem .7rem; }
+  .accroche h1 { margin: .7rem 0 .6rem; }
+  .accroche .hero-chapo { font-size: 1.02rem; line-height: 1.5; }
+  .atouts { gap: .55rem; margin-top: 1rem; }
+  .atouts li { font-size: .97rem; line-height: 1.4; }
+  .accroche .stores { margin-top: 1.1rem; }
+}

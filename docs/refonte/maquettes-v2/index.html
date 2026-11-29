@@ -11,7 +11,7 @@
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
-<p class="maquette-bandeau">Maquette v2 · chaque lien du menu ouvre une vraie page, avec le même en-tête et le même pied partout.</p>
+<p class="maquette-bandeau">Maquette v2 · accueil avec les captures iPhone de l’application (simulateur, foyer de démonstration).</p>
 
 <!-- tete --><header class="tete"><div class="tete-int">
   <a class="logo" href="index.html"><img src="/images/logo.webp" alt="Madeleine de Goût, accueil" width="738" height="160"></a>
@@ -20,28 +20,38 @@
 </div></header><!-- /tete -->
 
 <main id="contenu">
-  <section class="hero" aria-labelledby="hero-titre">
-    <div class="hero-texte">
-      <p class="hero-app">Application de menus pour la famille</p>
-      <h1 id="hero-titre">Les dîners de la semaine, prêts pour toute la famille.</h1>
-      <p class="hero-chapo">Madeleine prépare vos menus selon les goûts de chacun et ce qu’il reste dans le frigo. Puis elle fait la liste de courses, rangée par rayon.</p>
+  <section class="accroche" aria-labelledby="hero-titre">
+    <div class="accroche-texte">
+      <p class="hero-app">Application iPhone et Android · bêta</p>
+      <h1 id="hero-titre">Les dîners de la semaine, prêts en quelques questions.</h1>
+      <p class="hero-chapo">Madeleine compose les menus de toute la famille selon les goûts, les allergies et ce qu’il reste dans le frigo. Puis elle fait la liste de courses.</p>
+      <ul role="list" class="atouts">
+        <li><b>Des menus pour chacun</b>Les goûts, les allergies et les régimes de chaque membre du foyer.</li>
+        <li><b>La liste de courses toute faite</b>Une seule liste rangée par rayon, sans ce que vous avez déjà.</li>
+        <li><b>Une idée avec ce que vous avez</b>Demandez à Madeleine, à l’écrit ou à voix haute.</li>
+      </ul>
       <div class="stores">
-        <a class="store" href="telecharger.html#android"><img src="/images/android.svg" alt="" width="24" height="24"><span><small>Télécharger pour</small>Android</span></a>
         <a class="store" href="telecharger.html#iphone"><img src="/images/apple.svg" alt="" width="24" height="24"><span><small>Télécharger pour</small>iPhone</span></a>
+        <a class="store" href="telecharger.html#android"><img src="/images/android.svg" alt="" width="24" height="24"><span><small>Télécharger pour</small>Android</span></a>
       </div>
-      <p class="hero-note">Application en bêta. Sans publicité.</p>
+      <p class="hero-note">Bêta ouverte. Sans publicité.</p>
     </div>
-    <div class="hero-visuel">
-      <div class="hero-fond" aria-hidden="true"></div>
-      <img class="telephone" src="/images/application/menus-semaine-720.webp" srcset="/images/application/menus-semaine-360.webp 360w, /images/application/menus-semaine-720.webp 720w" sizes="(min-width: 64rem) 19rem, 62vw" width="720" height="1616" alt="Capture de l’application : les dîners de la semaine, jour par jour" fetchpriority="high">
-      <img class="hero-mascotte" src="../directions/img/mascotte-detouree.webp" width="456" height="608" alt="">
+    <div class="accroche-telephones">
+      <div class="accroche-fond" aria-hidden="true"></div>
+      <figure class="iphone iphone-cote iphone-gauche"><img src="img/iphone/liste-courses-720.webp" srcset="img/iphone/liste-courses-360.webp 360w, img/iphone/liste-courses-720.webp 720w" sizes="(min-width: 64rem) 13rem, 34vw" width="720" height="1565" alt="La liste de courses rangée par rayon, avec le bouton J’ai déjà" loading="lazy"></figure>
+      <figure class="iphone iphone-centre"><img src="img/iphone/ma-semaine-720.webp" srcset="img/iphone/ma-semaine-360.webp 360w, img/iphone/ma-semaine-720.webp 720w" sizes="(min-width: 64rem) 17rem, 46vw" width="720" height="1565" alt="Ma semaine : un dîner par jour, avec le temps de préparation et le bouton Remplacer" loading="eager" fetchpriority="high"></figure>
+      <figure class="iphone iphone-cote iphone-droite"><img src="img/iphone/fiche-recette-720.webp" srcset="img/iphone/fiche-recette-360.webp 360w, img/iphone/fiche-recette-720.webp 720w" sizes="(min-width: 64rem) 13rem, 34vw" width="720" height="1565" alt="Une fiche recette : temps de préparation et de cuisson, calories et prix estimé de la portion" loading="lazy"></figure>
+      <img class="accroche-mascotte" src="../directions/img/mascotte-detouree.webp" width="456" height="608" alt="">
     </div>
   </section>
 
-  <section class="promesses" aria-label="Ce que fait Madeleine">
-    <p><b>Les goûts de chacun</b>Ce que chaque membre aime, évite ou ne peut pas manger.</p>
-    <p><b>Le frigo d’abord</b>Les ingrédients à finir entrent dans les menus.</p>
-    <p><b>Une seule liste</b>Les courses de toute la semaine, rangées par rayon.</p>
+  <section class="parcours" aria-labelledby="parcours-titre">
+    <div class="parcours-tete"><span class="surtitre">Comment ça marche</span><h2 id="parcours-titre">Trois étapes, une semaine organisée</h2></div>
+    <ol class="parcours-etapes">
+      <li><figure class="iphone "><img src="img/iphone/quels-repas-720.webp" srcset="img/iphone/quels-repas-360.webp 360w, img/iphone/quels-repas-720.webp 720w" sizes="(min-width: 64rem) 15rem, 34vw" width="720" height="1565" alt="Choisir les repas à prévoir : les dîners de lundi à dimanche sont cochés" loading="lazy"></figure><div><h3>Dites quels repas prévoir</h3><p>Cochez les dîners, et les midis si besoin. Les goûts, allergies et régimes de chacun ne se renseignent qu’une fois.</p></div></li>
+      <li><figure class="iphone "><img src="img/iphone/menus-prets-720.webp" srcset="img/iphone/menus-prets-360.webp 360w, img/iphone/menus-prets-720.webp 720w" sizes="(min-width: 64rem) 15rem, 34vw" width="720" height="1565" alt="Tes menus sont prêts : un brouillon de la semaine, chaque plat avec le bouton Remplacer" loading="lazy"></figure><div><h3>Recevez vos menus</h3><p>Madeleine compose la semaine. Un plat ne plaît pas ? Remplacez-le d’un geste, ou déplacez-le à un autre jour.</p></div></li>
+      <li><figure class="iphone "><img src="img/iphone/liste-courses-720.webp" srcset="img/iphone/liste-courses-360.webp 360w, img/iphone/liste-courses-720.webp 720w" sizes="(min-width: 64rem) 15rem, 34vw" width="720" height="1565" alt="Mes courses : les produits rangés par rayon, chacun avec J’ai déjà" loading="lazy"></figure><div><h3>Faites les courses</h3><p>Une seule liste, rangée par rayon. « J’ai déjà » range ce que vous avez dans le frigo, puis le mode magasin vous guide.</p></div></li>
+    </ol>
   </section>
 
   <section class="recettes" aria-labelledby="recettes-titre">
@@ -53,14 +63,14 @@
     <p class="recettes-suite"><a class="lien-fleche" href="recettes.html">Toutes les recettes</a></p>
   </section>
 
-  <section class="etapes" aria-labelledby="comment-titre">
-    <h2 id="comment-titre">Comment ça marche</h2>
-    <ol>
-      <li><h3>Présentez votre foyer</h3><p>Qui mange à la maison, les goûts, les allergies et les régimes, le temps pour cuisiner, le budget et vos ustensiles.</p></li>
-      <li><h3>Recevez votre semaine</h3><p>Madeleine propose les dîners, jour par jour, avec le temps de préparation et un accompagnement. Rien de ce que quelqu’un refuse, rien de dangereux pour une allergie.</p></li>
-      <li><h3>Faites les courses</h3><p>La liste se remplit toute seule. Cochez ce que vous avez déjà ; le reste vous attend, rayon par rayon.</p></li>
-    </ol>
-    <p class="etapes-suite"><a class="lien-fleche" href="application.html">Tout ce que fait l’application</a></p>
+  <section class="fonctions" aria-labelledby="fonctions-titre">
+    <div class="parcours-tete"><span class="surtitre">Au quotidien</span><h2 id="fonctions-titre">Et pour tous les soirs</h2></div>
+    <ul role="list" class="fonctions-liste">
+      <li><figure class="iphone "><img src="img/iphone/demande-a-madeleine-720.webp" srcset="img/iphone/demande-a-madeleine-360.webp 360w, img/iphone/demande-a-madeleine-720.webp 720w" sizes="(min-width: 64rem) 14rem, 34vw" width="720" height="1565" alt="Demande à Madeleine : des suggestions comme « Qu’est-ce que je peux cuisiner avec ce que j’ai ? »" loading="lazy"></figure><div><h3>Demande à Madeleine</h3><p>Dites ce que vous avez sous la main, à l’écrit ou à voix haute : elle trouve une recette du catalogue et peut mettre votre frigo à jour.</p></div></li>
+      <li><figure class="iphone "><img src="img/iphone/recettes-720.webp" srcset="img/iphone/recettes-360.webp 360w, img/iphone/recettes-720.webp 720w" sizes="(min-width: 64rem) 14rem, 34vw" width="720" height="1565" alt="Recettes : des idées avec ce que tu as déjà, et les ingrédients qui manquent" loading="lazy"></figure><div><h3>Avec ce que vous avez déjà</h3><p>Des idées de recettes à partir de votre frigo, avec le nombre d’ingrédients qui manquent.</p></div></li>
+      <li><figure class="iphone "><img src="img/iphone/fiche-recette-720.webp" srcset="img/iphone/fiche-recette-360.webp 360w, img/iphone/fiche-recette-720.webp 720w" sizes="(min-width: 64rem) 14rem, 34vw" width="720" height="1565" alt="Une fiche recette avec le temps, les calories et le prix estimé de la portion" loading="lazy"></figure><div><h3>Chaque recette, chiffrée</h3><p>Temps de préparation et de cuisson, calories par portion et prix estimé de la portion, d’après les données ouvertes d’Open Prices.</p></div></li>
+    </ul>
+    <p class="fonctions-suite"><a class="lien-fleche" href="application.html">Toutes les fonctions de l’application</a></p>
   </section>
 
   <!-- comparer:debut --><section class="comparer" aria-labelledby="comparer-titre"><div class="comparer-int"><div><span class="surtitre">Comparatifs</span><h2 id="comparer-titre">Madeleine ou une autre solution ?</h2><p>13 comparatifs avec les applications de menus, les box repas et les listes de courses. Chacun cite ses sources officielles et dit pour qui l’autre service convient mieux.</p><a class="lien-fleche" href="comparatifs.html">Tous les comparatifs</a></div><ul role="list" class="comparer-liens"><li><a href="comparatifs/madeleine-vs-jow.html">Madeleine ou Jow</a></li><li><a href="comparatifs/madeleine-vs-hellofresh.html">Madeleine ou HelloFresh</a></li><li><a href="comparatifs/madeleine-vs-quitoque.html">Madeleine ou Quitoque</a></li><li><a href="comparatifs/madeleine-vs-marmiton.html">Madeleine ou Marmiton</a></li><li><a href="comparatifs/madeleine-vs-cookidoo.html">Madeleine ou Cookidoo</a></li><li><a href="comparatifs/madeleine-vs-bring.html">Madeleine ou Bring!</a></li></ul></div></section><!-- comparer:fin -->
@@ -70,7 +80,7 @@
       <div><span class="surtitre">Le magazine</span><h2 id="vitrine-titre">Mieux comprendre ce qu’on mange</h2><p>Études expliquées, guides pratiques et comparatifs, avec leurs sources.</p></div>
       <a class="lien-fleche" href="magazine.html">Lire le magazine</a>
     </div>
-    <!-- vitrine:debut --><div class="mag-grille"><article class="mag-carte"><img src="../directions/img/vegetal-800.webp" width="800" height="1000" alt="" loading="lazy"><p class="kicker">Science de l’assiette</p><h3 class="mag-carte-titre"><a href="article.html">212 produits végétaux testés : tous contenaient des mycotoxines, sous les seuils de l’UE</a></h3><p class="mag-chapo">Des chercheurs ont analysé 92 substituts de viande et 120 boissons végétales. Ce que l’étude montre, et ce qu’elle ne dit pas.</p><p class="mag-meta">29 novembre 2026 · 5 min de lecture</p></article><article class="mag-carte"><img src="/images/plats/legumes-racines-rotis-640.webp" width="640" height="480" alt="" loading="lazy"><p class="kicker">Guides pratiques</p><h3 class="mag-carte-titre"><a href="guides/organiser-repas-famille-gouts-differents.html">Organiser les repas d’une famille aux goûts différents</a></h3><p class="mag-chapo">Une base commune, des soirs pressés anticipés et les petits ajouts à part.</p><p class="mag-meta">18 novembre 2026 · 7 min de lecture</p></article><article class="mag-carte"><img src="/images/plats/veloute-carottes-thym-640.webp" width="640" height="480" alt="" loading="lazy"><p class="kicker">Organisation et budget</p><h3 class="mag-carte-titre">Batch cooking d’hiver : cinq dîners préparés le dimanche</h3><p class="mag-chapo">Ce qui se prépare à l’avance, ce qui se conserve, et dans quel ordre s’y prendre.</p><p class="mag-meta mag-exemple">Titre d’exemple</p></article></div><!-- vitrine:fin -->
+    <!-- vitrine:debut --><div class="mag-grille"><article class="mag-carte"><img src="../directions/img/vegetal-800.webp" width="800" height="1000" alt="" loading="lazy"><p class="kicker">Science de l’assiette</p><h3 class="mag-carte-titre"><a href="article.html">212 produits végétaux testés : tous contenaient des mycotoxines, sous les seuils de l’UE</a></h3><p class="mag-chapo">Des chercheurs ont analysé 92 substituts de viande et 120 boissons végétales. Ce que l’étude montre, et ce qu’elle ne dit pas.</p><p class="mag-meta">29 novembre 2026 · 5 min de lecture</p></article><article class="mag-carte"><img src="/images/plats/legumes-racines-rotis-640.webp" width="640" height="480" alt="" loading="lazy"><p class="kicker">Guides pratiques</p><h3 class="mag-carte-titre"><a href="guides/organiser-repas-famille-gouts-differents.html">Organiser les repas d’une famille aux goûts différents</a></h3><p class="mag-chapo">Une base commune, des soirs pressés anticipés et les petits ajouts à part.</p><p class="mag-meta">18 novembre 2026 · 7 min de lecture</p></article><article class="mag-carte"><img src="img/proteines-800.webp" width="800" height="533" alt="" loading="lazy"><p class="kicker">Nutrition</p><h3 class="mag-carte-titre"><a href="magazine/proteines-du-diner.html">Les protéines du dîner : de quoi la famille a-t-elle besoin ?</a></h3><p class="mag-chapo">Faut-il de la viande ou du poisson tous les soirs ? Les repères officiels proposent plutôt d’alterner sur la semaine les sources animales et végétales.</p><p class="mag-meta">29 novembre 2026</p></article></div><!-- vitrine:fin -->
   </section>
 
   
