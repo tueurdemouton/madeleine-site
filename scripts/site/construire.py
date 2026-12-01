@@ -386,8 +386,20 @@ def appels(texte: str) -> str:
     return re.sub(r'\[(\d+(?:,\d+)*)\]', un, texte)
 
 
+MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
+
+
+def date_fr(iso: str) -> str:
+    a, m, j = (int(x) for x in iso[:10].split('-'))
+    return f'{j} {MOIS[m - 1]} {a}'
+
+
 def bloc_article(b, r: str) -> str:
     genre = b[0]
+    if genre == 'citation':  # traduction fidèle, texte original, source
+        _, texte, original, source = b
+        orig = f'<p class="original" lang="en">« {escape(original)} »</p>' if original else ''
+        return f'<blockquote class="citation"><p>{appels(texte)}</p>{orig}<footer>{escape(source)}</footer></blockquote>'
     if genre == 'p':
         return f'<p>{appels(b[1])}</p>'
     if genre in ('ul', 'ol'):
@@ -416,9 +428,12 @@ def page_article_redige(a: dict) -> str:
     sections = ''.join(f'<section aria-labelledby="{i}"><h2 id="{i}">{t}</h2>' + ''.join(bloc_article(b, r) for b in blocs) + '</section>' for i, t, blocs in a['sections'])
     essentiel = ''.join(f'<li>{appels(x)}</li>' for x in a['essentiel'])
     questions = ''.join(f'<details><summary>{q}</summary><p>{appels(rep)}</p></details>' for q, rep in a['questions'])
-    sources = ''.join(f'<li id="source-{i}">{escape(t)}. ' + (f'<a href="{u}" rel="noopener noreferrer">{u.split("//")[1].split("/")[0]}</a>, consulté le {CONSULTE}' if u else 'Consultées le ' + CONSULTE) + '.</li>'
+    consulte = date_fr(a['consulte']) if a.get('consulte') else CONSULTE
+    sources = ''.join(f'<li id="source-{i}">{escape(t)}. ' + (f'<a href="{u}" rel="noopener noreferrer">{u.split("//")[1].split("/")[0]}</a>, consulté le {consulte}' if u else 'Consultées le ' + consulte) + '.</li>'
                       for i, (t, u) in enumerate(a['sources'], 1))
-    autres = [x for x in ARTICLES if x['reel'] and x.get('slug') != a['slug']][:3]
+    publie = a.get('date', '2026-11-29')
+    autres = sorted([x for x in ARTICLES if x['reel'] and x.get('slug') != a['slug']],
+                    key=lambda x: (x['rubrique'] != a['rubrique'], -int(x.get('date_iso', '2026-11-29').replace('-', ''))))[:3]
     associes = ''.join(carte_article(x, r) for x in autres)
     titre_promo, texte_promo = a['promo']
     corps = f"""<!-- manchette -->{manchette_compacte(a['rubrique'], r)}<!-- /manchette -->
@@ -428,9 +443,9 @@ def page_article_redige(a: dict) -> str:
       <p class="article-rubrique"><a class="kicker" href="{r}{page_rub}">{nom_rub}</a><span>{a['type']}</span></p>
       <h1>{a['titre']}</h1>
       <p class="chapo">{a['chapo']}</p>
-      <div class="meta"><p class="auteur">Par la rédaction de Madeleine de Goût</p><p><time datetime="2026-11-29">Publié le 29 novembre 2026</time><span>{duree} minutes de lecture</span></p></div>
+      <div class="meta"><p class="auteur">Par la rédaction de Madeleine de Goût</p><p><time datetime="{publie}">Publié le {date_fr(publie)}</time><span>{duree} minutes de lecture</span></p></div>
     </header>
-    <figure class="article-image"><img src="{r}img/{a['image']}-1536.webp" srcset="{r}img/{a['image']}-800.webp 800w, {r}img/{a['image']}-1536.webp 1536w" sizes="(min-width: 75rem) 68rem, 100vw" width="1536" height="1024" alt="{a['alt']}" fetchpriority="high"><figcaption>{a['legende']} <span class="credit">Illustration générée par IA.</span></figcaption></figure>
+    <figure class="article-image"><img src="{r}img/{a['image']}-1536.webp" srcset="{r}img/{a['image']}-800.webp 800w, {r}img/{a['image']}-1536.webp 1536w" sizes="(min-width: 75rem) 68rem, 100vw" width="1536" height="1024" alt="{a['alt']}" fetchpriority="high"><figcaption>{a['legende']}{' <span class="credit">Illustration générée par IA.</span>' if a.get('image_ia', True) else ''}</figcaption></figure>
     <div class="article-grille">
       <aside class="article-marge"><nav class="sommaire" aria-labelledby="sommaire-titre"><h2 id="sommaire-titre">Dans cet article</h2><ol>{sommaire}</ol></nav></aside>
       <div class="article-corps">
@@ -452,8 +467,10 @@ for a in ARTICLES_REDIGES:
     ARTICLES[:] = [x for x in ARTICLES if x['reel'] or x['rubrique'] != a['rubrique']]
     ARTICLES.append({'titre': a['titre'], 'rubrique': a['rubrique'], 'chapo': a['chapo'], 'slug': a['slug'],
                      'lien': f'magazine/{a["slug"]}.html', 'image': f'img/{a["image"]}-800.webp', 'l': 800, 'h': 533,
-                     'date': '29 novembre 2026', 'duree': '', 'reel': True})
+                     'date': date_fr(a.get('date', '2026-11-29')), 'date_iso': a.get('date', '2026-11-29'), 'duree': '', 'reel': True})
 ARTICLES[:] = [x for x in ARTICLES if x['reel']]
+# Les plus récents d'abord (ordre stable pour les articles du même jour : celui de la liste)
+ARTICLES.sort(key=lambda x: x.get('date_iso', '2026-11-29'), reverse=True)
 
 
 def rubriques_nav(actuelle: str | None, r: str = '', courant: str = 'page') -> str:
@@ -491,6 +508,12 @@ def carte_article(a: dict, r: str = '', titre: str = 'h3') -> str:
 
 def page_magazine() -> str:
     une = ARTICLES[0]
+    # Images de la une : celles de l'article (800 et 1536 px pour les articles rédigés), sinon celles de l'étude d'origine
+    if une['image'].startswith('img/') and une['image'].endswith('-800.webp'):
+        srcset_une = f"{une['image']} 800w, {une['image'][:-9]}-1536.webp 1536w"
+    else:
+        srcset_une = '../directions/img/vegetal-800.webp 800w, ../directions/img/vegetal-1088.webp 1088w'
+    meta_une = ' · '.join(x for x in ('Par la rédaction', une['date'], une.get('duree'), 'Illustration générée par IA') if x)
     autres = ARTICLES[1:]
     liste = ''.join(f'<li><p class="kicker">{NOM_RUBRIQUE[a["rubrique"]]}</p>{titre_article(a, "", "h3", "mag-liste-titre")}'
                     + (f'<p class="mag-meta">{a["date"]}</p>' if a['reel'] else '<p class="mag-meta mag-exemple">Titre d’exemple</p>') + '</li>' for a in autres[:4])
@@ -510,11 +533,11 @@ def page_magazine() -> str:
   </div>
   <div class="mag-une">
     <article class="mag-principal" aria-labelledby="une-titre">
-      <a class="mag-principal-image" href="{une['lien']}" tabindex="-1" aria-hidden="true"><img src="{une['image']}" srcset="../directions/img/vegetal-800.webp 800w, ../directions/img/vegetal-1088.webp 1088w" sizes="(min-width: 64rem) 46rem, 100vw" width="{une['l']}" height="{une['h']}" alt="" fetchpriority="high"></a>
+      <a class="mag-principal-image" href="{une['lien']}" tabindex="-1" aria-hidden="true"><img src="{une['image']}" srcset="{srcset_une}" sizes="(min-width: 64rem) 46rem, 100vw" width="{une['l']}" height="{une['h']}" alt="" fetchpriority="high"></a>
       <p class="kicker">{NOM_RUBRIQUE[une['rubrique']]}</p>
       <h2 id="une-titre" class="mag-principal-titre"><a href="{une['lien']}">{escape(une['titre'])}</a></h2>
       <p class="mag-principal-chapo">{escape(une['chapo'])}</p>
-      <p class="mag-meta">Par la rédaction · {une['date']} · {une['duree']} · Illustration générée par IA</p>
+      <p class="mag-meta">{meta_une}</p>
     </article>
     <aside class="mag-recents" aria-labelledby="recents-titre">
       <h2 id="recents-titre" class="mag-filet-titre">Dernières parutions</h2>

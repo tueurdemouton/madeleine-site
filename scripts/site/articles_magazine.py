@@ -192,3 +192,10 @@ BATCH = {
 }
 
 ARTICLES_REDIGES = [PROTEINES, LEGUMES, BATCH]
+
+# Articles produits par l'usine éditoriale (~/Developer/usine-editoriale, chaine/article_site.py) : un fichier JSON
+# par article, même format que ci-dessus, plus « date » (ISO, date de publication) et « consulte » (ISO).
+import json as _json
+from pathlib import Path as _Path
+for _f in sorted((_Path(__file__).parent / 'articles').glob('*.json')):
+    ARTICLES_REDIGES.append(_json.loads(_f.read_text(encoding='utf-8')))

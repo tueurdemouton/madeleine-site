@@ -246,13 +246,13 @@ def metadonnees() -> dict[str, dict]:
          type='article', image=ORIGIN + '/images/magazine/vegetal-large-1088.webp', dates=(PUBLIE, PUBLIE))
     for a in ARTICLES_REDIGES:
         url = f'/magazine/{a["slug"]}/'
-        nom_r, _, _ = rubriques[{'nutrition': 'nutrition', 'saison': 'de-saison', 'organisation': 'organisation-et-budget'}[a['rubrique']]]
-        rub_url = f'/magazine/{ {"nutrition": "nutrition", "saison": "de-saison", "organisation": "organisation-et-budget"}[a["rubrique"]] }/'
+        cle = {'science': 'science-de-l-assiette', 'nutrition': 'nutrition', 'saison': 'de-saison', 'organisation': 'organisation-et-budget'}.get(a['rubrique'])
+        nom_r, rub_url = (rubriques[cle][0], f'/magazine/{cle}/') if cle else ('Guides pratiques', '/guides/')
         image = f'{ORIGIN}/images/magazine/{a["image"]}-1536.webp'
-        page(url, f'{a["titre"]} — Madeleine de Goût', a['chapo'],
-             [article(url, a['titre'], a['chapo'], image, PUBLIE, PUBLIE, [u for _, u in a['sources'] if u]),
-              fil(('Accueil', '/'), ('Le magazine', '/magazine/'), (nom_r, rub_url))],
-             type='article', image=image, dates=(PUBLIE, PUBLIE))
+        date = a.get('date', PUBLIE)
+        graphe = [article(url, a['titre'], a['chapo'], image, date, date, [u for _, u in a['sources'] if u]),
+                  fil(('Accueil', '/'), ('Le magazine', '/magazine/'), (nom_r, rub_url))]
+        page(url, f'{a["titre"]} — Madeleine de Goût', a['chapo'], graphe, type='article', image=image, dates=(date, date))
     # Le guide : données de la page d'avant la refonte, reprises telles quelles
     ancien = (SITE / 'importes' / 'guide-organiser-repas.html').read_text(encoding='utf-8')
     graphe_guide = [g for bloc in re.findall(r'<script type="application/ld\+json">(.*?)</script>', ancien, re.S) for g in json.loads(bloc)['@graph']]
@@ -356,7 +356,8 @@ def feuille() -> str:
 def flux() -> str:
     entrees = [(f'/magazine/{ETUDE}/', '212 produits végétaux testés : tous contenaient des mycotoxines, sous les seuils de l’UE', PUBLIE,
                 'Des chercheurs ont analysé 92 substituts de viande et 120 boissons végétales. Ce que l’étude montre, et ce qu’elle ne dit pas.')]
-    entrees += [(f'/magazine/{a["slug"]}/', a['titre'], PUBLIE, a['chapo']) for a in ARTICLES_REDIGES]
+    entrees += [(f'/magazine/{a["slug"]}/', a['titre'], a.get('date', PUBLIE), a['chapo']) for a in ARTICLES_REDIGES]
+    entrees.sort(key=lambda e: e[2], reverse=True)
     entrees.append(('/guides/organiser-repas-famille-gouts-differents/', 'Organiser les repas d’une famille aux goûts différents', '2026-11-18',
                     'Une base commune, des soirs pressés anticipés et les petits ajouts à part.'))
     e = lambda x: html.escape(x, quote=False)
