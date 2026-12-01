@@ -1,0 +1,139 @@
+{
+ "slug": "pourquoi-le-piment-brule-recepteur-capsaicine",
+ "rubrique": "science",
+ "type": "Repères",
+ "titre": "Le piment agit-il au-delà de la bouche ?",
+ "chapo": "Le piquant du piment commence par une molécule, la capsaïcine, qui agit sur un récepteur appelé TRPV1 . Selon la revue citée, les paprikas testés n’en contenaient aucune, quand les autres piments en portaient de 0,38 % à 2,11 % .",
+ "image": "edition-2026-12-01-pourquoi-le-piment-brule-recepteur-capsa",
+ "alt": "Piments rouges posés sur une surface claire, certains entiers, d’autres coupés.",
+ "legende": "Illustration générée par IA, non une photo de l’étude ni des piments testés.",
+ "image_ia": true,
+ "date": "2026-12-01",
+ "consulte": "2026-12-01",
+ "essentiel": [
+  "La capsaïcine agit sur un récepteur appelé TRPV1 [1].",
+  "Les piments ne sont pas égaux : selon la revue, les paprikas n’en contenaient aucune, les autres de 0,38 % à 2,11 % [1].",
+  "Beaucoup des effets attribués à la capsaïcine semblent ne pas passer par ce récepteur [1]."
+ ],
+ "sections": [
+  [
+   "une-molecule-qui-agit-sur-un-r",
+   "Une molécule qui agit sur un récepteur des neurones",
+   [
+    [
+     "p",
+     "La capsaïcine agit sur TRPV1, un récepteur présent dans les neurones [1]."
+    ],
+    [
+     "p",
+     "Ce récepteur n’est pas une découverte récente : il a été cloné en 1997 à partir de ganglions rachidiens de rat [1]."
+    ],
+    [
+     "p",
+     "Le récepteur ne réagit pas qu’à la capsaïcine. Dans des expériences de laboratoire, il répond aussi au pH, c’est-à-dire à l’acidité du milieu, et à la température [2]."
+    ]
+   ]
+  ],
+  [
+   "que-se-passe-t-il-dans-le-neur",
+   "Que se passe-t-il dans le neurone ?",
+   [
+    [
+     "p",
+     "Quand le calcium entre par ce récepteur, la membrane du neurone se dépolarise, et ce changement électrique déclenche l’activation de canaux qui laissent passer le sodium [1]."
+    ],
+    [
+     "p",
+     "Ce signal relève de la nociception, un terme savant qui désigne le codage d’un stimulus nocif pour les tissus, réel ou seulement possible [1]."
+    ]
+   ]
+  ],
+  [
+   "pourquoi-tous-les-piments-ne-p",
+   "Pourquoi tous les piments ne piquent pas pareil",
+   [
+    [
+     "p",
+     "Selon cette revue, les paprikas, qu’ils soient verts, jaunes ou rouges, ne contenaient aucune capsaïcine [1]. Les autres piments qu’elle rapporte en contenaient entre 0,38 % et 2,11 % [1]."
+    ],
+    [
+     "tableau",
+     "Capsaïcine dans les piments étudiés",
+     "Teneurs rapportées dans la revue [F11,F12].",
+     [
+      "Type de piment",
+      "Capsaïcine"
+     ],
+     [
+      [
+       "Paprikas vert, jaune et rouge",
+       "Aucune [1]"
+      ],
+      [
+       "Autres piments",
+       "De 0,38 % à 2,11 % [1]"
+      ]
+     ]
+    ],
+    [
+     "p",
+     "Le récepteur humain, lui, ressemble beaucoup à celui du rat : 92 % d’homologie, c’est-à-dire de ressemblance entre les séquences des deux protéines [2]."
+    ]
+   ]
+  ],
+  [
+   "ce-que-ces-travaux-ne-prouvent",
+   "Ce que ces travaux ne prouvent pas : les limites",
+   [
+    [
+     "p",
+     "Ce texte est une revue de la littérature : une synthèse de travaux existants, et non une expérience nouvelle [1]."
+    ],
+    [
+     "p",
+     "Beaucoup des effets pharmacologiques attribués à la capsaïcine semblent ne pas passer par TRPV1 [1]. Le récepteur ne suffit donc pas à tout expliquer."
+    ],
+    [
+     "p",
+     "Chez le rat, des neurones exprimant le récepteur, nommé VR1 dans l’étude de localisation, ont été observés dans tout l’axe nerveux central [3]."
+    ],
+    [
+     "p",
+     "Chez l’humain, en revanche, cette même étude de localisation n’a examiné que certaines zones du cerveau [3]."
+    ]
+   ]
+  ]
+ ],
+ "promo": [
+  "Des dîners variés sans y penser",
+  "Madeleine prépare les dîners de la semaine selon les goûts de chaque membre du foyer, et la liste de courses suit."
+ ],
+ "questions": [
+  [
+   "Le piment est-il pareil partout ?",
+   "Non. Selon la revue, les paprikas testés ne contenaient aucune capsaïcine, quand les autres piments en portaient de 0,38 % à 2,11 % [1]."
+  ],
+  [
+   "Le récepteur répond-il seulement à la capsaïcine ?",
+   "Non. Dans des expériences de laboratoire, il répond aussi au pH et à la température [2]."
+  ],
+  [
+   "Le récepteur humain ressemble-t-il à celui du rat ?",
+   "Il lui ressemble fortement, avec 92 % d’homologie [2]. Une autre étude, consacrée à la localisation du récepteur, n’a examiné que certaines zones du cerveau humain [3]."
+  ]
+ ],
+ "sources": [
+  [
+   "Bárbara Frias et al., « Capsaicin, Nociception and Pain », Molecules, 2016, doi:10.3390/molecules21060797",
+   "https://doi.org/10.3390/molecules21060797"
+  ],
+  [
+   "Philip Hayes et al., « Cloning and functional expression of a human orthologue of rat vanilloid receptor-1 », Pain, 2000, doi:10.1016/s0304-3959(00)00353-5",
+   "https://doi.org/10.1016/s0304-3959(00)00353-5"
+  ],
+  [
+   "Éva Mezey et al., « Distribution of mRNA for vanilloid receptor subtype 1 (VR1), and VR1-like immunoreactivity, in the central nervous system of the rat and human », Proceedings of the National Academy of Sciences, 2000, doi:10.1073/pnas.97.7.3655",
+   "https://doi.org/10.1073/pnas.97.7.3655"
+  ]
+ ]
+}

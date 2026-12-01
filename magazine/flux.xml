@@ -5,8 +5,15 @@
   <link href="https://madeleine-de-gout.com/magazine/"/>
   <link rel="self" href="https://madeleine-de-gout.com/magazine/flux.xml"/>
   <id>https://madeleine-de-gout.com/magazine/</id>
-  <updated>2026-11-29T08:00:00+01:00</updated>
+  <updated>2026-12-01T08:00:00+01:00</updated>
   <author><name>La rédaction de Madeleine de Goût</name></author>
+  <entry>
+    <title>Le piment agit-il au-delà de la bouche ?</title>
+    <link href="https://madeleine-de-gout.com/magazine/pourquoi-le-piment-brule-recepteur-capsaicine/"/>
+    <id>https://madeleine-de-gout.com/magazine/pourquoi-le-piment-brule-recepteur-capsaicine/</id>
+    <updated>2026-12-01T08:00:00+01:00</updated>
+    <summary>Le piquant du piment commence par une molécule, la capsaïcine, qui agit sur un récepteur appelé TRPV1 . Selon la revue citée, les paprikas testés n’en contenaient aucune, quand les autres piments en portaient de 0,38 % à 2,11 % .</summary>
+  </entry>
   <entry>
     <title>212 produits végétaux testés : tous contenaient des mycotoxines, sous les seuils de l’UE</title>
     <link href="https://madeleine-de-gout.com/magazine/mycotoxines-produits-vegetaux/"/>
