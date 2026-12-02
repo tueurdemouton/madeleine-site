@@ -1,0 +1,125 @@
+{
+ "slug": "le-sel-rend-il-les-aliments-plus-savoureux",
+ "rubrique": "science",
+ "type": "Repères",
+ "titre": "Le sel se goûte-t-il seulement avec la langue ?",
+ "chapo": "Le sel ne se contente pas de rendre un plat salé. Le sodium améliore les qualités sensorielles des aliments : il renforce le salé, atténue l'amertume et accentue le sucré.",
+ "image": "edition-2026-12-02-le-sel-rend-il-les-aliments-plus-savoure",
+ "alt": "Une salière en verre posée sur une table de cuisine, à côté de quelques légumes.",
+ "legende": "Illustration générée par IA : une salière posée sur une table de cuisine.",
+ "image_ia": true,
+ "date": "2026-12-02",
+ "consulte": "2026-12-02",
+ "essentiel": [
+  "Le sodium ne renforce pas seulement le salé : il atténue l'amertume et accentue le sucré ainsi que d'autres saveurs concordantes [1].",
+  "La langue détecte le sodium grâce aux canaux ENaC, présents sur les cellules gustatives, puis le signal part vers le cerveau par des nerfs [1].",
+  "On ne goûte pas avec la langue seule : goût, odorat et sensations chimiques forment une seule perception, et retirer un élément peut changer tout le profil [1]."
+ ],
+ "sections": [
+  [
+   "le-sel-ne-sert-pas-qu-a-saler",
+   "Le sel ne sert pas qu'à saler",
+   [
+    [
+     "p",
+     "Dans la cuisine de tous les jours, le sel sert d'abord à saler. Pourtant, le sodium fait davantage : il renforce le salé, atténue l'amertume et accentue le sucré ainsi que d'autres saveurs concordantes [1]."
+    ],
+    [
+     "p",
+     "Le sel de cuisine, ou chlorure de sodium, est le stimulus type du goût salé [1]. Quand on parle du salé, c'est donc lui qu'on décrit en premier."
+    ]
+   ]
+  ],
+  [
+   "comment-la-langue-repere-le-se",
+   "Comment la langue repère le sel",
+   [
+    [
+     "p",
+     "La détection commence dans la bouche. Le sodium est détecté par des canaux appelés ENaC, présents sur les cellules gustatives, et c'est un mécanisme propre au sodium [1]."
+    ],
+    [
+     "p",
+     "Le signal chimique produit par le sel est ensuite transformé en signal électrique, puis envoyé au cerveau par des nerfs [1]."
+    ],
+    [
+     "encadre",
+     "Transduction",
+     "Le mot désigne la transformation d'un signal d'une forme en une autre. Ici, une information chimique, la présence de sodium, devient une impulsion électrique que les nerfs peuvent transporter jusqu'au cerveau."
+    ]
+   ]
+  ],
+  [
+   "le-gout-l-odorat-et-la-langue-",
+   "Le goût, l'odorat et la langue travaillent ensemble",
+   [
+    [
+     "p",
+     "La saveur que vous percevez combine des informations du goût, de l'odorat et des sensations chimiques, intégrées en une seule perception [1]."
+    ],
+    [
+     "p",
+     "Cela change la lecture d'un plat. Retirer un composant, le sucré par exemple, ne fait pas seulement disparaître ce goût : cela peut modifier tout le profil gustatif [1]."
+    ],
+    [
+     "p",
+     "Une revue de synthèse classe les mécanismes des stratégies qui renforcent le salé en trois familles [2] :"
+    ],
+    [
+     "ul",
+     [
+      "la conception moléculaire, c'est-à-dire ce qui agit à l'échelle des molécules [2]",
+      "la transduction du signal gustatif, soit la conversion d'un signal chimique en signal électrique [2]",
+      "la régulation cognitive, c'est-à-dire la façon dont le cerveau interprète la saveur [2]"
+     ]
+    ],
+    [
+     "p",
+     "Le sel ne rend donc pas seulement un plat salé : il influence la perception du reste [1]."
+    ]
+   ]
+  ],
+  [
+   "les-limites-de-ces-travaux",
+   "Les limites de ces travaux",
+   [
+    [
+     "p",
+     "Les faits retenus décrivent des mécanismes et des effets sur la perception. Ils ne disent pas quelle quantité de sel rend un plat le meilleur, ni comment le réduire sans perte de goût."
+    ],
+    [
+     "p",
+     "Il faut donc les lire comme des pistes pour comprendre la saveur, et non comme un mode d'emploi pour la cuisine."
+    ]
+   ]
+  ]
+ ],
+ "promo": [
+  "Des dîners variés sans y penser",
+  "Madeleine prépare les dîners de la semaine selon les goûts de chaque membre du foyer, et la liste de courses suit."
+ ],
+ "questions": [
+  [
+   "Le sel rend-il vraiment un aliment plus savoureux ?",
+   "Les sources disent qu'il améliore les qualités sensorielles des aliments : il renforce le salé, atténue l'amertume et accentue le sucré [1]."
+  ],
+  [
+   "Que se passe-t-il quand on retire un élément de la saveur ?",
+   "Le profil gustatif peut être modifié en entier, et pas seulement perdre une saveur [1]."
+  ],
+  [
+   "Le cerveau joue-t-il un rôle ?",
+   "Oui, selon la revue de synthèse : la régulation cognitive, c'est-à-dire l'interprétation de la saveur, fait partie des mécanismes étudiés [2]."
+  ]
+ ],
+ "sources": [
+  [
+   "Djin Gie Liem et al., « Reducing Sodium in Foods: The Effect on Flavor », Nutrients, 2011, doi:10.3390/nu3060694",
+   "https://doi.org/10.3390/nu3060694"
+  ],
+  [
+   "Peilin Yang et al., « Multidisciplinary insights for salt reduction and flavor enhancement in foods: integrating strategies via molecular design, taste signal transduction, and cognitive perception », Critical Reviews in Food Science and Nutrition, 2025, doi:10.1080/10408398.2025.2547284",
+   "https://doi.org/10.1080/10408398.2025.2547284"
+  ]
+ ]
+}
