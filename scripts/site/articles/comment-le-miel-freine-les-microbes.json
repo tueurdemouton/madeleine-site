@@ -1,0 +1,114 @@
+{
+ "slug": "comment-le-miel-freine-les-microbes",
+ "rubrique": "science",
+ "type": "Étude",
+ "titre": "Pourquoi le miel se garde-t-il si bien ?",
+ "chapo": "Le miel ne doit pas sa résistance aux microbes à un seul ingrédient : son sucre, son acidité et une enzyme agissent ensemble. Une revue de la littérature publiée dans Antibiotics décrit ces mécanismes, et notamment la production de peroxyde d’hydrogène.",
+ "image": "edition-2026-12-02-comment-le-miel-freine-les-microbes",
+ "alt": "Un pot de miel ambré, avec une cuillère dont le miel coule lentement.",
+ "legende": "Illustration générée par IA : un pot de miel. Elle ne montre ni la revue ni une expérience.",
+ "image_ia": true,
+ "date": "2026-12-02",
+ "consulte": "2026-12-02",
+ "essentiel": [
+  "Le miel freine les microbes par plusieurs mécanismes qui se combinent : un milieu sucré et acide, et une enzyme [1].",
+  "Le sucre attire l’eau hors des cellules microbiennes, qui se déshydratent [1].",
+  "L’enzyme produit du peroxyde d’hydrogène, un conservateur naturel, mais en concentration relativement faible [1]."
+ ],
+ "sections": [
+  [
+   "un-milieu-ou-les-microbes-pein",
+   "Un milieu où les microbes peinent à s’installer",
+   [
+    [
+     "p",
+     "Pour un microbe, le miel est un endroit difficile à habiter. Il réunit une forte concentration en sucre, une faible activité de l’eau et un pH acide, et ce mélange ne convient pas à la plupart des agents pathogènes [1]."
+    ],
+    [
+     "p",
+     "Le sucre joue aussi un rôle physique. Par effet osmotique, il attire l’eau hors des cellules microbiennes, qui finissent par se déshydrater [1]."
+    ],
+    [
+     "citation",
+     "« Sa forte concentration en sucre, sa faible activité de l’eau et son pH acide créent un milieu hostile à la plupart des agents pathogènes. » [1]",
+     "Its high sugar concentration, low water activity, and acidic pH create an environment that is hostile to most pathogens.",
+     "Revue de la littérature publiée dans Antibiotics [F7]"
+    ],
+    [
+     "p",
+     "Le miel n’a donc pas un seul rempart, mais plusieurs, qui se combinent [1]."
+    ]
+   ]
+  ],
+  [
+   "une-enzyme-qui-fabrique-un-con",
+   "Une enzyme qui fabrique un conservateur",
+   [
+    [
+     "p",
+     "Le miel contient aussi une enzyme, la glucose oxydase. Elle produit du peroxyde d’hydrogène à partir du glucose [1]."
+    ],
+    [
+     "p",
+     "La revue considère ce peroxyde comme un conservateur naturel, car sa production est significative et il joue ce rôle [1]."
+    ],
+    [
+     "p",
+     "La nuance porte sur les quantités : la concentration de peroxyde d’hydrogène dans le miel reste relativement faible [1]. L’enzyme n’est donc qu’un des mécanismes décrits, pas le seul [1]."
+    ]
+   ]
+  ],
+  [
+   "et-leau-dans-tout-cela",
+   "Et l’eau, dans tout cela ?",
+   [
+    [
+     "p",
+     "La teneur en eau du miel, d’environ 17 à 20 %, est un facteur critique de sa qualité et de sa durée de conservation [1]."
+    ],
+    [
+     "p",
+     "Ce chiffre ne donne pas une recette pour conserver un pot. Il situe l’un des facteurs que la revue juge critiques [1]."
+    ]
+   ]
+  ],
+  [
+   "ce-que-letude-ne-dit-pas-les-l",
+   "Ce que l’étude ne dit pas : les limites de la revue",
+   [
+    [
+     "p",
+     "Il s’agit d’une revue de la littérature. Elle fait le point sur des travaux existants plutôt que de présenter une nouvelle expérience [1]."
+    ],
+    [
+     "p",
+     "Son sujet est précis : les mécanismes antimicrobiens du miel. Les éléments cités ne fixent pas de date de péremption pour un pot [1]."
+    ],
+    [
+     "p",
+     "Les chiffres demandent aussi de la prudence. La concentration de peroxyde d’hydrogène est décrite comme relativement faible [1], et la teneur en eau est une fourchette, pas une valeur unique [1]. Ce que les éléments cités ne permettent pas de dire, c’est quelle part de l’effet revient à chaque mécanisme dans un pot donné."
+    ]
+   ]
+  ]
+ ],
+ "promo": [
+  "Des dîners variés sans y penser",
+  "Madeleine prépare les dîners de la semaine selon les goûts de chaque membre du foyer, et la liste de courses suit."
+ ],
+ "questions": [
+  [
+   "Le sucre suffit-il à protéger le miel ?",
+   "Le sucre n’agit pas seul. Il s’ajoute à la faible activité de l’eau et à l’acidité, qui forment ensemble un milieu hostile aux microbes [1]."
+  ],
+  [
+   "La teneur en eau du miel compte-t-elle vraiment ?",
+   "Oui, selon la revue. Elle est d’environ 17 à 20 % et reste un facteur critique de la qualité et de la durée de conservation [1]."
+  ]
+ ],
+ "sources": [
+  [
+   "Matthew Chidozie Ogwu et al., « Honey as a Natural Antimicrobial », Antibiotics, 2025, doi:10.3390/antibiotics14030255",
+   "https://doi.org/10.3390/antibiotics14030255"
+  ]
+ ]
+}
