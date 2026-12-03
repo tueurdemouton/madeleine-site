@@ -1,0 +1,151 @@
+{
+ "slug": "bacterie-kimchi-piege-nanoplastiques-intestin",
+ "rubrique": "science",
+ "type": "Étude",
+ "titre": "Le kimchi cache une bactérie capable de piéger du plastique",
+ "chapo": "Chez la souris, les résultats suggèrent qu’une bactérie isolée du kimchi fixe les nanoplastiques à sa surface et aide à les évacuer avec les selles. Chez l’humain, l’effet reste à établir, et les résultats chez la souris concernent une seule souche.",
+ "image": "edition-2026-12-03-bacterie-kimchi-piege-nanoplastiques-int",
+ "alt": "Illustration de particules de plastique minuscules autour d’une structure biologique.",
+ "legende": "Illustration générée par IA, non tirée de l’étude.",
+ "image_ia": true,
+ "date": "2026-12-03",
+ "consulte": "2026-12-03",
+ "essentiel": [
+  "Chez la souris, la quantité de nanoplastiques retrouvée dans les selles a plus que doublé après l’administration de la bactérie [1].",
+  "La bactérie ne les absorbe pas : elle les fixe à sa surface, un mécanisme appelé adsorption [1].",
+  "Chez l’humain, il reste à déterminer si ces effets existent, et si manger du kimchi produit des effets comparables [1]."
+ ],
+ "sections": [
+  [
+   "des-particules-plus-petites-qu",
+   "Des particules plus petites qu’un micromètre",
+   [
+    [
+     "p",
+     "Les nanoplastiques mesurent moins d’un micromètre, soit un millième de millimètre [1]. Des particules aussi fines peuvent entrer dans le corps humain par l’alimentation contaminée et l’eau de boisson [1]. C’est dans ce contexte que l’équipe a testé une bactérie lactique isolée du kimchi, Leuconostoc mesenteroides CBA3656 : peut-elle capturer des nanoplastiques de polystyrène [1] ?"
+    ]
+   ]
+  ],
+  [
+   "une-bacterie-qui-les-retient-s",
+   "Une bactérie qui les retient sans les avaler",
+   [
+    [
+     "p",
+     "La bactérie ne les absorbe pas. Elle les fixe à sa surface [1]. Le terme exact, adsorption, décrit ce mécanisme précis, à distinguer de ce qui entre dans un matériau [1]."
+    ],
+    [
+     "encadre",
+     "Adsorption ou absorption ?",
+     "L’absorption désigne une substance qui pénètre dans un matériau. L’adsorption désigne une substance qui se fixe à son extérieur. C’est ce second mécanisme que l’équipe a étudié [1]."
+    ],
+    [
+     "p",
+     "Les chercheurs en tirent une image : la bactérie agirait comme un piège dans l’intestin. Elle se fixerait aux particules et aiderait à les évacuer avec les selles [1]."
+    ],
+    [
+     "citation",
+     "Les résultats suggèrent que la bactérie pourrait fonctionner comme un piège biologique dans l’intestin, se fixant aux particules de plastique et aidant à les évacuer hors du corps avec les mouvements intestinaux normaux.",
+     "The findings suggest that the bacterium may function as a biological trap within the intestine, binding to plastic particles and helping carry them out of the body through normal bowel movements",
+     "Les auteurs de l’étude, source S1 [F5]"
+    ]
+   ]
+  ],
+  [
+   "les-chiffres-changent-selon-le",
+   "Les chiffres changent selon les conditions de test",
+   [
+    [
+     "p",
+     "En conditions de laboratoire classiques, la bactérie a capturé 87 % des nanoplastiques [1]. Dans des conditions proches de celles de l’intestin humain, elle conserve une capacité de fixation de 57 % [1], là où la souche de référence tombe à 3 % [1]."
+    ],
+    [
+     "tableau",
+     "Capacité de fixation des nanoplastiques",
+     "Pourcentages de nanoplastiques fixés [F6,F7,F8].",
+     [
+      "Conditions",
+      "Bactérie du kimchi",
+      "Souche de référence"
+     ],
+     [
+      [
+       "Laboratoire classique",
+       "87 % [1]",
+       "—"
+      ],
+      [
+       "Proches de l’intestin humain",
+       "57 % [1]",
+       "3 % [1]"
+      ]
+     ]
+    ],
+    [
+     "p",
+     "Le contraste est net, mais il compare des conditions de test, non des organismes entiers. Il faut le lire comme tel."
+    ]
+   ]
+  ],
+  [
+   "ce-qua-observe-la-souris",
+   "Ce qu’a observé la souris",
+   [
+    [
+     "p",
+     "Pour vérifier l’effet dans un organisme vivant, les chercheurs ont utilisé des souris « sans germes », élevées sans microorganismes, donc sans microbiote intestinal existant [1]. Elles ont reçu la bactérie. Chez les mâles comme chez les femelles, la quantité de nanoplastiques retrouvée dans les selles a plus que doublé [1]."
+    ],
+    [
+     "p",
+     "C’est ce résultat qui soutient l’idée d’un piège. Il mesure ce qui sort du corps par les selles, et ne dit pas encore ce qui reste dans les organes [1]."
+    ]
+   ]
+  ],
+  [
+   "limites-ce-que-letude-ne-dit-p",
+   "Limites : ce que l’étude ne dit pas",
+   [
+    [
+     "p",
+     "Première limite : les expériences portent sur des souris, et sur des souris sans microbiote intestinal existant [1]. Le résultat ne dit pas directement ce qui se passerait dans un intestin humain peuplé de microbes."
+    ],
+    [
+     "p",
+     "Deuxième limite : les résultats chez la souris concernent une seule souche, Leuconostoc mesenteroides CBA3656 [1]. Le résultat vaut pour cette souche, et non pour le kimchi dans son ensemble."
+    ],
+    [
+     "p",
+     "Troisième limite : les chercheurs précisent qu’il reste à déterminer si ces bénéfices existent chez l’humain, si la bactérie réduit l’accumulation de plastique dans les organes, et si manger du kimchi lui-même produit des effets comparables [1]."
+    ],
+    [
+     "p",
+     "Enfin, les 87 % et les 57 % ne se lisent pas comme les notes d’un même test : ils viennent de conditions différentes [1]."
+    ]
+   ]
+  ]
+ ],
+ "promo": [
+  "Des dîners variés sans y penser",
+  "Madeleine prépare les dîners de la semaine selon les goûts de chaque membre du foyer, et la liste de courses suit."
+ ],
+ "questions": [
+  [
+   "Cette bactérie suffit-elle à débarrasser le corps des nanoplastiques ?",
+   "L’étude ne va pas jusque-là. Elle montre un effet sur les selles chez la souris [1], et les effets sur les organes restent à établir [1]."
+  ],
+  [
+   "Faut-il manger du kimchi pour s’en protéger ?",
+   "L’étude ne permet pas de répondre. Les chercheurs ne savent pas encore si manger du kimchi produit des effets comparables [1]."
+  ],
+  [
+   "Les nanoplastiques, c’est quoi exactement ?",
+   "Des particules de plastique qui mesurent moins d’un micromètre, soit un millième de millimètre [1]. Elles peuvent entrer dans le corps par l’alimentation contaminée et l’eau de boisson [1]."
+  ]
+ ],
+ "sources": [
+  [
+   "« This popular fermented food could help flush nanoplastics from your body », 2026",
+   "https://www.sciencedaily.com/releases/2026/12/261202040834.htm"
+  ]
+ ]
+}
