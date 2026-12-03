@@ -1,0 +1,108 @@
+{
+ "slug": "pourquoi-le-lait-tourne-meme-au-frais",
+ "rubrique": "science",
+ "type": "Étude",
+ "titre": "Pourquoi le lait finit-il par tourner alors qu'on le garde au frais ?",
+ "chapo": "Le froid ralentit l'altération du lait, mais il favorise aussi les psychrotrophes, des bactéries qui se développent à basse température. Leurs enzymes attaquent les protéines et les graisses, et elles supportent la chaleur de la pasteurisation.",
+ "image": "edition-2026-12-03-pourquoi-le-lait-tourne-meme-au-frais",
+ "alt": "Une bouteille de lait qui vient d'être sortie du réfrigérateur, posée sur une table de cuisine.",
+ "legende": "Illustration générée par IA.",
+ "image_ia": true,
+ "date": "2026-12-03",
+ "consulte": "2026-12-03",
+ "essentiel": [
+  "Le froid ralentit l'altération du lait, mais il crée un milieu favorable aux psychrotrophes [1].",
+  "Ces bactéries sécrètent des protéases et des lipases, des enzymes qui résistent à la pasteurisation [1].",
+  "Toutes les bactéries ne sont pas nuisibles : certaines souches de Lactiplantibacillus plantarum fermentent le lactose, avec un usage prometteur dans les laits fermentés, à ce stade [2]."
+ ],
+ "sections": [
+  [
+   "le-froid-protege-mais-il-ouvre",
+   "Le froid protège, mais il ouvre aussi une porte",
+   [
+    [
+     "p",
+     "Le lait cru est refroidi dès la collecte pour préserver sa qualité [1]. Le froid freine réellement l'altération [1]."
+    ],
+    [
+     "p",
+     "Mais ce même froid crée un milieu favorable aux psychrotrophes, des bactéries qui se développent à basse température [1]. Une revue de synthèse s'intéresse précisément à leur action dans le lait et dans ses produits [1]."
+    ]
+   ]
+  ],
+  [
+   "des-enzymes-qui-resistent-a-la",
+   "Des enzymes qui résistent à la chaleur",
+   [
+    [
+     "p",
+     "Une fois installées, ces bactéries sécrètent plusieurs protéases et lipases, des enzymes qui s'attaquent aux protéines et aux graisses du lait [1]."
+    ],
+    [
+     "p",
+     "Le plus gênant, c'est que ces enzymes supportent bien la chaleur et ne sont pas détruites par la pasteurisation [1]."
+    ],
+    [
+     "p",
+     "Plusieurs psychrotrophes, comme Pseudomonas ou Bacillus, peuvent aussi sécréter des exopolysaccharides, des substances qui forment un biofilm, c'est-à-dire une pellicule collante, sur les surfaces en contact avec le lait [1]."
+    ]
+   ]
+  ],
+  [
+   "et-si-certaines-bacteries-trav",
+   "Et si certaines bactéries travaillaient pour le lait ?",
+   [
+    [
+     "p",
+     "Toutes ne jouent pas contre le lait. Cette étude porte sur du lait de vache gras [2] : des souches de Lactiplantibacillus plantarum y fermentent activement le lactose et accumulent de l'acide lactique [2]."
+    ],
+    [
+     "p",
+     "Les résultats indiquent, à ce stade, un usage prometteur comme co-culture, c'est-à-dire en association avec d'autres souches, dans les laits fermentés [2]."
+    ]
+   ]
+  ],
+  [
+   "les-limites-de-ces-travaux-ce-",
+   "Les limites de ces travaux : ce que l'étude ne dit pas",
+   [
+    [
+     "p",
+     "La revue est une synthèse : elle rassemble des travaux sur différentes bactéries psychrotrophes dans le lait et ses produits [1]. Les sources ne donnent ni température ni durée de conservation à appliquer chez soi."
+    ],
+    [
+     "p",
+     "L'étude sur les lactobacilles porte sur du lait de vache gras [2], et ses résultats restent au stade prometteur [2]. On ne peut pas en tirer une méthode pour les laits du commerce, ni conclure que ces souches empêchent le lait de tourner."
+    ]
+   ]
+  ]
+ ],
+ "promo": [
+  "Des dîners variés sans y penser",
+  "Madeleine prépare les dîners de la semaine selon les goûts de chaque membre du foyer, et la liste de courses suit."
+ ],
+ "questions": [
+  [
+   "Le réfrigérateur empêche-t-il le lait de tourner ?",
+   "Il le ralentit, sans l'arrêter : le froid crée un milieu favorable aux psychrotrophes [1]."
+  ],
+  [
+   "Les enzymes survivent-elles à la pasteurisation ?",
+   "Oui, selon la revue : elles supportent bien la chaleur et ne sont pas détruites par la pasteurisation [1]."
+  ],
+  [
+   "Toutes les bactéries du lait sont-elles nuisibles ?",
+   "Non. Certaines souches de Lactiplantibacillus plantarum fermentent le lactose et accumulent de l'acide lactique [2], ce qui ouvre une piste pour les laits fermentés [2]."
+  ]
+ ],
+ "sources": [
+  [
+   "Shreya Saha et al., « Unveiling the significance of psychrotrophic bacteria in milk and milk product spoilage – A review », The Microbe, 2024, doi:10.1016/j.microb.2024.100034",
+   "https://doi.org/10.1016/j.microb.2024.100034"
+  ],
+  [
+   "E Nikitina, « Potential use of Lactiplantibacillus plantarum strains for fermentation of fat milk », IOP Conference Series: Earth and Environmental Science, 2022, doi:10.1088/1755-1315/978/1/012047",
+   "https://doi.org/10.1088/1755-1315/978/1/012047"
+  ]
+ ]
+}
