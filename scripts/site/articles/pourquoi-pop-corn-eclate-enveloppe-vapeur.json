@@ -1,0 +1,119 @@
+{
+ "slug": "pourquoi-pop-corn-eclate-enveloppe-vapeur",
+ "rubrique": "science",
+ "type": "Étude",
+ "titre": "Pourquoi le pop-corn éclate-t-il ?",
+ "chapo": "Le pop-corn éclate parce que sa coque retient la vapeur jusqu’à ce qu’elle cède. Son enveloppe est environ 1,4 fois plus épaisse et plus résistante que celle du maïs ordinaire.",
+ "image": "edition-2026-12-04-pourquoi-pop-corn-eclate-enveloppe-vapeu",
+ "alt": "Pop-corn éclaté à côté de grains secs, posés sur une surface claire.",
+ "legende": "Du grain sec au pop-corn éclaté. Illustration générée par IA.",
+ "image_ia": true,
+ "date": "2026-12-04",
+ "consulte": "2026-12-04",
+ "essentiel": [
+  "L’enveloppe du grain de pop-corn est environ 1,4 fois plus épaisse et plus résistante que celle du maïs ordinaire [1].",
+  "Sous l’effet de la chaleur, la vapeur met l’intérieur sous pression. Quand l’enveloppe cède, l’endosperme déborde et se solidifie en fleur [1].",
+  "Les auteurs suggèrent que la lignine de l’enveloppe contribue au gonflement. Ce n’est qu’une suggestion, testée sur trois lignées cultivées en serre [1]."
+ ],
+ "sections": [
+  [
+   "une-coque-plus-solide-que-cell",
+   "Une coque plus solide que celle du maïs",
+   [
+    [
+     "p",
+     "Tout commence par l’enveloppe. Le péricarpe, la peau qui protège le grain, est environ 1,4 fois plus épais et plus résistant que celui du maïs ordinaire [1]. Cette solidité compte, car c’est elle qui doit finir par céder pour que le grain s’ouvre."
+    ],
+    [
+     "p",
+     "La chaleur, elle, entre plus vite. Dans le grain de pop-corn, elle passe environ 1,9 fois plus efficacement que dans le maïs ordinaire, ce qui fait monter rapidement la température intérieure [1]. Le grain se dilate lorsqu’il est brièvement chauffé vers 180 °C [1]."
+    ]
+   ]
+  ],
+  [
+   "sous-pression-linterieur-chang",
+   "Sous pression, l’intérieur change de nature",
+   [
+    [
+     "p",
+     "À l’intérieur du grain, l’endosperme se transforme. C’est une partie interne du grain, et elle se gélatinise, gonfle et devient spongieuse sous la pression de la vapeur, qui peut atteindre 10 atmosphères [1]."
+    ],
+    [
+     "encadre",
+     "L’endosperme",
+     "C’est une partie interne du grain. Chauffée, elle devient la matière qui gonfle puis forme la fleur du pop-corn [1]."
+    ]
+   ]
+  ],
+  [
+   "le-moment-ou-la-coque-cede",
+   "Le moment où la coque cède",
+   [
+    [
+     "p",
+     "Quand l’enveloppe se rompt, l’endosperme gélatinisé déborde, se solidifie et forme la fleur du pop-corn [1]. C’est ce passage brutal, de l’intérieur sous pression vers l’extérieur, qui donne au grain sa forme éclatée."
+    ],
+    [
+     "p",
+     "L’étude rappelle un résultat ancien pour mesurer le rôle de l’enveloppe : sans elle, l’éclatement baisse de 90,4 %, selon des travaux de 1983 que les auteurs citent [1]. Sans sa coque, l’éclatement du grain est donc fortement réduit."
+    ]
+   ]
+  ],
+  [
+   "et-la-lignine-dans-tout-ca",
+   "Et la lignine, dans tout ça ?",
+   [
+    [
+     "p",
+     "La lignine est une substance qui donne de la rigidité aux parois des cellules végétales. Les auteurs de l’étude suggèrent que la teneur et la composition en lignine de l’enveloppe contribuent au gonflement du pop-corn [1]."
+    ],
+    [
+     "p",
+     "Le chiffre le plus parlant concerne la lignée GP12, qui gonfle le plus parmi les trois lignées étudiées [1]. Elle a la teneur en lignine la plus élevée, 12,97 % [1]."
+    ]
+   ]
+  ],
+  [
+   "ce-que-letude-ne-dit-pas",
+   "Ce que l’étude ne dit pas",
+   [
+    [
+     "p",
+     "L’échantillon est petit : l’étude ne porte que sur trois lignées de pop-corn [1]. Les cultures ont été menées en serre [1]."
+    ],
+    [
+     "p",
+     "Surtout, les auteurs parlent d’une suggestion. La lignine pourrait contribuer au gonflement, mais ils n’affirment pas qu’elle l’explique [1]. Ce qui est établi par ces sources, c’est le rôle de la coque, de la vapeur et de la fleur. La lignine reste une piste."
+    ],
+    [
+     "p",
+     "Le pop-corn n’éclate donc pas par hasard : il retient la vapeur jusqu’à ce que sa coque cède."
+    ]
+   ]
+  ]
+ ],
+ "promo": [
+  "Des dîners variés sans y penser",
+  "Madeleine prépare les dîners de la semaine selon les goûts de chaque membre du foyer, et la liste de courses suit."
+ ],
+ "questions": [
+  [
+   "À quelle température le grain se dilate-t-il ?",
+   "Il se dilate lorsqu’il est brièvement chauffé vers 180 °C [1]."
+  ],
+  [
+   "La lignine fait-elle éclater le pop-corn ?",
+   "Les auteurs suggèrent seulement qu’elle contribue au gonflement, sans établir qu’elle déclenche l’éclatement. L’étude porte sur trois lignées cultivées en serre [1]."
+  ],
+  [
+   "Qu’est-ce que la fleur du pop-corn ?",
+   "C’est l’endosperme gélatinisé qui déborde quand l’enveloppe se rompt, puis qui se solidifie [1]."
+  ]
+ ],
+ "sources": [
+  [
+   "Clério Valentin Damasceno Junior et al., « Biochemical composition of the pericarp cell wall of popcorn inbred lines with different popping expansion », Current Research in Food Science, 2022, doi:10.1016/j.crfs.2021.12.011",
+   "https://doi.org/10.1016/j.crfs.2021.12.011"
+  ]
+ ]
+}
