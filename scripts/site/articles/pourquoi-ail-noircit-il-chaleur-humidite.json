@@ -1,0 +1,114 @@
+{
+ "slug": "pourquoi-ail-noircit-il-chaleur-humidite",
+ "rubrique": "science",
+ "type": "Étude",
+ "titre": "Non, l'ail noir n'est pas une autre variété d'ail",
+ "chapo": "L'ail noircit parce que la réaction de Maillard, qui se produit à chaud et en milieu humide, agit sur l'ail cru. Le résultat, l'ail noir, est de l'ail vieilli obtenu à partir d'ail cru, qui contient après traitement davantage d'antioxydants solubles dans l'eau que l'ail frais.",
+ "image": "edition-2026-12-03-pourquoi-ail-noircit-il-chaleur-humidite",
+ "alt": "Bulbes d'ail noir entiers, de couleur sombre, posés sur une surface claire.",
+ "legende": "L'ail noir, obtenu à partir d'ail cru. Illustration générée par IA. Photo : « Garlic Bulbs (Unsplash) », Matthew Pilachowski matthewpilachowski, CC0 (Wikimedia Commons), recadrée.",
+ "image_ia": false,
+ "date": "2026-12-03",
+ "consulte": "2026-12-03",
+ "essentiel": [
+  "Le noircissement vient de la réaction de Maillard, qui se produit à chaud et en milieu humide [1].",
+  "Pour obtenir de l'ail noir, on expose de l'ail cru à 60 à 90 °C et à 70 à 90 % d'humidité, pendant un certain temps [1].",
+  "Plusieurs études rapportent davantage d'antioxydants solubles dans l'eau que dans l'ail frais, mais les effets thérapeutiques restent en cours d'étude [1]."
+ ],
+ "sections": [
+  [
+   "pourquoi-la-couleur-change-t-e",
+   "Pourquoi la couleur change-t-elle ?",
+   [
+    [
+     "p",
+     "Un bulbe blanc qui devient presque noir surprend souvent. Ce changement tient à une réaction chimique, la réaction de Maillard, qui se produit à chaud et en milieu humide [1]."
+    ],
+    [
+     "encadre",
+     "La réaction de Maillard",
+     "C'est une réaction chimique qui se produit à chaud et en milieu humide. Elle est à l'origine du noircissement de l'ail [1]."
+    ],
+    [
+     "p",
+     "Pour obtenir de l'ail noir, on expose donc de l'ail cru à une température de 60 à 90 °C et à une humidité de 70 à 90 %, pendant un certain temps [1]. C'est cette combinaison de chaleur et d'humidité qui déclenche le noircissement [1]."
+    ],
+    [
+     "tableau",
+     "Les conditions de fabrication de l'ail noir",
+     "Valeurs données par la revue ; la durée n'est pas précisée [F2].",
+     [
+      "Paramètre",
+      "Valeur"
+     ],
+     [
+      [
+       "Température",
+       "60 à 90 °C [1]"
+      ],
+      [
+       "Humidité",
+       "70 à 90 % [1]"
+      ],
+      [
+       "Durée",
+       "Un certain temps, non précisé [1]"
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "ce-qui-change-au-dela-de-la-co",
+   "Ce qui change au-delà de la couleur",
+   [
+    [
+     "p",
+     "Le noircissement n'est pas le seul changement. Plusieurs études rapportent que, après traitement thermique, l'ail noir contient davantage d'antioxydants solubles dans l'eau et d'autres composés que l'ail frais [1]. Ces constats figurent dans une synthèse publiée dans la revue Molecules en 2021."
+    ],
+    [
+     "p",
+     "Une plus grande quantité ne dit pas, à elle seule, ce qu'elle change pour la santé."
+    ]
+   ]
+  ],
+  [
+   "les-limites-de-ce-que-l-on-sai",
+   "Les limites de ce que l'on sait aujourd'hui",
+   [
+    [
+     "p",
+     "La revue résume des études précliniques, c'est-à-dire menées avant les essais sur des personnes, et des études cliniques, menées sur l'humain [1]. Ses auteurs notent pourtant que beaucoup de recherches restent en cours sur les effets thérapeutiques de l'ail noir [1]."
+    ],
+    [
+     "p",
+     "Les résultats sur les antioxydants décrivent ce que contient l'ail noir, pas ce qu'il fait au corps. Sur ce point, le chantier reste ouvert."
+    ]
+   ]
+  ]
+ ],
+ "promo": [
+  "Des dîners variés sans y penser",
+  "Madeleine prépare les dîners de la semaine selon les goûts de chaque membre du foyer, et la liste de courses suit."
+ ],
+ "questions": [
+  [
+   "L'ail noir est-il de l'ail cuit ?",
+   "C'est de l'ail vieilli obtenu à partir d'ail cru, qui subit une chaleur et une humidité contrôlées [1]."
+  ],
+  [
+   "L'ail noir est-il meilleur pour la santé que l'ail frais ?",
+   "Les études rapportent qu'il contient davantage d'antioxydants solubles dans l'eau [1]. Ses effets thérapeutiques font toujours l'objet de recherches [1]."
+  ],
+  [
+   "Peut-on le faire chez soi ?",
+   "Les conditions sont connues : 60 à 90 °C et 70 à 90 % d'humidité [1]. La durée n'étant pas précisée dans nos sources, nous ne pouvons pas en faire une recette."
+  ]
+ ],
+ "sources": [
+  [
+   "Tanvir Ahmed et al., « Black Garlic and Its Bioactive Compounds on Human Health Diseases: A Review », Molecules, 2021, doi:10.3390/molecules26165028",
+   "https://doi.org/10.3390/molecules26165028"
+  ]
+ ]
+}
