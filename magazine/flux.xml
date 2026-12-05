@@ -5,8 +5,15 @@
   <link href="https://madeleine-de-gout.com/magazine/"/>
   <link rel="self" href="https://madeleine-de-gout.com/magazine/flux.xml"/>
   <id>https://madeleine-de-gout.com/magazine/</id>
-  <updated>2026-12-04T08:00:00+01:00</updated>
+  <updated>2026-12-05T08:00:00+01:00</updated>
   <author><name>La rédaction de Madeleine de Goût</name></author>
+  <entry>
+    <title>Que garantit vraiment le sigle AOP sur une étiquette ?</title>
+    <link href="https://madeleine-de-gout.com/magazine/que-garantit-vraiment-sigle-aop-etiquette/"/>
+    <id>https://madeleine-de-gout.com/magazine/que-garantit-vraiment-sigle-aop-etiquette/</id>
+    <updated>2026-12-05T08:00:00+01:00</updated>
+    <summary>Le sigle AOP figure sur certains produits et il ne désigne pas seulement une origine : il engage une méthode, un territoire et un contrôle. Créé en 1992 à l’échelle européenne, il ne se limite pas à un nom : la vérification est confiée à un organisme indépendant.</summary>
+  </entry>
   <entry>
     <title>Certains emballages ne sont pas faits pour la poubelle.</title>
     <link href="https://madeleine-de-gout.com/magazine/films-comestibles-lipides-proteger-fruits-legumes/"/>
