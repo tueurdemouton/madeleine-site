@@ -1,0 +1,120 @@
+{
+ "slug": "fleurs-souci-proteines-mayonnaise-cuisine",
+ "rubrique": "science",
+ "type": "Étude",
+ "titre": "Peut-on faire une mayonnaise avec des fleurs de souci ?",
+ "chapo": "Les fleurs de souci, souvent jetées après la floraison, contiennent des protéines qui pourraient servir en cuisine. Deux extraits de ces protéines savent maintenir de petites gouttes d'huile dispersées dans l'eau, ce qui intéresse la mayonnaise.",
+ "image": "edition-2026-12-08-fleurs-souci-proteines-mayonnaise-cuisin",
+ "alt": "Gros plan sur des fleurs de souci.",
+ "legende": "Le souci, ou Calendula officinalis, dont les protéines ont été étudiées en laboratoire.",
+ "image_ia": true,
+ "date": "2026-12-08",
+ "consulte": "2026-12-08",
+ "essentiel": [
+  "Les fleurs de souci, souvent jetées ou compostées après floraison, contiennent des protéines utiles pour l'alimentation [1].",
+  "Deux extraits de ces protéines savent maintenir de petites gouttes d'huile dispersées dans l'eau, un rôle utile pour la mayonnaise et les vinaigrettes [1].",
+  "Tout reste au stade du laboratoire : les chercheurs veulent d'abord étudier les bénéfices possibles pour la santé [1]."
+ ],
+ "sections": [
+  [
+   "une-fleur-qu-on-jette-apres-la",
+   "Une fleur qu'on jette après la floraison",
+   [
+    [
+     "p",
+     "Le souci est cultivé pour sa beauté au jardin, et ses fleurs finissent souvent à la poubelle ou au compost [1]. Une estimation avance qu'environ 40 % de la production est jetée comme déchet, surtout après un usage ornemental [1]."
+    ],
+    [
+     "p",
+     "C'est cette matière mise au rebut que des chercheurs ont voulu examiner. Leur idée : une partie de ce qu'on jette contient des protéines aux propriétés inattendues pour l'alimentation [1]."
+    ]
+   ]
+  ],
+  [
+   "comment-les-proteines-ont-ete-",
+   "Comment les protéines ont été séparées",
+   [
+    [
+     "p",
+     "Pour l'étude, l'équipe a broyé des fleurs séchées de souci, Calendula officinalis, en poudre fine [1]. Les protéines ont ensuite été séparées en plusieurs groupes, grâce à une série de quatre extractions par liquide [1]."
+    ],
+    [
+     "tableau",
+     "Ce que les protéines ont montré",
+     "Résultats de laboratoire, tels que présentés dans le communiqué [F3,F9].",
+     [
+      "Propriété",
+      "Ce qui a été observé"
+     ],
+     [
+      [
+       "Émulsification",
+       "Deux des extraits maintiennent de petites gouttes d'huile dispersées dans l'eau [1]."
+      ],
+      [
+       "Stabilité à la chaleur",
+       "L'albumine, une des fractions extraites, présente une forte stabilité thermique, avec un pic mesuré à environ 105 °C [1]."
+      ],
+      [
+       "Goût umami possible",
+       "Une partie des protéines contient de l'acide glutamique et de l'acide aspartique [1]."
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "pourquoi-la-mayonnaise-interes",
+   "Pourquoi la mayonnaise intéresse les chercheurs",
+   [
+    [
+     "p",
+     "Dans une mayonnaise, l'huile reste en petites gouttes au milieu de l'eau. C'est ce rôle que ces protéines pourraient jouer, en maintenant l'huile dispersée [1]. Les chercheurs citent la mayonnaise, les vinaigrettes et les alternatives laitières comme usages possibles [1]."
+    ],
+    [
+     "encadre",
+     "L'émulsification",
+     "C'est le fait de disperser de minuscules gouttes d'un liquide, ici de l'huile, dans un autre, ici l'eau, sans qu'elles se séparent. La mayonnaise en est un exemple."
+    ],
+    [
+     "p",
+     "Une partie des protéines contient aussi de l'acide glutamique et de l'acide aspartique [1]. Ce sont deux acides aminés, des éléments de base des protéines, qui pourraient contribuer au goût umami, une saveur riche et savoureuse [1]."
+    ]
+   ]
+  ],
+  [
+   "ce-que-l-etude-ne-dit-pas",
+   "Ce que l'étude ne dit pas",
+   [
+    [
+     "p",
+     "Les sources parlent de candidates prometteuses, pas de produits finis [1]. Les chercheurs veulent d'abord étudier les bénéfices possibles pour la santé, avant d'intégrer ces protéines dans des produits du quotidien [1]."
+    ],
+    [
+     "p",
+     "Le goût umami reste une piste : le texte dit que ces acides aminés pourraient y contribuer, sans rapporter de mesure du goût umami dans un aliment [1]. Le chiffre de 40 % est lui aussi une estimation, non un décompte précis [1]."
+    ]
+   ]
+  ]
+ ],
+ "promo": [
+  "Des dîners variés sans y penser",
+  "Madeleine prépare les dîners de la semaine selon les goûts de chaque membre du foyer, et la liste de courses suit."
+ ],
+ "questions": [
+  [
+   "Ces protéines sont-elles déjà dans nos cuisines ?",
+   "Les sources ne précisent pas si ces extraits sont déjà utilisés en cuisine. Les chercheurs les présentent comme des candidates, et veulent d'abord étudier leurs bénéfices possibles pour la santé [1]."
+  ],
+  [
+   "Pourquoi s'intéresser à une fleur de jardin ?",
+   "Parce qu'une grande part de la production finit en déchet [1], alors que ses protéines ont des propriétés utiles pour l'alimentation [1]."
+  ]
+ ],
+ "sources": [
+  [
+   "« Scientists discover a surprising source of protein we’ve been throwing away », 2026",
+   "https://www.sciencedaily.com/releases/2026/12/261201200740.htm"
+  ]
+ ]
+}
