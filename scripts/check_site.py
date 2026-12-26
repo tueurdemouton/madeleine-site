@@ -12,17 +12,32 @@ import base64
 
 ROOT = Path(__file__).resolve().parent.parent
 ERRORS = []
+# Les deux seules pages qui parlent au serveur de l'application, et à lui seul (plus le stockage des photos).
+API = 'https://api.madeleine-de-gout.com'
+PHOTOS = 'https://nbg1.your-objectstorage.com'
+PAGES_WEB = {'generateur-de-menus/index.html': 'generateur.js', 'mon-espace/index.html': 'espace.js'}
 # Sources officielles relues pour les comparatifs, pas de domaine générique.
 REMOTE_LINKS = {
     'apps.apple.com', 'testflight.apple.com', 'www.cnil.fr', 'jow.com',
     'www.carrefour.fr', 'www.hellofresh.fr', 'www.quitoque.fr', 'lescommis.com',
     'www.recettesetcabas.com', 'samsungfood.com', 'www.paprikaapp.com',
-    'paprikaapp.zendesk.com', 'www.plantoeat.com', 'www.anylist.com',
+    'www.plantoeat.com', 'www.anylist.com',
     'www.getbring.com', 'www.marmiton.org', 'www.vorwerk.com',
     'support-france.vorwerk.com', 'www.mealime.com',
     # Sources des articles du magazine
     'www.sante.fr', 'sante.fr', 'impactco2.fr', 'www.sciencedaily.com', 'doi.org', 'fr.wikipedia.org',
 }
+# Sources des articles de l'usine éditoriale (sujets d'histoire, de tradition, d'économie…) : les mêmes domaines que
+# DOMAINES_REFERENCE dans usine-editoriale/chaine/recherche.py, sous-domaines compris.
+SOURCES_DE_REFERENCE = (
+    'anses.fr', 'inrae.fr', 'efsa.europa.eu', 'fao.org', 'who.int', 'santepubliquefrance.fr', 'mangerbouger.fr', 'sante.fr',
+    'agriculture.gouv.fr', 'economie.gouv.fr', 'insee.fr', 'franceagrimer.fr', 'inao.gouv.fr', 'legifrance.gouv.fr',
+    'vie-publique.fr', 'europa.eu', 'cnrs.fr', 'inserm.fr', 'pasteur.fr', 'ifremer.fr', 'cirad.fr', 'ird.fr',
+    'culture.gouv.fr', 'unesco.org', 'inrap.fr', 'senat.fr', 'assemblee-nationale.fr', 'usda.gov', 'fda.gov',
+    'bnf.fr', 'persee.fr', 'cairn.info', 'openedition.org', 'hal.science', 'archives-ouvertes.fr', 'universalis.fr',
+    'larousse.fr', 'britannica.com', 'museedelhomme.fr', 'mnhn.fr', 'smithsonianmag.com', 'si.edu', 'metmuseum.org',
+    'britishmuseum.org', 'cnrtl.fr', 'wikipedia.org',
+)
 ORIGIN = 'https://madeleine-de-gout.com'
 
 
@@ -66,6 +81,7 @@ class Page(HTMLParser):
         self.table_captions = 0
         self.table_headers = 0
         self.og = {}
+        self.animated = False
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -94,11 +110,16 @@ class Page(HTMLParser):
             self.table_captions += 1
         if tag == 'th':
             self.table_headers += 1
-            check(a.get('scope') in {'col', 'row'}, where, 'portée d’en-tête de tableau absente')
+            check(a.get('scope') in {'col', 'row', 'colgroup'}, where, 'portée d’en-tête de tableau absente')
         if tag == 'link' and a.get('rel') == 'canonical':
             check(self.canonical is None, where, 'URL canonique dupliquée')
             self.canonical = a.get('href')
-        check(tag not in {'form', 'iframe', 'object', 'embed', 'base'}, where,
+        if tag == 'canvas' and 'data-mascotte' in a:
+            self.animated = True
+        # Le questionnaire du générateur est un formulaire, mais il ne s'envoie jamais (form-action 'none') : son script le lit.
+        questionnaire = tag == 'form' and a.get('id') == 'questionnaire' and 'action' not in a \
+            and self.path.relative_to(ROOT).as_posix() == 'generateur-de-menus/index.html'
+        check(questionnaire or tag not in {'form', 'iframe', 'object', 'embed', 'base'}, where,
               f'élément {tag} interdit sur le site public')
         if tag == 'meta' and a.get('http-equiv', '').lower() == 'content-security-policy':
             check(not self.resource_seen, where, 'CSP placée après une ressource')
@@ -138,7 +159,8 @@ class Page(HTMLParser):
             if url.scheme:
                 check(url.scheme in {'https', 'mailto'}, where, 'protocole non autorisé')
                 if tag == 'a' and url.scheme == 'https':
-                    check(url.hostname in REMOTE_LINKS, where, 'destination externe à vérifier')
+                    check(url.hostname in REMOTE_LINKS or any(url.hostname == d or url.hostname.endswith('.' + d) for d in SOURCES_DE_REFERENCE),
+                          where, 'destination externe à vérifier')
             elif url.netloc:
                 check(False, where, 'URL sans protocole interdite')
             elif url.path:
@@ -182,16 +204,19 @@ class Page(HTMLParser):
               'consigne de non-référencement : le site doit être référencé')
         check(self.remote_referrers, self.path.name, 'protection du référent absente')
         check(self.policy is not None, self.path.name, 'CSP absente')
-        for directive in ['default-src', 'connect-src', 'object-src', 'base-uri', 'form-action', 'frame-src']:
+        web = relative in PAGES_WEB
+        check((self.policy or {}).get('connect-src') == ([API] if web else ["'none'"]), relative, 'connect-src doit bloquer tout accès (sauf l’API, sur les deux pages web)')
+        check((self.policy or {}).get('img-src') == (["'self'", API, PHOTOS] if web else ["'self'"]), relative, 'img-src doit rester local (sauf les photos du catalogue, sur les deux pages web)')
+        for directive in ['default-src', 'object-src', 'base-uri', 'form-action', 'frame-src']:
             check((self.policy or {}).get(directive) == ["'none'"], self.path.name,
                   f'{directive} doit bloquer tout accès')
-        for directive in ['style-src', 'font-src', 'img-src']:
+        for directive in ['style-src', 'font-src']:
             check((self.policy or {}).get(directive) == ["'self'"], self.path.name,
                   f'{directive} doit rester local')
         expected_scripts = {
             'telecharger.html': ['download.js'],
         }
-        allowed = expected_scripts.get(relative, [])
+        allowed = (['mascotte.js'] if self.animated or web else []) + (['web.js', PAGES_WEB[relative]] if web else expected_scripts.get(relative, []))
         check(self.scripts == allowed, self.path.name, 'liste des scripts locaux inattendue')
         hashes = ["'sha256-" + base64.b64encode(hashlib.sha256(block.encode()).digest()).decode() + "'" for block in self.jsonld]
         expected = (["'self'"] if allowed else []) + hashes
@@ -237,6 +262,8 @@ class Page(HTMLParser):
         check(self.og.get('og:url') == self.canonical, relative, 'URL de partage incohérente')
         check(bool(self.og.get('og:title')) and bool(self.og.get('og:description')), relative, 'aperçu de partage incomplet')
         for where, target, fragment in self.fragments:
+            if re.fullmatch(r'personnes=\d', fragment) and target.relative_to(ROOT).as_posix() == 'generateur-de-menus/index.html':
+                continue  # un réglage lu par generateur.js, pas une ancre
             check(target in PAGES and fragment in PAGES[target].ids, where,
                   'ancre absente : ' + fragment)
 
@@ -275,6 +302,11 @@ for path in ROOT.glob('*.css'):
     check(not re.search(r'@import|url\(\s*[\'"]?(?:https?:|//|data:)', css, re.I), path.name, 'ressource CSS externe interdite')
     for resource in re.findall(r'url\(\s*[\'"]?(/[^\'")?]+)', css):
         check((ROOT / resource.lstrip('/')).is_file(), path.name, f'ressource CSS absente : {resource}')
+# Les scripts : aucun texte du serveur n'entre dans la page comme du HTML, aucun appel ailleurs qu'à l'API.
+for path in ROOT.glob('*.js'):
+    code = path.read_text(encoding='utf-8')
+    check(not re.search(r'innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(|new Function', re.sub(r'/\*.*?\*/|//[^\n]*', '', code, flags=re.S)), path.name, 'écriture de HTML ou de code depuis un script')
+    check(set(re.findall(r'https?://[a-z0-9.-]+', code)) <= {API, ORIGIN, PHOTOS}, path.name, 'adresse externe dans un script')
 check((ROOT / '.nojekyll').exists(), '.nojekyll', 'publication statique non déclarée')
 check((ROOT / 'CNAME').read_text().strip() == 'madeleine-de-gout.com', 'CNAME', 'domaine modifié')
 check((ROOT / 'fonts/OFL-DM.txt').exists(), 'police', 'licence absente')

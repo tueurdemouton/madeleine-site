@@ -18,6 +18,14 @@ Les maquettes A, B et C ont été retirées après le choix (historique git) ; c
 > - La confidentialité est une question de la FAQ, pas une section de l'accueil.
 > - **Le site est généré** : sources dans `scripts/site/` (gabarits, CSS, données, `construire.py`), site public écrit par `scripts/build_site.py`. Ne jamais modifier une page publique à la main.
 
+> **Refonte du 26 décembre 2026** (demandée par l'utilisateur ; elle prime sur la suite du document en cas d'écart) :
+> - **La mascotte est la madeleine jaune de l'application**, animée. `mascotte.js` reprend son dessin et ses mouvements ; ses six états sont `happy`, `sad`, `thinking`, `cooking`, `celebrating` et `running`. Dans un gabarit : `<!-- mascotte:cooking #identifiant classe -->`. L'image fixe de `images/madeleine/` s'affiche sans JavaScript. L'ancien lapin n'est plus utilisé.
+> - **Le mouvement a un rôle** : les assiettes se posent autour de Madeleine à l'arrivée sur l'accueil, les contenus montent au défilement, Madeleine réagit quand on la touche et suit les étapes du générateur. Tout s'arrête avec `prefers-reduced-motion`, et le lien « Figer la mascotte » du pied de page l'arrête pour tout le site (WCAG 2.2.2).
+> - **La scène lavande** (`--scene`, `#D9CCF7`), avec son bord festonné comme un moule à madeleines, ouvre l'accueil, le générateur, les comparatifs et les recettes. C'est le signe distinctif du site ; une seule par page.
+> - **Le bouton principal est chocolat**, le lien violet encre.
+> - **Six liens dans le menu** : L'application, Menus, Recettes, Comparatifs, Magazine, Mon espace. Toujours visibles, toujours sans menu déroulant.
+> - **Un comparatif se lit dans cet ordre** : la réponse, « choisissez Madeleine si » et « choisissez l'autre si », le tableau des sept mêmes questions, les étapes, les questions, les sources. Un statut est toujours écrit en toutes lettres (oui, en partie, non, pas besoin, non précisé), jamais par la seule couleur.
+
 ## 0. Ce que le site doit faire ressentir
 
 Une **marque**, deux **univers** :

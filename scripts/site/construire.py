@@ -26,19 +26,26 @@ SORTIE = Path(os.environ.get('MADELEINE_SORTIE', ICI / '_rendu'))
 SORTIE.mkdir(parents=True, exist_ok=True)
 DONNEES = json.loads((ICI / 'recettes-catalogue.json').read_text(encoding='utf-8'))
 RECETTES = DONNEES['recettes']
-# Ordre d'affichage sur l'accueil : variété de plats, de temps et de régimes.
-ORDRE = ['hachis-parmentier', 'pates-tomates-roquette', 'veloute-carottes-thym',
-         'semoule-pois-chiches-courgettes', 'gratin-pates-haricots-mozzarella', 'omelette-pommes-terre',
-         'legumes-racines-rotis']
-RECETTES.sort(key=lambda r: ORDRE.index(r['image']))
+PAR_IMAGE = {r['image']: r for r in RECETTES}
+# Accueil : une sélection variée ; la première est montrée en grand.
+ACCUEIL = ['lasagnes-bolognaise', 'poulet-a-la-moutarde', 'pates-tomates-roquette', 'chakchouka', 'saumon-aux-poireaux',
+           'dal-de-lentilles', 'hachis-parmentier', 'veloute-de-courge-aux-pommes', 'quiche-aux-poireaux']
+# Les sept assiettes de l'accueil, une par soir (images détourées dans images/assiettes/).
+RONDE = [('Lundi', 'pates-courgettes-ricotta', 'Pâtes à la ricotta'), ('Mardi', 'soupe-de-lentilles-au-potiron', 'Soupe de lentilles'),
+         ('Mercredi', 'galette-complete', 'Galette complète'), ('Jeudi', 'bibimbap-au-boeuf', 'Bibimbap au bœuf'),
+         ('Vendredi', 'salade-grecque', 'Salade grecque'), ('Samedi', 'moussaka', 'Moussaka'),
+         ('Dimanche', 'risotto-aux-champignons', 'Risotto aux champignons')]
 
 UNITES = {'g': ('g', 'g'), 'ml': ('ml', 'ml'), 'tsp': ('c. à café', 'c. à café'),
-          'clove': ('gousse', 'gousses'), 'sprig': ('brin', 'brins'), 'piece': ('', '')}
+          'clove': ('gousse', 'gousses'), 'sprig': ('brin', 'brins'), 'piece': ('', ''),
+          'slice': ('tranche', 'tranches'), 'fillet': ('filet', 'filets'), 'pinch': ('pincée', 'pincées'),
+          'head': ('', ''), 'bunch': ('botte', 'bottes')}
 # Étiquettes pratiques du vocabulaire du catalogue ; les étiquettes nutritionnelles
 # (« léger », « riche en… ») ne sont pas reprises sur le site.
 ETIQUETTES = {'familial': 'Familial', 'enfants': 'Apprécié des enfants', 'economique': 'Économique',
               'sans-four': 'Sans four', 'peu-de-vaisselle': 'Peu de vaisselle', 'reconfortant': 'Réconfortant',
-              'hiver': 'Hiver', 'vegetarien': 'Végétarien', 'vegan': 'Vegan'}
+              'hiver': 'Hiver', 'ete': 'Été', 'automne': 'Automne', 'un-seul-plat': 'Un seul plat', 'rapide': 'Rapide',
+              'tres-rapide': 'Très rapide', 'anti-gaspi': 'Anti-gaspi', 'a-preparer-la-veille': 'À préparer la veille'}
 DIFFICULTE = {'easy': 'Facile', 'medium': 'Intermédiaire', 'hard': 'Difficile'}
 
 
@@ -72,16 +79,22 @@ def nom(i: dict) -> str:
     return n
 
 
-# Menu principal : les quatre étapes du parcours d'un visiteur (comprendre l'app, voir les
-# recettes, comparer, lire), dans cet ordre. Tous les liens ont le même style ; le seul
-# bouton plein de l'en-tête est « Télécharger l'app », l'action principale du site.
-NAV = [('application.html', 'L’application', 'application'), ('recettes.html', 'Recettes', 'recettes'),
-       ('comparatifs.html', 'Comparatifs', 'comparatifs'), ('magazine.html', 'Magazine', 'magazine')]
+# Menu principal : des liens vers de vraies pages, toujours visibles et tous du même style. Le seul bouton plein
+# de l'en-tête est « Télécharger l'app ».
+NAV = [('application.html', 'L’application', 'application'), ('generateur.html', 'Menus', 'menus'), ('recettes.html', 'Recettes', 'recettes'),
+       ('comparatifs.html', 'Comparatifs', 'comparatifs'), ('magazine.html', 'Magazine', 'magazine'), ('espace.html', 'Mon espace', 'espace')]
 # Rubrique de chaque page : le lien correspondant de l'en-tête est marqué.
-RUBRIQUE = {'index.html': None, 'application.html': 'application', 'recettes.html': 'recettes',
+RUBRIQUE = {'index.html': None, 'application.html': 'application', 'generateur.html': 'menus', 'espace.html': 'espace', 'recettes.html': 'recettes',
             'questions.html': 'application', 'comparatifs.html': 'comparatifs',
             'magazine.html': 'magazine', 'article.html': 'magazine', 'telecharger.html': None,
             'a-propos.html': None, 'methode-editoriale.html': None, 'mentions-legales.html': None}
+
+
+def mascotte(etat: str, classe: str = '', joie: str = '', ident: str = '') -> str:
+    """Madeleine, dessinée et animée par mascotte.js ; sans JavaScript, l'image fixe de la même humeur."""
+    return (f'<span class="{("madeleine " + classe).strip()}"><canvas data-mascotte="{etat}"' + (f' data-joie="{joie}"' if joie else '')
+            + (f' id="{ident}"' if ident else '') + ' width="257" height="280" aria-hidden="true"></canvas>'
+            f'<noscript><img src="/images/madeleine/{etat}.webp" width="514" height="560" alt=""></noscript></span>')
 
 
 def tete(rubrique, page: str, r: str = '') -> str:
@@ -99,15 +112,15 @@ def tete(rubrique, page: str, r: str = '') -> str:
 def pied(r: str = '') -> str:
     return ('<footer class="pied"><div class="pied-int">\n'
             '  <div class="pied-marque"><img src="/images/logo.webp" alt="Madeleine de Goût" width="738" height="160" loading="lazy">'
-            '<p>L’application qui prépare les dîners de la semaine de toute la famille, et un magazine sur l’alimentation qui cite ses sources.</p></div>\n'
-            f'  <nav aria-label="L’application"><p class="pied-titre">L’application</p><a href="{r}application.html">Fonctionnalités</a><a href="{r}recettes.html">Recettes</a><a href="{r}comparatifs.html">Comparatifs</a><a href="{r}questions.html">Questions</a><a href="/telecharger.html">Télécharger</a></nav>\n'
+            '<p>Les dîners de la semaine pour toute la famille, et un magazine sur l’alimentation qui cite ses sources.</p></div>\n'
+            f'  <nav aria-label="L’application"><p class="pied-titre">L’application</p><a href="{r}application.html">Ce que fait l’application</a><a href="{r}generateur.html">Générateur de menus</a><a href="{r}espace.html">Mon espace</a><a href="{r}recettes.html">Recettes</a><a href="{r}comparatifs.html">Comparatifs</a><a href="{r}questions.html">Questions</a><a href="/telecharger.html">Télécharger</a></nav>\n'
             f'  <nav aria-label="Le magazine"><p class="pied-titre">Le magazine</p><a href="{r}magazine.html">Dernières parutions</a><a href="/guides/">Guides pratiques</a><a href="{r}methode-editoriale.html">Notre méthode éditoriale</a><a href="/comparatifs/methode/">Méthode des comparatifs</a></nav>\n'
             f'  <nav aria-label="Madeleine de Goût"><p class="pied-titre">Madeleine de Goût</p><a href="{r}a-propos.html">À propos</a><a href="{r}mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="mailto:paul@madeleine-de-gout.com">Nous écrire</a></nav>\n'
             '</div></footer>')
 
 
 # Pages du site actuel qui ont leur version dans la maquette : la maquette ne renvoie jamais vers l'ancien habillage.
-CORRESPONDANCES = {'/': 'index.html', '/telecharger.html': 'telecharger.html', '/confidentialite.html': 'confidentialite.html',
+CORRESPONDANCES = {'/': 'index.html', '/generateur-de-menus/': 'generateur.html', '/mon-espace/': 'espace.html', '/telecharger.html': 'telecharger.html', '/confidentialite.html': 'confidentialite.html',
                    '/comparatifs/': 'comparatifs.html', '/comparatifs/methode/': 'comparatifs/methode.html',
                    '/guides/': 'guides.html', '/guides/organiser-repas-famille-gouts-differents/': 'guides/organiser-repas-famille-gouts-differents.html'}
 
@@ -127,24 +140,29 @@ def relier(html: str, r: str = '') -> str:
 
 def typographie(html: str) -> str:
     """Espace insécable avant ? ! : ; dans le texte (jamais dans les balises ni les attributs)."""
-    return re.sub(r'>([^<]+)<', lambda m: '>' + re.sub(r' ([?!:;])', '\u00a0\\1', m.group(1)) + '<', html)
+    return re.sub(r'>([^<]+)<', lambda m: '>' + re.sub(r'(?<=\d) (?=\d{3}\b)', '\u00a0', re.sub(r' ([?!:;])', '\u00a0\\1', m.group(1))) + '<', html)
 
 
 def habiller(html: str, rubrique, page: str, r: str = '') -> str:
     html = re.sub(r'<!-- tete -->.*?<!-- /tete -->', lambda m: f'<!-- tete -->{tete(rubrique, page, r)}<!-- /tete -->', html, flags=re.S)
     html = re.sub(r'<!-- pied -->.*?<!-- /pied -->', lambda m: f'<!-- pied -->{pied(r)}<!-- /pied -->', html, flags=re.S)
+    html = re.sub(r'<!-- mascotte:([a-z]+)(?: #([a-z-]+))?(?: ([a-z -]+?))?(?: \[([a-z]+)\])? -->',
+                  lambda m: mascotte(m.group(1), m.group(3) or '', m.group(4) or '', m.group(2) or ''), html)
     return relier(typographie(html), r)
 
 
-def carte(r: dict, prefixe: str = 'recettes/') -> str:
+def carte(r: dict, prefixe: str = 'recettes/', tailles: str = '(min-width: 64rem) 18rem, (min-width: 30rem) 45vw, 90vw') -> str:
     t = r['times']
-    regime = next((ETIQUETTES[x] for x in r['tags'] if x in ('vegan', 'vegetarien')), '')
     return (f'<li class="recette-carte"><a href="{prefixe}{r["image"]}.html">'
             f'<img src="/images/plats/{r["image"]}-640.webp" srcset="/images/plats/{r["image"]}-320.webp 320w, /images/plats/{r["image"]}-640.webp 640w" '
-            f'sizes="(min-width: 64rem) 22rem, (min-width: 48rem) 45vw, 90vw" width="640" height="480" alt="" loading="lazy">'
+            f'sizes="{tailles}" width="640" height="480" alt="" loading="lazy">'
             f'<span class="recette-titre">{escape(r["title_fr"])}</span>'
-            f'<span class="recette-infos"><span>{duree(t["total_minutes"])}</span><span>{r["servings"]} personnes</span>'
-            + (f'<span>{regime}</span>' if regime else '') + '</span></a></li>')
+            f'<span class="recette-infos">{duree(t["total_minutes"])}{", végétarien" if r["vegetarien"] else ""}</span></a></li>')
+
+
+def elider(texte: str) -> str:
+    """« 30 ml de huile » → « 30 ml d’huile » dans les étapes du catalogue."""
+    return re.sub(r'\bde (?=(?:huile|eau)\b)', 'd’', texte)
 
 
 def page(r: dict) -> str:
@@ -159,11 +177,12 @@ def page(r: dict) -> str:
             for i in r['ingredients'] if i['group_key'] == cle)
         ingredients += (f'<h3>{escape(titre)}</h3>' if len(groupes) > 1 else '') + f'<ul class="ingredients-liste">{lignes}</ul>'
     etapes = ''.join(
-        f'<li><p>{escape(s["instruction_fr"])}</p>'
+        f'<li><p>{escape(elider(s["instruction_fr"]))}</p>'
         + (f'<span class="etape-info">{s["temperature_c"]} °C</span>' if s.get('temperature_c') else '')
         + (f'<span class="etape-info">{duree(s["timer_minutes"])}</span>' if s.get('timer_minutes') else '')
         + '</li>' for s in sorted(r['steps'], key=lambda s: s['order']))
-    etiquettes = ''.join(f'<li>{ETIQUETTES[x]}</li>' for x in r['tags'] if x in ETIQUETTES)
+    etiquettes = ('<li>Végétarien</li>' if r['vegetarien'] else '') + ''.join(f'<li>{ETIQUETTES[x]}</li>' for x in r['tags'] if x in ETIQUETTES)
+    grande = f', /images/plats/{r["image"]}-1200.webp 1200w' if (ICI.parent.parent / 'images' / 'plats' / f'{r["image"]}-1200.webp').exists() else ''
     st, bc = r.get('storage') or {}, r.get('batch_cooking') or {}
     conservation = []
     if st.get('fridge_days'):
@@ -174,7 +193,9 @@ def page(r: dict) -> str:
         conservation.append(f'<li><b>Pour réchauffer</b>{escape(st["reheat_instructions_fr"])}</li>')
     if bc.get('notes_fr'):
         conservation.append(f'<li><b>À l’avance</b>{escape(bc["notes_fr"])}</li>')
-    autres = ''.join(carte(x, '') for x in RECETTES if x is not r)
+    # Quatre autres idées : d'abord la même cuisine, puis des temps proches, pour relier les fiches entre elles.
+    proches = sorted((x for x in RECETTES if x is not r), key=lambda x: (x['cuisine_code'] != r['cuisine_code'], x['vegetarien'] != r['vegetarien'], abs(x['times']['total_minutes'] - t['total_minutes'])))
+    autres = ''.join(carte(x, '') for x in proches[:4])
     return f'''<!doctype html>
 <html lang="fr">
 <head>
@@ -195,23 +216,24 @@ def page(r: dict) -> str:
     <nav class="ariane" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a><a href="../recettes.html">Recettes</a></nav>
     <div class="recette-tete">
       <figure class="recette-image">
-        <img src="/images/plats/{r["image"]}-640.webp" srcset="/images/plats/{r["image"]}-320.webp 320w, /images/plats/{r["image"]}-640.webp 640w" sizes="(min-width: 64rem) 34rem, 100vw" width="640" height="480" alt="{escape(r["title_fr"])}, visuel du catalogue" fetchpriority="high">
+        <img src="/images/plats/{r["image"]}-640.webp" srcset="/images/plats/{r["image"]}-320.webp 320w, /images/plats/{r["image"]}-640.webp 640w{grande}" sizes="(min-width: 64rem) 44rem, 100vw" width="640" height="480" alt="{escape(r["title_fr"])}, prêt à servir" fetchpriority="high">
         <figcaption>Visuel du catalogue Madeleine, généré par IA.</figcaption>
       </figure>
       <div>
         <h1>{escape(r["title_fr"])}</h1>
-        <p class="recette-chapo">{escape(r["description_fr"])}</p>
+        <p class="recette-chapo">{escape(r["chapo"])}</p>
         <dl class="recette-chiffres">
           <div><dt>Temps total</dt><dd>{duree(t["total_minutes"])}</dd></div>
           <div><dt>Préparation</dt><dd>{duree(t["prep_minutes"])}</dd></div>
           <div><dt>Cuisson</dt><dd>{duree(t["cook_minutes"])}</dd></div>
           <div><dt>Pour</dt><dd>{r["servings"]} personnes</dd></div>
           <div><dt>Niveau</dt><dd>{DIFFICULTE.get(r["difficulty"], "")}</dd></div>
+          <div><dt>Par portion</dt><dd>{r["kcal"]} kcal</dd></div>
         </dl>
         <ul class="etiquettes" role="list">{etiquettes}</ul>
-        <aside class="dans-app" aria-label="Dans l’application">
-          <p><b>Dans l’application</b>Ajoutez cette recette à votre semaine : les quantités s’adaptent au nombre de convives et les ingrédients rejoignent la liste de courses.</p>
-          <a class="bouton" href="/telecharger.html">Télécharger l’app</a>
+        <aside class="dans-app" aria-label="Composer la semaine">
+          <p><b>Et les autres soirs ?</b>Madeleine complète la semaine selon vos goûts et vos allergies, puis écrit la liste de courses.</p>
+          <a class="bouton" href="/generateur-de-menus/">Composer ma semaine</a>
         </aside>
       </div>
     </div>
@@ -223,7 +245,7 @@ def page(r: dict) -> str:
     </div>
   </article>
   <section class="recettes autres-recettes" aria-labelledby="autres-titre">
-    <h2 id="autres-titre">D’autres idées pour la semaine</h2>
+    <h2 id="autres-titre">Pour les autres soirs</h2>
     <ul role="list" class="recettes-grille">{autres}</ul>
   </section>
 </main>
@@ -233,31 +255,48 @@ def page(r: dict) -> str:
 '''
 
 
-# ---------- Comparatifs : mêmes données que le site (scripts/comparisons.json) ----------
+# ---------- Comparatifs (scripts/comparisons.json) ----------
 COMPARATIFS = json.loads((ICI.parent / 'comparisons.json').read_text(encoding='utf-8'))
-CATEGORIES = {'applications': 'Applications de menus', 'box': 'Box et paniers à cuisiner',
-              'courses': 'Listes de courses', 'recettes': 'Recettes et cuisine guidée'}
-VERIFIE = '20 novembre 2026'  # date de vérification des sources, comme sur le site actuel
-# Les plus recherchés en premier sur l'accueil et la page de l'application
-POPULAIRES = ['jow', 'hellofresh', 'quitoque', 'marmiton', 'cookidoo', 'bring']
+CATEGORIES = {'box': 'Les box et paniers livrés', 'applications': 'Les applications de menus et de recettes',
+              'courses': 'Les listes de courses partagées', 'recettes': 'Les sites et plateformes de recettes'}
+VERIFIE = '26 décembre 2026'  # jour où toutes les pages officielles ont été relues
+# Les mêmes questions pour tous les services, dans le même ordre : c'est ce qui rend les pages comparables.
+CRITERES = [('menu', 'Choisit les plats pour vous', 'Choisit les plats'), ('personnes', 'S’adapte à chaque personne', 'Chaque personne'),
+            ('liste', 'Écrit la liste de courses', 'Liste de courses'), ('livraison', 'Livre ou commande les courses', 'Livraison'),
+            ('frigo', 'Utilise ce que vous avez déjà', 'Votre frigo'), ('recettes', 'Garde vos propres recettes', 'Vos recettes'),
+            ('ordinateur', 'S’utilise aussi sur ordinateur', 'Ordinateur')]
+STATUTS = {'oui': 'Oui', 'partiel': 'En partie', 'non': 'Non', 'inutile': 'Pas besoin', 'inconnu': 'Non précisé'}
+MADELEINE = {'menu': ('oui', 'Un dîner par soir. Chaque plat se remplace d’un geste.'),
+             'personnes': ('oui', 'Allergies, régimes et goûts de chaque membre du foyer.'),
+             'liste': ('oui', 'Une seule liste, additionnée et rangée par rayon.'),
+             'livraison': ('non', 'Vous achetez où vous voulez.'),
+             'frigo': ('oui', 'Le frigo et le placard comptent, avec la formule Premium.'),
+             'recettes': ('oui', 'Vos recettes s’importent dans l’application, avec la formule Premium.'),
+             'ordinateur': ('partiel', 'Menus, recettes et courses sur le web. Le reste est dans l’application.')}
+PRIX_MADELEINE = 'Gratuite pour les menus et la liste de courses. Certaines fonctions, comme le frigo, sont Premium.'
+ETAPES_MADELEINE = ['Vous dites qui mange, et ce qu’il faut éviter.', 'Madeleine propose un dîner par soir. Vous changez ce qui ne plaît pas.',
+                    'Vous faites les courses avec la liste, dans le magasin de votre choix.']
 
 
-def carte_comparatif(c: dict, r: str = '') -> str:
-    return (f'<li class="comp-carte"><a href="{r}comparatifs/madeleine-vs-{c["slug"]}.html">'
-            f'<span class="comp-type">{escape(c["label"])}</span>'
-            f'<span class="comp-nom">Madeleine <span>ou</span> {escape(c["name"])}</span>'
-            f'<span class="comp-angle">{escape(c["angle"])}</span></a></li>')
+def statut(cle: str, texte: bool = True) -> str:
+    return f'<span class="statut statut-{cle}">' + (STATUTS[cle] if texte else f'<span class="visually-hidden">{STATUTS[cle]}</span>') + '</span>'
+
+
+def lien_comparatif(c: dict, r: str = '') -> str:
+    return f'{r}comparatifs/madeleine-vs-{c["slug"]}.html'
 
 
 def bloc_comparer(r: str = '') -> str:
+    """Accueil et page de l'application : les services rangés par besoin, pas par nom."""
     par_slug = {c['slug']: c for c in COMPARATIFS}
-    liens = ''.join(f'<li><a href="{r}comparatifs/madeleine-vs-{x}.html">Madeleine ou {escape(par_slug[x]["name"])}</a></li>' for x in POPULAIRES)
-    return (f'<section class="comparer" aria-labelledby="comparer-titre"><div class="comparer-int">'
-            f'<div><span class="surtitre">Comparatifs</span><h2 id="comparer-titre">Madeleine ou une autre solution ?</h2>'
-            f'<p>{len(COMPARATIFS)} comparatifs avec les applications de menus, les box repas et les listes de courses. '
-            f'Chacun cite ses sources officielles et dit pour qui l’autre service convient mieux.</p>'
-            f'<a class="lien-fleche" href="{r}comparatifs.html">Tous les comparatifs</a></div>'
-            f'<ul role="list" class="comparer-liens">{liens}</ul></div></section>')
+    besoins = [('Vous voulez être livré', ['hellofresh', 'quitoque', 'les-commis', 'recettes-et-cabas', 'jow']),
+               ('Vous rangez vos recettes', ['marmiton', 'cookidoo', 'paprika', 'samsung-food', 'plan-to-eat']),
+               ('Vous partagez une liste', ['bring', 'anylist'])]
+    colonnes = ''.join(f'<div><h3>{titre}</h3><ul role="list">' + ''.join(
+        f'<li><a href="{lien_comparatif(par_slug[x], r)}">{escape(par_slug[x]["name"])} ou Madeleine</a></li>' for x in slugs) + '</ul></div>' for titre, slugs in besoins)
+    return (f'<section class="comparer" aria-labelledby="comparer-titre"><div class="comparer-tete"><h2 id="comparer-titre">Madeleine n’est pas faite pour tout le monde</h2>'
+            f'<p>Une box livrée ou un carnet de recettes vous conviendra peut-être mieux. Nous avons comparé {len(COMPARATIFS)} services, et nous disons quand les choisir.</p>'
+            f'<a class="lien" href="{r}comparatifs.html">Voir le grand tableau</a></div><div class="comparer-besoins">{colonnes}</div></section>')
 
 
 def gabarit(titre: str, bandeau: str, corps: str, css: str, r: str = '') -> str:
@@ -282,58 +321,90 @@ def gabarit(titre: str, bandeau: str, corps: str, css: str, r: str = '') -> str:
 """
 
 
+def grand_tableau() -> str:
+    """Tous les services en lignes, les sept questions en colonnes : on compare d'un coup d'œil."""
+    entetes = ''.join(f'<th scope="col">{court}</th>' for _, _, court in CRITERES)
+    lignes = ('<tr class="ligne-madeleine"><th scope="row">Madeleine de Goût</th>' + ''.join(f'<td data-colonne="{court}">{statut(MADELEINE[cle][0])}</td>' for cle, _, court in CRITERES) + '</tr>')
+    for cat, nom_cat in CATEGORIES.items():
+        lignes += f'<tr class="ligne-famille"><th scope="colgroup" colspan="{len(CRITERES) + 1}">{nom_cat}</th></tr>'
+        for c in (x for x in COMPARATIFS if x['category'] == cat):
+            lignes += (f'<tr><th scope="row"><a href="{lien_comparatif(c)}">{escape(c["nom_colonne"].split(",")[0])}</a></th>'
+                       + ''.join(f'<td data-colonne="{court}">{statut(c["tableau"][cle][0])}</td>' for cle, _, court in CRITERES) + '</tr>')
+    return ('<div class="grand-tableau"><table><caption class="visually-hidden">Madeleine de Goût et treize autres services, question par question</caption>'
+            f'<thead><tr><th scope="col">Service</th>{entetes}</tr></thead><tbody>{lignes}</tbody></table></div>')
+
+
 def page_comparatifs() -> str:
-    sections = ''
+    familles = ''
+    aide = {'box': 'Vous choisissez des recettes, les ingrédients arrivent dosés. Le plus simple si vous ne voulez plus faire les courses.',
+            'applications': 'Elles aident à décider ou à ranger. La question à se poser : qui choisit les plats, vous ou l’application ?',
+            'courses': 'Parfaites quand le menu est déjà décidé et que plusieurs personnes font les courses.',
+            'recettes': 'Pour trouver un plat précis, lire des avis ou cuisiner avec un robot.'}
     for cle, nom_cat in CATEGORIES.items():
-        items = [c for c in COMPARATIFS if c['category'] == cle]
-        sections += (f'<section class="comp-categorie" aria-labelledby="cat-{cle}"><h2 id="cat-{cle}">{nom_cat} <span>{len(items)}</span></h2>'
-                     f'<ul role="list" class="comp-grille">{"".join(carte_comparatif(c) for c in items)}</ul></section>')
-    return gabarit('Maquette v2 : comparatifs', 'Maquette v2 · page Comparatifs. Contenu réel des 13 comparatifs du site (scripts/comparisons.json).', f"""  <header class="page-tete">
-    <span class="surtitre">Comparatifs</span>
-    <h1>Madeleine ou une autre solution ?</h1>
-    <p>Applications de menus, box repas, listes de courses, sites de recettes : ce que chaque service fait pour vous, comparé point par point avec Madeleine. Sources officielles vérifiées le {VERIFIE}.</p>
+        items = ''.join(f'<li><a href="{lien_comparatif(c)}"><b>{escape(c["name"])} ou Madeleine</b><span>{escape(c["verdict"])}</span></a></li>' for c in COMPARATIFS if c['category'] == cle)
+        familles += (f'<section class="famille" aria-labelledby="cat-{cle}"><div><h2 id="cat-{cle}">{nom_cat}</h2><p>{aide[cle]}</p></div>'
+                     f'<ul role="list">{items}</ul></section>')
+    return gabarit('Comparatifs', 'Comparatifs', f"""  <header class="page-tete page-tete-madeleine">
+    <div><h1>Quelle solution pour vos repas de la semaine ?</h1>
+    <p>Box livrée, application de menus, liste partagée ou site de recettes : {len(COMPARATIFS)} services comparés à Madeleine, avec les mêmes sept questions.</p></div>
+    <!-- mascotte:thinking -->
   </header>
   <div class="comp-page">
-    {sections}
-    <aside class="comp-methode" aria-labelledby="methode-titre"><h2 id="methode-titre">Comment nous comparons</h2><p>Nous développons Madeleine de Goût : nous sommes donc partie prenante. Chaque comparatif s’appuie sur les pages officielles des services, sans note globale, et dit aussi quand l’autre service convient mieux.</p><a class="lien-fleche" href="/comparatifs/methode/">Lire notre méthode</a></aside>
+    <section class="besoins" aria-labelledby="besoins-titre"><h2 id="besoins-titre">Qu’est-ce qui vous pèse le plus ?</h2>
+      <ul role="list">
+        <li><b>Décider quoi manger</b><span>Prenez une application qui choisit les plats, comme Madeleine ou Jow.</span></li>
+        <li><b>Faire les courses</b><span>Prenez une box, ou une application reliée à un supermarché.</span></li>
+        <li><b>Accorder tout le monde</b><span>Prenez une application qui connaît chaque personne du foyer.</span></li>
+        <li><b>Retrouver vos recettes</b><span>Prenez un carnet de recettes comme Paprika ou Samsung Food.</span></li>
+      </ul></section>
+    <section aria-labelledby="tableau-titre"><h2 id="tableau-titre">Le grand tableau</h2>
+      {grand_tableau()}
+      <p class="comp-note">« Non précisé » : les pages officielles que nous avons lues ne le disent pas. La fonction existe peut-être. Vérifié le {VERIFIE}.</p></section>
+    {familles}
+    <aside class="comp-methode" aria-labelledby="methode-titre"><h2 id="methode-titre">Qui compare ?</h2><p>Nous développons Madeleine de Goût, nous ne sommes donc pas neutres. Pour rester honnêtes, nous citons les pages officielles, nous ne donnons aucune note, et nous disons quand l’autre service convient mieux.</p><a class="lien" href="/comparatifs/methode/">Lire notre méthode</a></aside>
   </div>""", ['comparatif.css'])
 
 
 def page_comparatif(c: dict) -> str:
-    nom_c = escape(c['name'])
-    lignes = ''.join(f'<tr><th scope="row">{escape(a)}</th><td data-colonne="Madeleine de Goût">{escape(b)}</td>'
-                     f'<td data-colonne="{nom_c}">{escape(d)} <a class="source-ref" href="#source-{n}" aria-label="Source {n}">[{n}]</a></td></tr>'
-                     for a, b, d, n in c['rows'])
+    nom_c, colonne = escape(c['name']), escape(c['nom_colonne'])
+    source = lambda n: f'<a class="source-ref" href="#source-{n}" aria-label="Source {n}">[{n}]</a>'
+    lignes = ''
+    for cle, question, _ in CRITERES:
+        sa, ta = MADELEINE[cle]
+        sb, tb, n = c['tableau'][cle]
+        lignes += (f'<tr><th scope="row">{question}</th><td data-colonne="Madeleine de Goût">{statut(sa)}<p>{ta}</p></td>'
+                   f'<td data-colonne="{colonne}">{statut(sb)}<p>{escape(tb)} {source(n)}</p></td></tr>')
+    lignes += (f'<tr><th scope="row">Prix</th><td data-colonne="Madeleine de Goût"><p>{PRIX_MADELEINE}</p></td>'
+               f'<td data-colonne="{colonne}"><p>{escape(c["tableau"]["prix"])} {source(c["tableau"]["prix_source"])}</p></td></tr>')
+    puces = lambda cle: '<ul role="list">' + ''.join(f'<li>{escape(x)}</li>' for x in c[cle]) + '</ul>'
+    etapes = lambda liste: '<ol>' + ''.join(f'<li>{escape(x)}</li>' for x in liste) + '</ol>'
     faq = ''.join(f'<details><summary>{escape(q)}</summary><p>{escape(rep)}</p></details>' for q, rep in c['faq'])
-    sources = ''.join(f'<li id="source-{i}"><a href="{escape(u)}" rel="noopener noreferrer">{escape(t)}</a> <span>Consulté le {VERIFIE}.</span></li>' for i, (t, u) in enumerate(c['sources'], 1))
-    autres = ''.join(carte_comparatif(x, '../') for x in COMPARATIFS if x['category'] == c['category'] and x is not c)
-    return gabarit(f'Madeleine de Goût ou {c["name"]} ? — maquette v2', f'Maquette v2 · comparatif. Contenu réel de la page /comparatifs/madeleine-vs-{c["slug"]}/. <a href="../comparatifs.html">Tous les comparatifs</a>', f"""  <article class="comparatif">
-    <nav class="ariane" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a><a href="../comparatifs.html">Comparatifs</a></nav>
-    <header class="comp-tete">
-      <span class="surtitre">Comparatif · {escape(CATEGORIES[c['category']])}</span>
-      <h1>Madeleine de Goût ou {nom_c} ?</h1>
-      <p class="comp-chapo">{escape(c['angle'])}</p>
-      <p class="comp-meta">Sources officielles vérifiées le {VERIFIE}. Nous développons Madeleine de Goût : nous sommes partie prenante. <a href="/comparatifs/methode/">Notre méthode</a></p>
+    sources = ''.join(f'<li id="source-{i}"><a href="{escape(u)}" rel="noopener noreferrer">{escape(t)}</a>, lu le {VERIFIE}.</li>' for i, (t, u) in enumerate(c['sources'], 1))
+    memes = [x for x in COMPARATIFS if x is not c and x['category'] == c['category']] + [x for x in COMPARATIFS if x is not c and x['category'] != c['category']]
+    autres = ''.join(f'<li><a href="{lien_comparatif(x, "../")}">{escape(x["name"])} ou Madeleine</a></li>' for x in memes[:6])
+    titre_choix_autre = 'Allez vers Meals Hub si' if c['slug'] == 'mealime' else f'Choisissez {nom_c} si'
+    return gabarit(f'Madeleine ou {c["name"]}', 'Comparatif', f"""  <article class="comparatif">
+    <header class="page-tete comp-tete">
+      <nav class="ariane" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a><a href="../comparatifs.html">Comparatifs</a></nav>
+      <h1>{nom_c} ou Madeleine de Goût ?</h1>
+      <p id="reponse" class="comp-verdict">{escape(c['verdict'])}</p>
     </header>
-    <section id="reponse" class="comp-bref" aria-labelledby="bref-titre"><h2 id="bref-titre">En bref</h2><p>{escape(c['summary'])}</p></section>
-    <section id="choisir" class="comp-choisir" aria-labelledby="choisir-titre">
-      <h2 id="choisir-titre">Lequel choisir ?</h2>
-      <div class="comp-choix">
-        <div class="choix choix-madeleine"><p class="choix-titre">Essayez Madeleine si…</p><p>{escape(c['madeleine_for'])}</p><a class="bouton" href="/telecharger.html">Télécharger l’app</a></div>
-        <div class="choix"><p class="choix-titre">Regardez {nom_c} si…</p><p><b>{escape(c['strength'])}</b> {escape(c['best_for'])}</p><a class="lien-fleche" href="{escape(c['sources'][0][1])}" rel="noopener noreferrer">Site officiel de {nom_c}</a></div>
-      </div>
-      <p class="comp-verifier"><b>Avant de décider :</b> {escape(c['watch'])}</p>
+    <section id="choisir" class="duel" aria-labelledby="choisir-titre">
+      <h2 id="choisir-titre" class="visually-hidden">Lequel choisir ?</h2>
+      <div class="duel-camp duel-madeleine"><!-- mascotte:happy --><h3>Choisissez Madeleine si</h3>{puces('pour_madeleine')}<a class="bouton" href="/generateur-de-menus/">Essayer sans compte</a></div>
+      <div class="duel-camp"><p class="duel-nom">{nom_c}<span>{escape(c['type'][0].upper() + c['type'][1:])}</span></p><h3>{titre_choix_autre}</h3>{puces('pour_autre')}<a class="lien" href="{escape(c['sources'][0][1])}" rel="noopener noreferrer">Voir le site officiel</a></div>
     </section>
     <section id="tableau" class="comp-tableau" aria-labelledby="tableau-titre">
-      <h2 id="tableau-titre">Point par point</h2>
-      <table><caption class="visually-hidden">Madeleine de Goût et {nom_c}, besoin par besoin</caption><thead><tr><th scope="col">Votre besoin</th><th scope="col">Madeleine de Goût</th><th scope="col">{nom_c}</th></tr></thead><tbody>{lignes}</tbody></table>
-      <p class="comp-note">« Non précisé » signifie que les pages consultées ne permettent pas de conclure, pas que la fonction est absente. Madeleine est encore en bêta.</p>
+      <h2 id="tableau-titre">Ce que fait chaque service</h2>
+      <table><caption class="visually-hidden">Madeleine de Goût et {nom_c}, question par question</caption><thead><tr><th scope="col">Est-ce que ça…</th><th scope="col">Madeleine de Goût</th><th scope="col">{colonne}</th></tr></thead><tbody>{lignes}</tbody></table>
+      <p class="comp-note">« Non précisé » : la page officielle ne le dit pas, la fonction existe peut-être. Vérifié le {VERIFIE}. Madeleine est encore en bêta.</p>
     </section>
-    <section id="cas-pratique" class="comp-cas" aria-labelledby="cas-titre"><span class="surtitre">Un essai à faire</span><h2 id="cas-titre">{escape(c['scenario_title'])}</h2><p>{escape(c['scenario'])}</p></section>
+    <section id="cas-pratique" class="semaine-type" aria-labelledby="cas-titre"><h2 id="cas-titre">Une semaine avec chacun</h2>
+      <div><div class="semaine-madeleine"><h3>Avec Madeleine</h3>{etapes(ETAPES_MADELEINE)}</div><div><h3>Avec {"Meals Hub" if c['slug'] == 'mealime' else nom_c}</h3>{etapes(c['etapes'])}</div></div></section>
     <section id="questions" class="questions comp-questions" aria-labelledby="faq-titre"><h2 id="faq-titre">Vos questions</h2>{faq}</section>
-    <section id="sources" class="comp-sources" aria-labelledby="sources-titre"><h2 id="sources-titre">Sources</h2><ol>{sources}</ol><p>Une erreur ? <a href="mailto:paul@madeleine-de-gout.com">Signalez-la</a>, nous corrigeons.</p></section>
+    <section id="sources" class="comp-sources" aria-labelledby="sources-titre"><h2 id="sources-titre">Sources</h2><ol>{sources}</ol><p>Nous développons Madeleine de Goût, nous ne sommes donc pas neutres : voici <a href="/comparatifs/methode/">notre méthode</a>. Une erreur ? <a href="mailto:paul@madeleine-de-gout.com">Signalez-la</a>, nous corrigeons.</p></section>
   </article>
-  {f'<section class="comp-autres" aria-labelledby="autres-titre"><h2 id="autres-titre">Autres comparatifs : {escape(CATEGORIES[c["category"]].lower())}</h2><ul role="list" class="comp-grille">{autres}</ul></section>' if autres else ''}""", ['comparatif.css'], '../')
+  <section class="comp-autres" aria-labelledby="autres-titre"><h2 id="autres-titre">Vous hésitez avec un autre service ?</h2><ul role="list">{autres}</ul></section>""", ['comparatif.css'], '../')
 
 
 (SORTIE / 'comparatifs').mkdir(exist_ok=True)
@@ -451,7 +522,7 @@ def page_article_redige(a: dict) -> str:
       <div class="article-corps">
         <section class="en-bref" aria-labelledby="bref-titre"><h2 id="bref-titre">L’essentiel</h2><ul>{essentiel}</ul></section>
         {sections}
-        <aside class="promo" aria-labelledby="promo-titre"><img src="/images/mascotte.webp" width="600" height="640" alt="" loading="lazy"><div><h2 id="promo-titre">{titre_promo}</h2><p>{texte_promo}</p><a class="lien" href="{r}telecharger.html">Découvrir l’application</a></div></aside>
+        <aside class="promo" aria-labelledby="promo-titre"><!-- mascotte:happy --><div><h2 id="promo-titre">{titre_promo}</h2><p>{texte_promo}</p><a class="lien" href="{r}generateur.html">Composer mes menus de la semaine</a></div></aside>
         <section id="questions" class="questions" aria-labelledby="questions-titre"><h2 id="questions-titre">Vos questions</h2>{questions}</section>
         <section id="sources" class="sources" aria-labelledby="sources-titre"><h2 id="sources-titre">Sources</h2><ol>{sources}</ol>
           <p class="methode">Chaque affirmation de cet article renvoie à l’une de ces sources ; les conseils de cuisine sans renvoi sont des conseils pratiques. Texte préparé avec l’aide d’outils d’IA, puis vérifié phrase par phrase. <a href="{r}methode-editoriale.html">Notre méthode éditoriale</a></p></section>
@@ -484,7 +555,7 @@ def rubriques_nav(actuelle: str | None, r: str = '', courant: str = 'page') -> s
 def manchette(r: str = '', titre_niveau: str = 'p') -> str:
     return (f'<div class="mag-manchette"><{titre_niveau} class="mag-titre"><a href="{r}magazine.html">Le magazine</a></{titre_niveau}>'
             '<p class="mag-devise">Alimentation, cuisine et science, avec leurs sources</p>'
-            '<p class="mag-date">Dimanche 29 novembre 2026</p></div>')
+            f'<p class="mag-date">Dernier article : {ARTICLES[0]["date"]}</p></div>')
 
 
 def manchette_compacte(rubrique: str, r: str = '') -> str:
@@ -627,9 +698,27 @@ for r in RECETTES:
     (SORTIE / 'recettes' / f'{r["image"]}.html').write_text(habiller(page(r), 'recettes', '', '../'), encoding='utf-8')
 
 
-def cartes(html: str, recettes: list) -> str:
-    grille = '<ul role="list" class="recettes-grille">' + ''.join(carte(r) for r in recettes) + '</ul>'
-    return re.sub(r'<!-- recettes:debut -->.*?<!-- recettes:fin -->', lambda m: f'<!-- recettes:debut -->{grille}<!-- recettes:fin -->', html, flags=re.S)
+def grille(recettes: list, classe: str = 'recettes-grille') -> str:
+    return f'<ul role="list" class="{classe}">' + ''.join(carte(r) for r in recettes) + '</ul>'
+
+
+def ronde() -> str:
+    """Les sept dîners autour de Madeleine : une assiette détourée par soir, chacune mène à sa recette."""
+    return '<ol class="ronde" role="list">' + ''.join(
+        f'<li><a href="recettes/{x}.html"><img src="/images/assiettes/{x}-300.webp" srcset="/images/assiettes/{x}-300.webp 300w, /images/assiettes/{x}-600.webp 600w" '
+        f'sizes="(min-width: 64rem) 13rem, 32vw" width="300" height="220" alt=""{" fetchpriority=" + chr(34) + "high" + chr(34) if i < 2 else ""}>'
+        f'<span class="ronde-jour">{jour}</span><span class="ronde-plat">{escape(plat)}</span></a></li>' for i, (jour, x, plat) in enumerate(RONDE)) + '</ol>'
+
+
+def familles_recettes() -> str:
+    """La page Recettes : chaque plat une seule fois, dans la famille où on le cherche."""
+    vege = [r for r in RECETTES if r['vegetarien']]
+    vite = [r for r in RECETTES if not r['vegetarien'] and r['times']['total_minutes'] <= 45]
+    long = [r for r in RECETTES if not r['vegetarien'] and r['times']['total_minutes'] > 45]
+    blocs = [('rapides', 'Prêts en 45 minutes ou moins', 'Pour les soirs où l’on rentre tard.', vite), ('vegetariens', 'Sans viande ni poisson', 'Des dîners végétariens qui tiennent au corps.', vege),
+             ('mijotes', 'Gratins, plats mijotés et classiques', 'Un peu plus de temps, souvent au four ou sur le feu, sans rester à côté.', long)]
+    sommaire = '<nav class="recettes-sommaire" aria-label="Familles de recettes">' + ''.join(f'<a href="#{i}">{t}</a>' for i, t, _, _ in blocs) + '</nav>'
+    return sommaire + ''.join(f'<section class="recettes-famille" aria-labelledby="{i}"><h2 id="{i}">{t}</h2><p>{d}</p>{grille(sorted(l, key=lambda r: r["times"]["total_minutes"]))}</section>' for i, t, d, l in blocs)
 
 
 for nom_page, rubrique in RUBRIQUE.items():
@@ -637,9 +726,11 @@ for nom_page, rubrique in RUBRIQUE.items():
     # Les gabarits priment ; seules les pages sans gabarit (magazine, comparatifs) viennent du rendu.
     html = (GABARITS / nom_page if (GABARITS / nom_page).exists() else chemin).read_text(encoding='utf-8')
     if nom_page == 'index.html':
-        html = cartes(html, RECETTES[:6])
+        html = html.replace('<!-- ronde -->', ronde()).replace('<!-- recettes -->', grille([PAR_IMAGE[x] for x in ACCUEIL], 'recettes-une'))
+    elif nom_page == 'generateur.html':
+        html = html.replace('<!-- recettes -->', grille([PAR_IMAGE[x] for x in ACCUEIL[1:5]]))
     elif nom_page == 'recettes.html':
-        html = cartes(html, RECETTES)
+        html = html.replace('<!-- recettes -->', familles_recettes())
     if nom_page == 'article.html':
         html = re.sub(r'<!-- manchette -->.*?<!-- /manchette -->', lambda m: f'<!-- manchette -->{manchette_compacte("science")}<!-- /manchette -->', html, flags=re.S)
     vitrine = '<div class="mag-grille">' + ''.join(carte_article(x) for x in ARTICLES[:3]) + '</div>'

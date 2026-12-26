@@ -41,27 +41,22 @@ sept jours de l'exemple, le régénérer sur macOS avec
 la génération, aucune dépendance à charger chez les visiteurs).
 
 
-## Design et comparatifs — 20 novembre 2026
+## Le site web de l'application — 26 décembre 2026
 
-L’accueil présente les dîners du foyer avec des captures réelles de la bêta,
-un aperçu à onglets utilisable au clavier et des visuels illustratifs du catalogue.
-`design.css` porte la nouvelle direction visuelle et complète les styles des guides
-et de l’installation. Tous les textes, tableaux et liens sont présents dans le HTML.
-Sans JavaScript, les trois captures restent visibles et les 13 comparatifs accessibles.
+- `/generateur-de-menus/` compose une semaine sans compte (`POST /onboarding/preview-week`). Le serveur ne garde rien.
+- `/mon-espace/` : connexion avec le compte de l'application, semaine, recettes, liste de courses.
+- Le serveur doit autoriser l'origine du site (`web_origins` dans `main.py`, dépôt `Meal-App` : le site public par
+  défaut). Tant que cette version n'est pas déployée, ces deux pages affichent « Le serveur ne répond pas » ; le
+  reste du site n'est pas concerné.
 
-`/comparatifs/` regroupe les pages face à Jow, HelloFresh, Quitoque, Les Commis,
-Recettes & Cabas, Samsung Food, Paprika, Plan to Eat, AnyList, Bring!, Marmiton,
-Cookidoo et Mealime. Chaque page comprend une réponse rapide, un tableau sourcé,
-des critères de choix, un cas à essayer, une FAQ et les sources officielles.
-`/comparatifs/methode/` expose la méthode documentaire et le conflit d’intérêts.
-L’arrêt annoncé de Mealime et l’offre actuelle de Paprika sont traités explicitement.
+## Comparatifs
 
-Les faits éditoriaux sont dans `scripts/comparisons.json`. Pour les mettre à jour :
+Chaque page répond aux sept mêmes questions, avec ses sources et sa date. `/comparatifs/methode/` explique la méthode
+et le conflit d'intérêts. Les faits sont dans `scripts/comparisons.json`. Après une modification, mettre à jour
+`VERIFIE` dans `scripts/build_site.py` et `scripts/site/construire.py`, puis :
 
 ```sh
-python3 scripts/build_comparisons.py
-python3 scripts/build_sitemap.py
-python3 scripts/check_site.py
+python3 scripts/build_site.py && python3 scripts/build_sitemap.py && python3 scripts/check_site.py
 ```
 
 Ne modifier la date de vérification dans le générateur qu’après relecture effective
@@ -99,13 +94,15 @@ clé App Store Connect ne doit figurer dans ce dépôt public. Mettre les étape
 
 ## Protections présentes dans le code
 
-- CSP restrictive sur chaque page, placée avant toute ressource : aucune connexion
-  réseau depuis le code des pages, aucun formulaire, plugin, base URL ou contenu
-  embarqué ; ressources visuelles, styles et police servis localement.
-- Aucun JavaScript sur la politique de confidentialité. L'accueil utilise
-  `effects.js` et `tour.js` ; le téléchargement utilise `download.js` et `effects.js`, sans
-  code intégré au HTML, `eval`, insertion HTML ou destination calculée depuis
-  les paramètres de l'URL.
+- CSP restrictive sur chaque page, placée avant toute ressource : aucun script ni style
+  intégré, aucun plugin, base URL ou contenu embarqué ; styles, scripts et polices servis localement.
+- Deux pages seulement parlent au serveur : `/generateur-de-menus/` et `/mon-espace/`. Leur CSP
+  n'autorise que `https://api.madeleine-de-gout.com` et les photos de `https://nbg1.your-objectstorage.com`.
+  Partout ailleurs, aucune connexion réseau n'est possible depuis le code des pages.
+- `web.js` (serveur, session, fiches), `generateur.js` et `espace.js` n'écrivent jamais de HTML venu du
+  serveur : tout passe par `textContent`. Le jeton de connexion reste dans l'onglet, ou dans le navigateur
+  si la personne coche « Rester connecté ». `check_site.py` refuse `innerHTML`, `eval` et toute adresse externe.
+- Aucun JavaScript sur la politique de confidentialité.
 - Aucun framework, paquet npm, outil de mesure ou script tiers chargé chez les
   visiteurs. Nunito est hébergée localement, avec sa licence OFL dans `fonts/`.
 - Politique `no-referrer` sur toutes les pages. Les liens externes d'installation
