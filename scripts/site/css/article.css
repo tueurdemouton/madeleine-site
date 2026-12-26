@@ -136,7 +136,7 @@
 .tableau-article tbody th { font-weight: 800; white-space: nowrap; }
 .tableau-article td:last-child { color: var(--brun-texte); }
 .recettes-article { margin: 1.8rem 0; font-family: var(--sans); }
-.recettes-article h3 { font: 800 .75rem/1.3 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--caramel-encre); margin-bottom: .8rem; }
+.recettes-article h3 { font: 400 clamp(1.4rem, 2vw, 1.7rem)/1.2 var(--titre); margin-bottom: 1rem; }
 .recettes-article .recettes-grille { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 .recettes-article .recette-titre { font-size: 1.1rem; }
 .article-grille { grid-template-columns: minmax(0, 1fr); }

@@ -36,7 +36,8 @@ sys.path.insert(0, str(SITE))
 from articles_magazine import ARTICLES_REDIGES  # noqa: E402
 
 COMPARATIFS = json.loads((ROOT / 'scripts' / 'comparisons.json').read_text(encoding='utf-8'))
-RECETTES = json.loads((SITE / 'recettes-catalogue.json').read_text(encoding='utf-8'))['recettes']
+CATALOGUE = json.loads((SITE / 'recettes-catalogue.json').read_text(encoding='utf-8'))
+RECETTES = CATALOGUE['recettes']
 VERIFIE = '2026-12-26'  # jour où les pages officielles des comparatifs ont toutes été relues (voir construire.py)
 COMPARATIFS_PUBLIES = '2026-11-20'
 PUBLIE = '2026-11-29'
@@ -51,7 +52,7 @@ def adresse(rendu: str) -> str | None:
              'generateur.html': '/generateur-de-menus/', 'espace.html': '/mon-espace/',
              'article.html': f'/magazine/{ETUDE}/', 'guides.html': '/guides/', 'telecharger.html': '/telecharger.html',
              'confidentialite.html': '/confidentialite.html', 'a-propos.html': '/a-propos/',
-             'methode-editoriale.html': '/a-propos/methode-editoriale/', 'mentions-legales.html': '/mentions-legales/'}
+             '404.html': '/404.html', 'methode-editoriale.html': '/a-propos/methode-editoriale/', 'mentions-legales.html': '/mentions-legales/'}
     if rendu in fixes:
         return fixes[rendu]
     m = re.fullmatch(r'(recettes|comparatifs|magazine|guides)/([a-z0-9-]+)\.html', rendu)
@@ -180,13 +181,30 @@ def duree_texte(minutes: int) -> str:
     return f'{h} h {m:02d}' if h and m else f'{h} h' if h else f'{m} min'
 
 
+# Mêmes libellés que la fiche : la cuisine, le type de plat et les étiquettes visibles (jamais « léger » ou « riche en… »).
+CUISINES = {'francaise': 'Française', 'italienne': 'Italienne', 'mediterraneenne': 'Méditerranéenne', 'suedoise': 'Suédoise', 'allemande': 'Allemande',
+            'coreenne': 'Coréenne', 'indienne': 'Indienne', 'grecque': 'Grecque', 'marocaine': 'Marocaine', 'espagnole': 'Espagnole'}
+CATEGORIES = {'plat-principal': 'Plat principal', 'soupe': 'Soupe', 'salade': 'Salade', 'accompagnement': 'Accompagnement'}
+
+
+def etiquettes_visibles(page_html: str) -> list[str]:
+    """Les étiquettes écrites sur la fiche, sans la cuisine (elle a son propre champ)."""
+    bloc = re.search(r'<ul class="etiquettes" role="list">(.*?)</ul>', page_html, re.S).group(1)
+    return [html.unescape(x) for x in re.findall(r'<li>(.*?)</li>', bloc) if not x.startswith('Cuisine ')]
+
+
+ETIQUETTES: dict[str, list[str]] = {}
+
+
 def recette_schema(r: dict, url: str) -> dict:
     ingredients = [' '.join(x for x in (quantite(i), nom_ingredient(i)) if x) for i in r['ingredients']]
     elider = lambda t: re.sub(r'\bde (?=(?:huile|eau)\b)', 'd’', t)
     etapes = [{'@type': 'HowToStep', 'position': s['order'], 'text': elider(s['instruction_fr'])} for s in sorted(r['steps'], key=lambda s: s['order'])]
     t = r['times']
     donnees = {'@type': 'Recipe', '@id': ORIGIN + url + '#recette', 'name': r['title_fr'], 'description': r['chapo'],
-               'image': [image_recette(r)[0]], 'author': EDITEUR, 'inLanguage': 'fr-FR', 'recipeCategory': 'Plat principal',
+               'image': [image_recette(r)[0]], 'author': EDITEUR, 'inLanguage': 'fr-FR', 'recipeCategory': CATEGORIES[r['category_code']],
+               'recipeCuisine': CUISINES[r['cuisine_code']], 'keywords': ', '.join(ETIQUETTES[r['image']]),
+               'datePublished': r['publie'], 'dateModified': CATALOGUE['extrait_le'],
                'prepTime': duree_iso(t['prep_minutes']), 'cookTime': duree_iso(t['cook_minutes']), 'totalTime': duree_iso(t['total_minutes']),
                'recipeYield': f'{r["servings"]} personnes', 'recipeIngredient': ingredients, 'recipeInstructions': etapes,
                'nutrition': {'@type': 'NutritionInformation', 'calories': f'{r["kcal"]} kcal', 'servingSize': 'une portion'},
@@ -207,12 +225,12 @@ def metadonnees() -> dict[str, dict]:
     appli = {'@type': 'MobileApplication', '@id': ORIGIN + '/#application', 'name': NOM, 'operatingSystem': 'Android, iOS', 'applicationCategory': 'LifestyleApplication',
              'url': ORIGIN + '/telecharger.html', 'publisher': EDITEUR, 'inLanguage': 'fr-FR',
              'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'},
-             'featureList': 'Menus de la semaine, liste de courses par rayon, allergies et régimes par personne, recettes'}
+             'featureList': 'Menus de la semaine, budget de la semaine, liste de courses par rayon, allergies et régimes par personne, recettes'}
     page('/', 'Menu de la semaine et liste de courses — Madeleine de Goût',
-         'Madeleine compose les dîners de toute la famille selon les goûts et les allergies, puis fait la liste de courses. Essayez en une minute, sans compte.',
+         'Madeleine compose les dîners selon les goûts, les allergies et le budget du foyer, puis fait la liste de courses. À essayer en une minute, sans compte.',
          [ORGANISATION, {'@type': 'WebSite', '@id': ORIGIN + '/#site', 'url': ORIGIN + '/', 'name': NOM, 'inLanguage': 'fr-FR', 'publisher': EDITEUR}, appli])
     page('/generateur-de-menus/', 'Générateur de menus de la semaine, gratuit — Madeleine de Goût',
-         'Composez un menu de la semaine en une minute : nombre de personnes, temps, allergies, régimes. Un dîner par soir avec sa recette, gratuit et sans compte.',
+         'Composez un menu de la semaine en une minute : personnes, temps, budget, allergies, régimes. Un dîner par soir et sa recette, gratuit et sans compte.',
          [{'@type': 'WebApplication', '@id': ORIGIN + '/generateur-de-menus/#outil', 'name': 'Générateur de menus de la semaine', 'url': ORIGIN + '/generateur-de-menus/',
            'applicationCategory': 'LifestyleApplication', 'operatingSystem': 'Tout navigateur récent', 'inLanguage': 'fr-FR', 'publisher': EDITEUR,
            'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}},
@@ -221,10 +239,10 @@ def metadonnees() -> dict[str, dict]:
          'Connectez-vous pour retrouver votre semaine, les recettes et la liste de courses sur ordinateur, avec le même compte que dans l’application Madeleine.',
          [fil(('Accueil', '/'), ('Mon espace', '/mon-espace/'))], scripts=['web.js', 'espace.js'], api=True)
     page('/application/', 'L’application Madeleine de Goût : menus, courses et frigo',
-         'Les menus de la semaine selon les goûts et les allergies de chacun, la liste de courses par rayon, le frigo. Ce qui est gratuit et ce qui est Premium.',
+         'Les menus de la semaine selon les goûts, les allergies et le budget du foyer, la liste de courses par rayon, le frigo. Ce qui est gratuit ou Premium.',
          [appli, fil(('Accueil', '/'), ('L’application', '/application/'))])
     page('/application/questions/', 'Questions sur l’application Madeleine de Goût',
-         'Est-ce gratuit, faut-il un compte, comment changer un repas, quelle différence avec une box, que deviennent vos données : les réponses sur Madeleine.',
+         'Peut-on fixer un budget, changer un repas, quelle différence avec une box, que deviennent vos données : les réponses sur l’application Madeleine.',
          [fil(('Accueil', '/'), ('L’application', '/application/'), ('Questions', '/application/questions/')), faq(QUESTIONS)])
     page('/telecharger.html', 'Tester Madeleine de Goût — Android et iPhone',
          'Installez la bêta de Madeleine de Goût sur Android ou rejoignez les tests sur iPhone avec TestFlight. Les étapes pour commencer sont ici.',
@@ -236,6 +254,7 @@ def metadonnees() -> dict[str, dict]:
     page('/a-propos/methode-editoriale/', 'Notre méthode éditoriale — Madeleine de Goût',
          'Sources citées pour chaque affirmation, usage de l’intelligence artificielle, ce que nous ne publions pas et comment signaler une erreur.',
          [fil(('Accueil', '/'), ('À propos', '/a-propos/'), ('Méthode éditoriale', '/a-propos/methode-editoriale/'))])
+    page('/404.html', 'Page introuvable — Madeleine de Goût', 'Cette page n’existe pas ou a changé d’adresse. Retrouvez les menus, les recettes et le magazine de Madeleine de Goût.', [], introuvable=True)
     page('/mentions-legales/', 'Mentions légales — Madeleine de Goût', 'Éditeur, directeur de la publication, hébergement du site et de l’application, données personnelles et contenus.', [])
 
     # Recettes
@@ -251,26 +270,26 @@ def metadonnees() -> dict[str, dict]:
         faits = f'Prêt en {duree_texte(t)}, pour {r["servings"]} personnes.'
         page(url, f'{r["title_fr"]} : recette en {duree_texte(t)} — Madeleine', f'{r["chapo"]} {faits}',
              [recette_schema(r, url), fil(('Accueil', '/'), ('Recettes', '/recettes/'), (r['title_fr'], url))],
-             image=image, image_alt=r['title_fr'], image_taille=(l, h), type='article')
+             image=image, image_alt=r['title_fr'], image_taille=(l, h), type='article', dates=(r['publie'], CATALOGUE['extrait_le']))
 
     # Comparatifs
     elements = [(f'{c["name"]} ou Madeleine de Goût', f'/comparatifs/madeleine-vs-{c["slug"]}/') for c in COMPARATIFS]
     titre_hub = 'Comparatif 2026 : applications de menus, box repas, listes de courses'
-    desc_hub = f'Jow, HelloFresh, Quitoque, Marmiton, Cookidoo, Bring! : {len(COMPARATIFS)} services comparés avec les mêmes sept questions, dans un seul tableau, sources à l’appui.'
+    desc_hub = f'Jow, Plassiette, HelloFresh, Marmiton, Cookidoo : {len(COMPARATIFS)} services comparés avec les mêmes huit questions, budget compris, sources à l’appui.'
     hub = liste(titre_hub, '/comparatifs/', desc_hub, elements)
     hub['dateModified'] = VERIFIE
     page('/comparatifs/', titre_hub, desc_hub, [hub, fil(('Accueil', '/'), ('Comparatifs', '/comparatifs/'))])
     alternatives = {'jow', 'marmiton', 'hellofresh', 'cookidoo', 'mealime', 'quitoque'}  # recherches « alternative à … »
     for c in COMPARATIFS:
-        url = f'/comparatifs/madeleine-vs-{c["slug"]}/'
+        url, publie = f'/comparatifs/madeleine-vs-{c["slug"]}/', c.get('publie', COMPARATIFS_PUBLIES)
         titre = ('Mealime a fermé : une alternative en français, Madeleine de Goût' if c['slug'] == 'mealime'
                  else f'Alternative à {c["name"]} : comparatif 2026 avec Madeleine' if c['slug'] in alternatives
                  else f'{c["name"]} ou Madeleine de Goût : lequel choisir en 2026 ?')
         page(url, titre, c['description'],
-             [article(url, f'{c["name"]} ou Madeleine de Goût ?', c['description'], PARTAGE, COMPARATIFS_PUBLIES, VERIFIE, [u for _, u in c['sources']]),
+             [article(url, c.get('titre', f'{c["name"]} ou Madeleine de Goût ?'), c['description'], PARTAGE, publie, VERIFIE, [u for _, u in c['sources']]),
               fil(('Accueil', '/'), ('Comparatifs', '/comparatifs/'), (f'{c["name"]} ou Madeleine', url)), faq(c['faq'])],
-             type='article', dates=(COMPARATIFS_PUBLIES, VERIFIE))
-    desc_m = 'Sept questions communes, des sources officielles, aucune note, et les limites dites clairement : comment nous comparons Madeleine aux autres services.'
+             type='article', dates=(publie, VERIFIE))
+    desc_m = 'Huit questions communes, des sources officielles, aucune note, et les limites dites clairement : comment nous comparons Madeleine aux autres services.'
     page('/comparatifs/methode/', 'Comment nous comparons les applications et box repas — Madeleine', desc_m,
          [article('/comparatifs/methode/', 'Comparer avec soin, vous laisser choisir', desc_m, PARTAGE, COMPARATIFS_PUBLIES, VERIFIE, []),
           fil(('Accueil', '/'), ('Comparatifs', '/comparatifs/'), ('Notre méthode', '/comparatifs/methode/'))], type='article', dates=(COMPARATIFS_PUBLIES, VERIFIE))
@@ -383,6 +402,8 @@ def tete(url: str, meta: dict, animee: bool) -> str:
         f'<link rel="stylesheet" href="/site.css?v={VERSION}">',
     ]
     lignes += [f'<script src="/{s}?v={VERSION}" defer></script>' for s in scripts]
+    if meta.get('introuvable'):  # servie pour toute adresse inconnue : ni référencée, ni partagée
+        lignes = [x for x in lignes if 'rel="canonical"' not in x and 'og:url' not in x] + ['<meta name="robots" content="noindex">']
     if donnees:
         lignes.append(f'<script type="application/ld+json">{donnees}</script>')
     return '<!doctype html>\n<html lang="fr">\n<head>\n  ' + '\n  '.join(lignes) + '\n</head>\n'
@@ -452,6 +473,7 @@ def build() -> None:
         rendus = sorted(p.relative_to(travail).as_posix() for p in Path(travail).rglob('*.html'))
         QUESTIONS[:] = questions_de((Path(travail) / 'questions.html').read_text(encoding='utf-8'))
         QUESTIONS_GENERATEUR[:] = questions_de((Path(travail) / 'generateur.html').read_text(encoding='utf-8'))
+        ETIQUETTES.update({r['image']: etiquettes_visibles((Path(travail) / 'recettes' / f'{r["image"]}.html').read_text(encoding='utf-8')) for r in RECETTES})
         meta = metadonnees()
         ecrites = []
         for rendu in rendus:

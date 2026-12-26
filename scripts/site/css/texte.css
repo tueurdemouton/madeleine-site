@@ -52,3 +52,9 @@
 .texte-page .method-content > section + section { margin-top: 0; }
 .texte-page .guide-comparison-link a, .texte-page .article-cta a, .texte-page .quiet-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .texte-page > .ariane { padding: .6rem 0 1rem; }
+/* Page introuvable (404) */
+.introuvable { display: grid; justify-items: center; gap: 1.2rem; max-width: 40rem; margin: 0 auto; padding: 3rem var(--goutiere) 5rem; text-align: center; }
+.introuvable .madeleine { width: 11rem; }
+.introuvable h1 { font: 400 clamp(2.2rem, 1.6rem + 3vw, 3.8rem)/1.05 var(--titre); }
+.introuvable ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.6rem; }
+.introuvable li a { display: inline-flex; align-items: center; min-height: 2.75rem; }

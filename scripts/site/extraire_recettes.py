@@ -128,8 +128,10 @@ def main(depot: Path) -> None:
     manque = set(CHOIX) - set(trouvees)
     if manque:
         raise SystemExit(f'absentes du catalogue : {sorted(manque)}')
+    dates = {r['image']: r['publie'] for r in donnees['recettes']}  # la première mise en ligne d'une fiche ne change plus
     donnees['recettes'] = gardees + [trouvees[k] for k in CHOIX]
     for r in donnees['recettes']:
+        r['publie'] = dates.get(r['image'], datetime.date.today().isoformat())
         r['chapo'] = CHAPOS.get(r['image'], r['description_fr'])
         r['kcal'], r['vegetarien'] = CALCULS[r['image']]
     donnees['extrait_le'] = datetime.date.today().isoformat()

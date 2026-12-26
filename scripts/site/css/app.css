@@ -170,7 +170,8 @@ canvas.mascotte { width: 9rem; }
 .comparer-tete { max-width: 44rem; }
 .comparer-tete p { margin: 1rem 0 .4rem; font-size: 1.12rem; color: var(--brun-texte); }
 .comparer-besoins { display: grid; gap: 2rem; margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--chocolat); }
-@media (min-width: 48rem) { .comparer-besoins { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
+@media (min-width: 40rem) { .comparer-besoins { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
+@media (min-width: 64rem) { .comparer-besoins { grid-template-columns: repeat(4, 1fr); gap: 2rem; } }
 .comparer-besoins h3 { font: 400 1.5rem/1.2 var(--titre); margin-bottom: .5rem; }
 .comparer-besoins a { display: flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--sable); transition: color .2s, padding .35s var(--souple); }
 .comparer-besoins a:hover { color: var(--lavande-encre); padding-left: .5rem; }
@@ -191,6 +192,7 @@ canvas.mascotte { width: 9rem; }
 .fonction { max-width: 66rem; margin: clamp(4rem, 8vw, 7rem) auto 0; padding: 0 var(--goutiere); display: grid; gap: 2rem; align-items: center; }
 .fonction .iphone { width: min(62vw, 17rem); justify-self: center; }
 @media (min-width: 48rem) { .fonction { grid-template-columns: 18rem 1fr; gap: clamp(2.5rem, 7vw, 6rem); } .fonction-inverse { grid-template-columns: 1fr 18rem; } .fonction-inverse .iphone { order: 2; } }
+.fonction > .mascotte-scene { justify-self: center; }
 .fonction p { margin-top: 1rem; font-size: 1.15rem; color: var(--brun-texte); max-width: 33rem; }
 .offres { max-width: var(--page); margin: clamp(5rem, 9vw, 8rem) auto 0; padding: 0 var(--goutiere); }
 .offres > div { display: grid; gap: 1rem; margin-top: 2rem; }

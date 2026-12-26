@@ -2,7 +2,7 @@
 
 /* ---------- Questionnaire ---------- */
 .questionnaire { max-width: var(--page); margin: 3.5rem auto 0; padding: 0 var(--goutiere); display: grid; gap: 2.6rem; }
-@media (min-width: 64rem) { .questionnaire { grid-template-columns: 1fr 1fr; column-gap: 5rem; } .q-allergies, .q-cuisines, .q-fin, .questionnaire noscript { grid-column: 1 / -1; } }
+@media (min-width: 64rem) { .questionnaire { grid-template-columns: 1fr 1fr; column-gap: 5rem; } .q-regimes, .q-allergies, .q-cuisines, .q-fin, .questionnaire noscript { grid-column: 1 / -1; } }
 .questionnaire fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .questionnaire legend { padding: 0; margin-bottom: 1rem; font: 400 clamp(1.5rem, 1.2rem + 1vw, 2.1rem)/1.1 var(--titre); }
 .questionnaire fieldset > p { margin: -.6rem 0 1rem; color: var(--brun-texte); }
@@ -20,6 +20,9 @@
 .puce input:focus-visible + span, .cuisine input:focus-visible ~ span { outline: 3px solid var(--lavande-encre); outline-offset: 3px; }
 #soirs .puce span { flex-direction: column; gap: .15rem; min-width: 3.4rem; min-height: 3.8rem; padding: 0 .6rem; border-radius: 1.1rem; }
 #soirs small { font-size: .9rem; opacity: .85; }
+.q-montant { display: flex; align-items: center; gap: .7rem; font-weight: 650; font-size: 1.2rem; }
+.q-montant input { width: 8rem; min-height: 3.2rem; padding: 0 1rem; border: 1.5px solid rgb(62 42 27 / .45); border-radius: 1rem; background: var(--blanc); color: var(--chocolat); font: 650 1.2rem/1.2 var(--sans); }
+.q-montant input[aria-invalid="true"] { border-color: #A2402A; }
 .case { display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; margin-top: .8rem; font-weight: 550; cursor: pointer; }
 .case input, .rayon input { flex: none; width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--lavande-encre); }
 .cuisines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem .5rem; }

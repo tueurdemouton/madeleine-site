@@ -332,7 +332,8 @@
    "source": "generated/001-francaise.json",
    "chapo": "La purée cuit pendant que la viande revient, puis le plat gratine au four : compter environ une heure.",
    "kcal": 561,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-11-29"
   },
   {
    "recipe_key": "omelette-aux-pommes-de-terre-025",
@@ -632,7 +633,8 @@
    "source": "generated/001-francaise.json",
    "chapo": "Une omelette épaisse et rustique, cuite doucement des deux côtés, où les pommes de terre sont d'abord bien dorées.",
    "kcal": 322,
-   "vegetarien": true
+   "vegetarien": true,
+   "publie": "2026-11-29"
   },
   {
    "recipe_key": "veloute-de-carottes-au-thym-041",
@@ -938,7 +940,8 @@
    "source": "generated/001-francaise.json",
    "chapo": "Des carottes revenues dans un peu d’huile, puis mijotées avec des pommes de terre et du thym avant d’être mixées.",
    "kcal": 189,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-11-29"
   },
   {
    "recipe_key": "pates-aux-tomates-sechees-et-roquette-015",
@@ -1217,7 +1220,8 @@
    "source": "generated/002-italienne.json",
    "chapo": "Des pâtes aux tomates séchées, à la roquette poivrée et au parmesan.",
    "kcal": 594,
-   "vegetarien": true
+   "vegetarien": true,
+   "publie": "2026-11-29"
   },
   {
    "recipe_key": "legumes-racines-rotis-a-la-suedoise-033",
@@ -1445,7 +1449,8 @@
    "source": "generated/016-suedoise.json",
    "chapo": "Carottes, panais, navets et betteraves rôtis au beurre et au thym, jusqu’à ce qu’ils soient tendres.",
    "kcal": 200,
-   "vegetarien": true
+   "vegetarien": true,
+   "publie": "2026-11-29"
   },
   {
    "recipe_key": "facile-italienne-gratin-de-pates-aux-haricots-blancs-et-mozzarella-067",
@@ -1672,7 +1677,8 @@
    "source": "generated/supplement-20261024-italienne-faciles.json",
    "chapo": "Des pâtes, des haricots blancs et des tomates à l’origan, gratinés sous la mozzarella.",
    "kcal": 600,
-   "vegetarien": true
+   "vegetarien": true,
+   "publie": "2026-11-29"
   },
   {
    "recipe_key": "facile-mediterraneenne-semoule-aux-pois-chiches-et-courgettes-citronnees-001",
@@ -1900,7 +1906,8 @@
    "source": "generated/supplement-20261024-mediterraneenne-faciles.json",
    "chapo": "Des courgettes poêlées au cumin et des pois chiches, mélangés à la semoule avec le jus d’un citron.",
    "kcal": 516,
-   "vegetarien": true
+   "vegetarien": true,
+   "publie": "2026-11-29"
   },
   {
    "recipe_key": "spaghetti-carbonara-004",
@@ -2134,7 +2141,8 @@
    "source": "002-italienne.json",
    "chapo": "Des spaghetti liés hors du feu avec œufs, pecorino et gras des lardons, sans crème.",
    "kcal": 623,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "poulet-a-la-moutarde-001",
@@ -2466,7 +2474,8 @@
    "source": "001-francaise.json",
    "chapo": "Le classique du mercredi soir : des aiguillettes de poulet saisies, une sauce moutarde montée à la crème hors du feu pour qu'elle reste lisse.",
    "kcal": 585,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "quiche-aux-poireaux-027",
@@ -2774,7 +2783,8 @@
    "source": "001-francaise.json",
    "chapo": "Une pâte brisée maison reposée au frais, une fondue de poireaux bien égouttée et un appareil aux œufs et à la crème.",
    "kcal": 633,
-   "vegetarien": true
+   "vegetarien": true,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "veloute-de-courge-aux-pommes-046",
@@ -3049,7 +3059,8 @@
    "source": "006-allemande.json",
    "chapo": "La courge et la pomme de terre mijotent avec deux pommes, puis tout est mixé avec une pincée de muscade.",
    "kcal": 197,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "coreenne-bibimbap-au-buf-001",
@@ -3444,7 +3455,8 @@
    "source": "086-coreenne.json",
    "chapo": "Bol de riz garni de légumes sautés séparément, de bœuf mariné au soja et d'un œuf au plat, servi avec une sauce à la pâte de piment que chacun mélange à son goût.",
    "kcal": 562,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "galettes-completes-au-jambon-046",
@@ -3744,7 +3756,8 @@
    "source": "001-francaise.json",
    "chapo": "Une pâte de sarrasin au lait et aux œufs pour huit galettes : quatre garnies de jambon, d’emmental et d’un œuf, et quatre nature, à partager entre quatre personnes.",
    "kcal": 664,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "saumon-fondant-aux-poireaux-021",
@@ -4059,7 +4072,8 @@
    "source": "001-francaise.json",
    "chapo": "Le saumon est saisi côté peau pour la rendre croustillante, puis terminé doucement sur une fondue de poireaux à la crème.",
    "kcal": 710,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "lasagnes-a-la-bolognaise-012",
@@ -4379,7 +4393,8 @@
    "source": "002-italienne.json",
    "chapo": "Des lasagnes en couches de sauce bolognaise, béchamel et parmesan, gratinées jusqu'à ce que les feuilles soient tendres.",
    "kcal": 841,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "indienne-dal-tadka-001",
@@ -4700,7 +4715,8 @@
    "source": "074-indienne.json",
    "chapo": "Des lentilles corail fondantes, cuites avec de la tomate, du gingembre, du cumin et du curcuma. À servir avec du riz.",
    "kcal": 357,
-   "vegetarien": true
+   "vegetarien": true,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "poulet-roti-au-citron-et-au-thym-007",
@@ -4997,7 +5013,8 @@
    "source": "001-francaise.json",
    "chapo": "Tout au four sur une seule plaque : les pommes de terre prennent de l'avance, le poulet les rejoint pour finir de dorer.",
    "kcal": 376,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "risotto-aux-champignons-017",
@@ -5296,7 +5313,8 @@
    "source": "002-italienne.json",
    "chapo": "Un risotto crémeux avec des champignons dorés et du parmesan.",
    "kcal": 473,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "gratin-d-endives-au-jambon-050",
@@ -5617,7 +5635,8 @@
    "source": "001-francaise.json",
    "chapo": "Des endives braisées puis soigneusement égouttées, roulées dans le jambon et gratinées sous une béchamel à l’emmental.",
    "kcal": 454,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "conchiglie-aux-courgettes-et-ricotta-014",
@@ -5896,7 +5915,8 @@
    "source": "002-italienne.json",
    "chapo": "Des conchiglie aux courgettes poêlées, liées à la ricotta et relevées de citron.",
    "kcal": 538,
-   "vegetarien": true
+   "vegetarien": true,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "poulet-basquaise-express-003",
@@ -6230,7 +6250,8 @@
    "source": "001-francaise.json",
    "chapo": "Des cubes de poulet et des poivrons mijotés dans une sauce tomate, avec du riz. Compter environ 45 minutes.",
    "kcal": 514,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "tartiflette-de-semaine-030",
@@ -6617,7 +6638,8 @@
    "source": "001-francaise.json",
    "chapo": "Des pommes de terre précuites, des lardons et des oignons réunis sous un reblochon qui fond et dore au four.",
    "kcal": 719,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "salade-grecque-traditionnelle-045",
@@ -6843,7 +6865,8 @@
    "source": "003-grecque.json",
    "chapo": "Tomates, concombres, olives noires et feta en gros morceaux : quinze minutes et aucune cuisson.",
    "kcal": 327,
-   "vegetarien": true
+   "vegetarien": true,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "boulettes-de-buf-a-la-tomate-016",
@@ -7173,7 +7196,8 @@
    "source": "001-francaise.json",
    "chapo": "Le pain humidifié garde les boulettes moelleuses ; elles terminent leur cuisson dans la sauce tomate et la parfument.",
    "kcal": 701,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "ratatouille-a-la-cocotte-032",
@@ -7539,7 +7563,8 @@
    "source": "001-francaise.json",
    "chapo": "Les légumes sont saisis séparément, puis mijotés ensemble jusqu’à ce que les aubergines soient tendres tout en gardant des morceaux distincts.",
    "kcal": 408,
-   "vegetarien": true
+   "vegetarien": true,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "cabillaud-a-la-tomate-et-aux-olives-019",
@@ -7853,7 +7878,8 @@
    "source": "001-francaise.json",
    "chapo": "La sauce est faite d'abord, le poisson ne fait que pocher dedans quelques minutes : c'est ce qui l'empêche de se dessécher.",
    "kcal": 486,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "gratin-dauphinois-rapide-029",
@@ -8143,7 +8169,8 @@
    "source": "001-francaise.json",
    "chapo": "Un vrai dauphinois : ni fromage ni oignon, seulement des pommes de terre, du lait et de la crème. La précuisson dans le liquide divise le temps de four par deux.",
    "kcal": 442,
-   "vegetarien": true
+   "vegetarien": true,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "blanquette-de-poulet-express-006",
@@ -8513,7 +8540,8 @@
    "source": "001-francaise.json",
    "chapo": "Une blanquette de semaine, respectueuse du principe : rien ne colore. Le poulet et les légumes pochent doucement avant d'être liés à la crème.",
    "kcal": 600,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "croque-monsieur-a-l-emmental-045",
@@ -8807,7 +8835,8 @@
    "source": "001-francaise.json",
    "chapo": "Des croques beurrés à l’extérieur, dorés à la poêle puis gratinés à l’emmental, accompagnés d’une salade verte.",
    "kcal": 500,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "moussaka-grecque-express-001",
@@ -9175,7 +9204,8 @@
    "source": "003-grecque.json",
    "chapo": "Des couches d'aubergine, de pommes de terre et de bœuf à la tomate sous une béchamel à la feta.",
    "kcal": 693,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "marocaine-chakchouka-familiale-aux-tomates-et-poivrons-025",
@@ -9432,7 +9462,8 @@
    "source": "056-marocaine.json",
    "chapo": "Des œufs cuits doucement dans une sauce épaisse de tomates et de poivrons, relevée de cumin et de paprika.",
    "kcal": 315,
-   "vegetarien": true
+   "vegetarien": true,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "buf-bourguignon-express-013",
@@ -9816,7 +9847,8 @@
    "source": "001-francaise.json",
    "chapo": "Des morceaux de bœuf braisés au vin rouge avec carottes et champignons dorés, servis avec des tagliatelles.",
    "kcal": 738,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "omelette-aux-champignons-et-ciboulette-024",
@@ -10114,7 +10146,8 @@
    "source": "001-francaise.json",
    "chapo": "Une omelette souple aux champignons dorés et à la ciboulette. Les champignons sont cuits avant d’être ajoutés aux œufs pour évaporer leur eau.",
    "kcal": 225,
-   "vegetarien": true
+   "vegetarien": true,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "paella-valencienne-au-poulet-et-au-lapin-001",
@@ -10423,7 +10456,8 @@
    "source": "004-espagnole.json",
    "chapo": "Le riz cuit sans être remué, avec du poulet, du lapin, des haricots verts et du paprika.",
    "kcal": 681,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "papillotes-de-cabillaud-aux-poireaux-020",
@@ -10716,7 +10750,8 @@
    "source": "001-francaise.json",
    "chapo": "Des poireaux précuits à la poêle et du cabillaud cuisent ensemble en papillote, avec du citron et de la crème.",
    "kcal": 274,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "lentilles-mijotees-aux-carottes-036",
@@ -11078,7 +11113,8 @@
    "source": "001-francaise.json",
    "chapo": "Un plat d'hiver complet à moins de deux euros la part, où les légumes suent d'abord pour parfumer le bouillon.",
    "kcal": 451,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "gnocchi-maison-sauce-tomate-041",
@@ -11376,7 +11412,8 @@
    "source": "002-italienne.json",
    "chapo": "Des gnocchi de pomme de terre façonnés à la main et servis avec une sauce tomate au basilic.",
    "kcal": 454,
-   "vegetarien": true
+   "vegetarien": true,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "courgettes-gratinees-a-la-mozzarella-037",
@@ -11670,7 +11707,8 @@
    "source": "002-italienne.json",
    "chapo": "Des courgettes tendres sous une sauce tomate et une couche de mozzarella gratinée.",
    "kcal": 327,
-   "vegetarien": true
+   "vegetarien": true,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "facile-francaise-soupe-de-lentilles-vertes-au-potiron-055",
@@ -11882,7 +11920,8 @@
    "source": "supplement-20261024-francaise-faciles.json",
    "chapo": "Lentilles vertes et potiron cuisent ensemble dans le même faitout, avec un peu de thym.",
    "kcal": 337,
-   "vegetarien": true
+   "vegetarien": true,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "saumon-roti-a-la-moutarde-022",
@@ -12169,7 +12208,8 @@
    "source": "001-francaise.json",
    "chapo": "Tout se passe au four sur une plaque : les pommes de terre prennent vingt minutes d'avance, le saumon les rejoint pour dix minutes seulement.",
    "kcal": 485,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "paella-aux-fruits-de-mer-002",
@@ -12508,7 +12548,8 @@
    "source": "004-espagnole.json",
    "chapo": "Crevettes, moules et calamars sur un riz rond cuit au bouillon et à la tomate.",
    "kcal": 549,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   },
   {
    "recipe_key": "risotto-a-la-courge-019",
@@ -12806,7 +12847,8 @@
    "source": "002-italienne.json",
    "chapo": "Un risotto à la courge fondante, lié au beurre et au parmesan.",
    "kcal": 470,
-   "vegetarien": false
+   "vegetarien": false,
+   "publie": "2026-12-26"
   }
  ]
 }

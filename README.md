@@ -9,7 +9,8 @@ https://madeleine-de-gout.com/telecharger.html.
 Le site autorise son indexation par les moteurs de recherche (choix du 2026-11-15,
 complété le 2026-11-18 par les premiers guides SEO). Aucune page ne
 déclare `noindex`, `nofollow` ni `noimageindex`, et le contrôle automatique
-vérifie leur absence. Les aperçus de partage WhatsApp restent déclarés par les
+vérifie leur absence. Seule exception : `404.html`, servie pour toute adresse
+inconnue. Les aperçus de partage WhatsApp restent déclarés par les
 balises Open Graph.
 
 Le logo affiché par Google est l'icône déclarée par `<link rel="icon">` sur la
@@ -51,7 +52,7 @@ la génération, aucune dépendance à charger chez les visiteurs).
 
 ## Comparatifs
 
-Chaque page répond aux sept mêmes questions, avec ses sources et sa date. `/comparatifs/methode/` explique la méthode
+Chaque page répond aux huit mêmes questions, avec ses sources et sa date. `/comparatifs/methode/` explique la méthode
 et le conflit d'intérêts. Les faits sont dans `scripts/comparisons.json`. Après une modification, mettre à jour
 `VERIFIE` dans `scripts/build_site.py` et `scripts/site/construire.py`, puis :
 

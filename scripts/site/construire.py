@@ -46,7 +46,41 @@ ETIQUETTES = {'familial': 'Familial', 'enfants': 'Apprécié des enfants', 'econ
               'sans-four': 'Sans four', 'peu-de-vaisselle': 'Peu de vaisselle', 'reconfortant': 'Réconfortant',
               'hiver': 'Hiver', 'ete': 'Été', 'automne': 'Automne', 'un-seul-plat': 'Un seul plat', 'rapide': 'Rapide',
               'tres-rapide': 'Très rapide', 'anti-gaspi': 'Anti-gaspi', 'a-preparer-la-veille': 'À préparer la veille'}
+# Cuisine et type de plat, écrits sur la fiche et repris dans les données structurées (build_site.py).
+CUISINES = {'francaise': 'Française', 'italienne': 'Italienne', 'mediterraneenne': 'Méditerranéenne', 'suedoise': 'Suédoise', 'allemande': 'Allemande',
+            'coreenne': 'Coréenne', 'indienne': 'Indienne', 'grecque': 'Grecque', 'marocaine': 'Marocaine', 'espagnole': 'Espagnole'}
 DIFFICULTE = {'easy': 'Facile', 'medium': 'Intermédiaire', 'hard': 'Difficile'}
+
+
+# Les recettes montrées à la fin des articles, choisies à la main. Chaque titre dit un lien vrai entre l'article et les plats.
+# Un article absent d'ici (publié par l'usine éditoriale) reçoit un choix automatique : voir recettes_liees().
+ETUDE = 'mycotoxines-produits-vegetaux'
+DINERS = 'Et pour le dîner de cette semaine'
+TROP_COURANTS = {'sel', 'eau', 'poivre noir', 'sucre', 'huile d\'olive', 'pain', 'bouillon'}
+RECETTES_LIEES = {
+    ETUDE: ('Des protéines végétales à cuisiner soi-même', ['dal-de-lentilles', 'semoule-pois-chiches-courgettes']),
+    'proteines-du-diner': ('Une protéine animale, une végétale', ['saumon-aux-poireaux', 'lentilles-aux-carottes']),
+    'batch-cooking-hiver': ('Deux plats qui se préparent d’avance', ['quiche-aux-poireaux', 'lentilles-aux-carottes']),
+    'amphores-etrusques-lattara-vin-remede-antiquite': ('Deux plats cuisinés au vin', ['boeuf-bourguignon', 'tartiflette']),
+    'bacterie-kimchi-piege-nanoplastiques-intestin': ('Un dîner coréen, un dîner indien', ['bibimbap-au-boeuf', 'dal-de-lentilles']),
+    'curcuma-soulage-il-arthrose-genou-revue-cochrane': ('Le curcuma et les épices, dans l’assiette', ['dal-de-lentilles', 'chakchouka']),
+    'films-comestibles-lipides-proteger-fruits-legumes': ('Des légumes à cuisiner avant qu’ils s’abîment', ['ratatouille', 'courgettes-gratinees-mozzarella']),
+    'le-sel-rend-il-les-aliments-plus-savoureux': ('Du goût avec le citron et les épices', ['semoule-pois-chiches-courgettes', 'poulet-roti-citron-thym']),
+    'pourquoi-ail-noircit-il-chaleur-humidite': ('Deux dîners avec de l’ail', ['gratin-dauphinois', 'chakchouka']),
+    'pourquoi-le-lait-tourne-meme-au-frais': ('Une bouteille de lait à finir ?', ['gratin-dauphinois', 'gratin-endives-jambon']),
+    'pourquoi-le-piment-brule-recepteur-capsaicine': ('Au piment, ou au paprika', ['bibimbap-au-boeuf', 'chakchouka']),
+    'pourquoi-treize-desserts-noel-provence': ('Des dîners aux accents du Sud', ['ratatouille', 'cabillaud-tomate-olives']),
+    'que-garantit-vraiment-sigle-aop-etiquette': ('Avec du reblochon ou de la feta, deux fromages AOP', ['tartiflette', 'salade-grecque']),
+}
+# L'inverse : les articles proposés sous une fiche, seulement quand le sujet donne envie de cuisiner ce plat.
+A_LIRE = {
+    'saumon-aux-poireaux': ['proteines-du-diner'], 'lentilles-aux-carottes': ['proteines-du-diner', 'batch-cooking-hiver'],
+    'quiche-aux-poireaux': ['batch-cooking-hiver'], 'veloute-carottes-thym': ['legumes-de-decembre'], 'legumes-racines-rotis': ['legumes-de-decembre'],
+    'boeuf-bourguignon': ['amphores-etrusques-lattara-vin-remede-antiquite'], 'dal-de-lentilles': ['curcuma-soulage-il-arthrose-genou-revue-cochrane'],
+    'bibimbap-au-boeuf': ['bacterie-kimchi-piege-nanoplastiques-intestin', 'pourquoi-le-piment-brule-recepteur-capsaicine'],
+    'chakchouka': ['pourquoi-le-piment-brule-recepteur-capsaicine'], 'gratin-dauphinois': ['pourquoi-ail-noircit-il-chaleur-humidite'],
+    'tartiflette': ['que-garantit-vraiment-sigle-aop-etiquette'], 'salade-grecque': ['que-garantit-vraiment-sigle-aop-etiquette'],
+}
 
 
 def duree(minutes: int) -> str:
@@ -87,7 +121,7 @@ NAV = [('application.html', 'L’application', 'application'), ('generateur.html
 RUBRIQUE = {'index.html': None, 'application.html': 'application', 'generateur.html': 'menus', 'espace.html': 'espace', 'recettes.html': 'recettes',
             'questions.html': 'application', 'comparatifs.html': 'comparatifs',
             'magazine.html': 'magazine', 'article.html': 'magazine', 'telecharger.html': None,
-            'a-propos.html': None, 'methode-editoriale.html': None, 'mentions-legales.html': None}
+            '404.html': None, 'a-propos.html': None, 'methode-editoriale.html': None, 'mentions-legales.html': None}
 
 
 def mascotte(etat: str, classe: str = '', joie: str = '', ident: str = '') -> str:
@@ -181,7 +215,7 @@ def page(r: dict) -> str:
         + (f'<span class="etape-info">{s["temperature_c"]} °C</span>' if s.get('temperature_c') else '')
         + (f'<span class="etape-info">{duree(s["timer_minutes"])}</span>' if s.get('timer_minutes') else '')
         + '</li>' for s in sorted(r['steps'], key=lambda s: s['order']))
-    etiquettes = ('<li>Végétarien</li>' if r['vegetarien'] else '') + ''.join(f'<li>{ETIQUETTES[x]}</li>' for x in r['tags'] if x in ETIQUETTES)
+    etiquettes = f'<li>Cuisine {CUISINES[r["cuisine_code"]].lower()}</li>' + ('<li>Végétarien</li>' if r['vegetarien'] else '') + ''.join(f'<li>{ETIQUETTES[x]}</li>' for x in r['tags'] if x in ETIQUETTES)
     grande = f', /images/plats/{r["image"]}-1200.webp 1200w' if (ICI.parent.parent / 'images' / 'plats' / f'{r["image"]}-1200.webp').exists() else ''
     st, bc = r.get('storage') or {}, r.get('batch_cooking') or {}
     conservation = []
@@ -196,6 +230,7 @@ def page(r: dict) -> str:
     # Quatre autres idées : d'abord la même cuisine, puis des temps proches, pour relier les fiches entre elles.
     proches = sorted((x for x in RECETTES if x is not r), key=lambda x: (x['cuisine_code'] != r['cuisine_code'], x['vegetarien'] != r['vegetarien'], abs(x['times']['total_minutes'] - t['total_minutes'])))
     autres = ''.join(carte(x, '') for x in proches[:4])
+    lire = ''.join(f'<li><a href="../magazine/{a["slug"]}.html">{a["titre"]}</a></li>' for a in ARTICLES_REDIGES if a['slug'] in A_LIRE.get(r['image'], []))
     return f'''<!doctype html>
 <html lang="fr">
 <head>
@@ -241,6 +276,8 @@ def page(r: dict) -> str:
       <section class="ingredients" aria-labelledby="ingredients-titre"><h2 id="ingredients-titre">Ingrédients <span>pour {r["servings"]} personnes</span></h2>{ingredients}</section>
       <section class="preparation" aria-labelledby="preparation-titre"><h2 id="preparation-titre">Préparation</h2><ol class="etapes-liste">{etapes}</ol>
         {"<section class='conservation' aria-labelledby='conservation-titre'><h2 id='conservation-titre'>Conservation</h2><ul role='list'>" + "".join(conservation) + "</ul></section>" if conservation else ""}
+        {"<section class='recette-lire' aria-labelledby='lire-titre'><h2 id='lire-titre'>À lire dans le magazine</h2><ul role='list'>" + lire + "</ul></section>" if lire else ""}
+        <p class="recette-date">Recette publiée le <time datetime="{r["publie"]}">{date_fr(r["publie"])}</time></p>
       </section>
     </div>
   </article>
@@ -262,19 +299,21 @@ CATEGORIES = {'box': 'Les box et paniers livrés', 'applications': 'Les applicat
 VERIFIE = '26 décembre 2026'  # jour où toutes les pages officielles ont été relues
 # Les mêmes questions pour tous les services, dans le même ordre : c'est ce qui rend les pages comparables.
 CRITERES = [('menu', 'Choisit les plats pour vous', 'Choisit les plats'), ('personnes', 'S’adapte à chaque personne', 'Chaque personne'),
+            ('budget', 'Respecte un budget pour la semaine', 'Budget'),
             ('liste', 'Écrit la liste de courses', 'Liste de courses'), ('livraison', 'Livre ou commande les courses', 'Livraison'),
             ('frigo', 'Utilise ce que vous avez déjà', 'Votre frigo'), ('recettes', 'Garde vos propres recettes', 'Vos recettes'),
             ('ordinateur', 'S’utilise aussi sur ordinateur', 'Ordinateur')]
 STATUTS = {'oui': 'Oui', 'partiel': 'En partie', 'non': 'Non', 'inutile': 'Pas besoin', 'inconnu': 'Non précisé'}
-MADELEINE = {'menu': ('oui', 'Un dîner par soir. Chaque plat se remplace d’un geste.'),
+MADELEINE = {'menu': ('oui', 'Un dîner par soir, et des déjeuners dans l’application. Chaque plat se remplace d’un geste.'),
              'personnes': ('oui', 'Allergies, régimes et goûts de chaque membre du foyer.'),
+             'budget': ('oui', 'Vous fixez un montant. Madeleine choisit des plats qui tiennent dedans, et prévient si c’est impossible.'),
              'liste': ('oui', 'Une seule liste, additionnée et rangée par rayon.'),
              'livraison': ('non', 'Vous achetez où vous voulez.'),
              'frigo': ('oui', 'Le frigo et le placard comptent, avec la formule Premium.'),
              'recettes': ('oui', 'Vos recettes s’importent dans l’application, avec la formule Premium.'),
              'ordinateur': ('partiel', 'Menus, recettes et courses sur le web. Le reste est dans l’application.')}
-PRIX_MADELEINE = 'Gratuite pour les menus et la liste de courses. Certaines fonctions, comme le frigo, sont Premium.'
-ETAPES_MADELEINE = ['Vous dites qui mange, et ce qu’il faut éviter.', 'Madeleine propose un dîner par soir. Vous changez ce qui ne plaît pas.',
+PRIX_MADELEINE = 'Gratuite pour les menus, le budget et la liste de courses. Certaines fonctions, comme le frigo, sont Premium.'
+ETAPES_MADELEINE = ['Vous dites qui mange, ce qu’il faut éviter et, si vous voulez, votre budget.', 'Madeleine propose un dîner par soir. Vous changez ce qui ne plaît pas.',
                     'Vous faites les courses avec la liste, dans le magasin de votre choix.']
 
 
@@ -289,7 +328,8 @@ def lien_comparatif(c: dict, r: str = '') -> str:
 def bloc_comparer(r: str = '') -> str:
     """Accueil et page de l'application : les services rangés par besoin, pas par nom."""
     par_slug = {c['slug']: c for c in COMPARATIFS}
-    besoins = [('Vous voulez être livré', ['hellofresh', 'quitoque', 'les-commis', 'recettes-et-cabas', 'jow']),
+    besoins = [('Vous voulez des menus tout faits', ['jow', 'plassiette', 'mealime']),
+               ('Vous voulez être livré', ['hellofresh', 'quitoque', 'les-commis', 'recettes-et-cabas']),
                ('Vous rangez vos recettes', ['marmiton', 'cookidoo', 'paprika', 'samsung-food', 'plan-to-eat']),
                ('Vous partagez une liste', ['bring', 'anylist'])]
     colonnes = ''.join(f'<div><h3>{titre}</h3><ul role="list">' + ''.join(
@@ -322,7 +362,7 @@ def gabarit(titre: str, bandeau: str, corps: str, css: str, r: str = '') -> str:
 
 
 def grand_tableau() -> str:
-    """Tous les services en lignes, les sept questions en colonnes : on compare d'un coup d'œil."""
+    """Tous les services en lignes, les questions communes en colonnes : on compare d'un coup d'œil."""
     entetes = ''.join(f'<th scope="col">{court}</th>' for _, _, court in CRITERES)
     lignes = ('<tr class="ligne-madeleine"><th scope="row">Madeleine de Goût</th>' + ''.join(f'<td data-colonne="{court}">{statut(MADELEINE[cle][0])}</td>' for cle, _, court in CRITERES) + '</tr>')
     for cat, nom_cat in CATEGORIES.items():
@@ -330,7 +370,7 @@ def grand_tableau() -> str:
         for c in (x for x in COMPARATIFS if x['category'] == cat):
             lignes += (f'<tr><th scope="row"><a href="{lien_comparatif(c)}">{escape(c["nom_colonne"].split(",")[0])}</a></th>'
                        + ''.join(f'<td data-colonne="{court}">{statut(c["tableau"][cle][0])}</td>' for cle, _, court in CRITERES) + '</tr>')
-    return ('<div class="grand-tableau"><table><caption class="visually-hidden">Madeleine de Goût et treize autres services, question par question</caption>'
+    return ('<div class="grand-tableau"><table><caption class="visually-hidden">Madeleine de Goût et les autres services, question par question</caption>'
             f'<thead><tr><th scope="col">Service</th>{entetes}</tr></thead><tbody>{lignes}</tbody></table></div>')
 
 
@@ -346,13 +386,14 @@ def page_comparatifs() -> str:
                      f'<ul role="list">{items}</ul></section>')
     return gabarit('Comparatifs', 'Comparatifs', f"""  <header class="page-tete page-tete-madeleine">
     <div><h1>Quelle solution pour vos repas de la semaine ?</h1>
-    <p>Box livrée, application de menus, liste partagée ou site de recettes : {len(COMPARATIFS)} services comparés à Madeleine, avec les mêmes sept questions.</p></div>
+    <p>Box livrée, application de menus, liste partagée ou site de recettes : {len(COMPARATIFS)} services comparés à Madeleine, avec les mêmes huit questions.</p></div>
     <!-- mascotte:thinking -->
   </header>
   <div class="comp-page">
     <section class="besoins" aria-labelledby="besoins-titre"><h2 id="besoins-titre">Qu’est-ce qui vous pèse le plus ?</h2>
       <ul role="list">
-        <li><b>Décider quoi manger</b><span>Prenez une application qui choisit les plats, comme Madeleine ou Jow.</span></li>
+        <li><b>Décider quoi manger</b><span>Prenez une application qui choisit les plats, comme Madeleine, Jow ou Plassiette.</span></li>
+        <li><b>Tenir un budget</b><span>Prenez une application qui part d’un montant pour la semaine, comme Madeleine, Jow ou Plassiette.</span></li>
         <li><b>Faire les courses</b><span>Prenez une box, ou une application reliée à un supermarché.</span></li>
         <li><b>Accorder tout le monde</b><span>Prenez une application qui connaît chaque personne du foyer.</span></li>
         <li><b>Retrouver vos recettes</b><span>Prenez un carnet de recettes comme Paprika ou Samsung Food.</span></li>
@@ -363,6 +404,23 @@ def page_comparatifs() -> str:
     {familles}
     <aside class="comp-methode" aria-labelledby="methode-titre"><h2 id="methode-titre">Qui compare ?</h2><p>Nous développons Madeleine de Goût, nous ne sommes donc pas neutres. Pour rester honnêtes, nous citons les pages officielles, nous ne donnons aucune note, et nous disons quand l’autre service convient mieux.</p><a class="lien" href="/comparatifs/methode/">Lire notre méthode</a></aside>
   </div>""", ['comparatif.css'])
+
+
+def titre_comparatif(c: dict) -> str:
+    return c.get('titre', f'{c["name"]} ou Madeleine de Goût ?')
+
+
+def bloc_alternatives(c: dict) -> str:
+    """« Alternative à … » : la réponse par besoin, avec tous les services, pas seulement Madeleine."""
+    if 'alternatives' not in c:
+        return ''
+    par_slug = {x['slug']: x for x in COMPARATIFS}
+    lien = lambda s: ('<a class="lien" href="/generateur-de-menus/">Composer une semaine</a>' if s == 'madeleine'
+                      else f'<a class="lien" href="{lien_comparatif(par_slug[s], "../")}">{escape(par_slug[s]["name"])} ou Madeleine</a>')
+    items = ''.join(f'<li><h3>{escape(besoin)}</h3><p><b>{escape(noms)}.</b> {escape(texte)}</p><p class="alternatives-liens">{"".join(lien(s) for s in slugs)}</p></li>'
+                    for besoin, noms, slugs, texte in c['alternatives'])
+    return (f'    <section id="alternatives" class="alternatives" aria-labelledby="alternatives-titre"><h2 id="alternatives-titre">Les alternatives à {escape(c["name"])}, selon votre besoin</h2>'
+            f'<ul role="list">{items}</ul></section>\n')
 
 
 def page_comparatif(c: dict) -> str:
@@ -386,7 +444,7 @@ def page_comparatif(c: dict) -> str:
     return gabarit(f'Madeleine ou {c["name"]}', 'Comparatif', f"""  <article class="comparatif">
     <header class="page-tete comp-tete">
       <nav class="ariane" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a><a href="../comparatifs.html">Comparatifs</a></nav>
-      <h1>{nom_c} ou Madeleine de Goût ?</h1>
+      <h1>{escape(titre_comparatif(c))}</h1>
       <p id="reponse" class="comp-verdict">{escape(c['verdict'])}</p>
     </header>
     <section id="choisir" class="duel" aria-labelledby="choisir-titre">
@@ -399,7 +457,7 @@ def page_comparatif(c: dict) -> str:
       <table><caption class="visually-hidden">Madeleine de Goût et {nom_c}, question par question</caption><thead><tr><th scope="col">Est-ce que ça…</th><th scope="col">Madeleine de Goût</th><th scope="col">{colonne}</th></tr></thead><tbody>{lignes}</tbody></table>
       <p class="comp-note">« Non précisé » : la page officielle ne le dit pas, la fonction existe peut-être. Vérifié le {VERIFIE}. Madeleine est encore en bêta.</p>
     </section>
-    <section id="cas-pratique" class="semaine-type" aria-labelledby="cas-titre"><h2 id="cas-titre">Une semaine avec chacun</h2>
+{bloc_alternatives(c)}    <section id="cas-pratique" class="semaine-type" aria-labelledby="cas-titre"><h2 id="cas-titre">Une semaine avec chacun</h2>
       <div><div class="semaine-madeleine"><h3>Avec Madeleine</h3>{etapes(ETAPES_MADELEINE)}</div><div><h3>Avec {"Meals Hub" if c['slug'] == 'mealime' else nom_c}</h3>{etapes(c['etapes'])}</div></div></section>
     <section id="questions" class="questions comp-questions" aria-labelledby="faq-titre"><h2 id="faq-titre">Vos questions</h2>{faq}</section>
     <section id="sources" class="comp-sources" aria-labelledby="sources-titre"><h2 id="sources-titre">Sources</h2><ol>{sources}</ol><p>Nous développons Madeleine de Goût, nous ne sommes donc pas neutres : voici <a href="/comparatifs/methode/">notre méthode</a>. Une erreur ? <a href="mailto:paul@madeleine-de-gout.com">Signalez-la</a>, nous corrigeons.</p></section>
@@ -490,6 +548,23 @@ def bloc_article(b, r: str) -> str:
     raise ValueError(genre)
 
 
+def recettes_liees(slug: str, sujet: str, r: str) -> str:
+    """Deux recettes à la fin de chaque article : choisies à la main (RECETTES_LIEES), sinon celles qui contiennent un
+    ingrédient nommé dans le titre, sinon deux recettes du catalogue, toujours les mêmes pour un article donné."""
+    titre, choix = RECETTES_LIEES.get(slug, ('', []))
+    if not choix:
+        mots = set(re.findall(r'\w+', sujet.lower()))
+        for ingredient in sorted({i['name_fr_snapshot'].lower() for x in RECETTES for i in x['ingredients']} - TROP_COURANTS):
+            avec = [x['image'] for x in RECETTES if any(i['name_fr_snapshot'].lower() == ingredient for i in x['ingredients'])]
+            if {ingredient, ingredient + 's'} & mots and len(avec) >= 2:
+                titre, choix = f'{ingredient[0].upper()}{ingredient[1:]} : deux idées de dîner', avec[:2]
+                break
+        else:
+            debut = sum(slug.encode()) % len(RECETTES)
+            titre, choix = DINERS, [RECETTES[(debut + n) % len(RECETTES)]['image'] for n in (0, len(RECETTES) // 2)]
+    return bloc_article(('recettes', titre, choix), r)
+
+
 def page_article_redige(a: dict) -> str:
     r = '../'
     nom_rub, page_rub = NOM_RUBRIQUE[a['rubrique']], PAGE_RUBRIQUE[a['rubrique']]
@@ -507,6 +582,8 @@ def page_article_redige(a: dict) -> str:
                     key=lambda x: (x['rubrique'] != a['rubrique'], -int(x.get('date_iso', '2026-11-29').replace('-', ''))))[:3]
     associes = ''.join(carte_article(x, r) for x in autres)
     titre_promo, texte_promo = a['promo']
+    deja = any(b[0] == 'recettes' for _, _, blocs in a['sections'] for b in blocs)
+    liees = '' if deja else recettes_liees(a['slug'], a['titre'], r)
     corps = f"""<!-- manchette -->{manchette_compacte(a['rubrique'], r)}<!-- /manchette -->
   <article class="article">
     <header class="article-tete">
@@ -522,6 +599,7 @@ def page_article_redige(a: dict) -> str:
       <div class="article-corps">
         <section class="en-bref" aria-labelledby="bref-titre"><h2 id="bref-titre">L’essentiel</h2><ul>{essentiel}</ul></section>
         {sections}
+        {liees}
         <aside class="promo" aria-labelledby="promo-titre"><!-- mascotte:happy --><div><h2 id="promo-titre">{titre_promo}</h2><p>{texte_promo}</p><a class="lien" href="{r}generateur.html">Composer mes menus de la semaine</a></div></aside>
         <section id="questions" class="questions" aria-labelledby="questions-titre"><h2 id="questions-titre">Vos questions</h2>{questions}</section>
         <section id="sources" class="sources" aria-labelledby="sources-titre"><h2 id="sources-titre">Sources</h2><ol>{sources}</ol>
@@ -732,6 +810,7 @@ for nom_page, rubrique in RUBRIQUE.items():
     elif nom_page == 'recettes.html':
         html = html.replace('<!-- recettes -->', familles_recettes())
     if nom_page == 'article.html':
+        html = html.replace('<!-- recettes-liees -->', recettes_liees(ETUDE, '', ''))
         html = re.sub(r'<!-- manchette -->.*?<!-- /manchette -->', lambda m: f'<!-- manchette -->{manchette_compacte("science")}<!-- /manchette -->', html, flags=re.S)
     vitrine = '<div class="mag-grille">' + ''.join(carte_article(x) for x in ARTICLES[:3]) + '</div>'
     html = re.sub(r'<!-- vitrine:debut -->.*?<!-- vitrine:fin -->', lambda m: f'<!-- vitrine:debut -->{vitrine}<!-- vitrine:fin -->', html, flags=re.S)

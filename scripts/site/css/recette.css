@@ -43,3 +43,6 @@ body:has(.recette) .tete { background: var(--scene); }
 .conservation b { display: block; font: 700 1.02rem/1.3 var(--sans); }
 .conservation li { color: var(--brun-texte); }
 .autres-recettes h2 { margin-bottom: 1.6rem; }
+.recette-lire { margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--chocolat); }
+.recette-lire a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.recette-date { margin-top: 2rem; font-size: .95rem; color: var(--brun-texte); }

@@ -7,6 +7,7 @@
   if (!M || !formulaire || !resultat) return;
   const madeleine = document.querySelector('#generateur-mascotte'), bouton = formulaire.querySelector('[type="submit"]');
   const compteur = formulaire.querySelector('#personnes'), erreur = formulaire.querySelector('.formulaire-erreur');
+  const montant = formulaire.querySelector('[name="budget"]');
   let demande = null, tableau = null, occupe = false;
 
   // Les sept prochains soirs, à partir de demain
@@ -27,7 +28,7 @@
   regler(depuis ? Number(depuis[1]) : 4);
 
   const coches = (nom) => [...formulaire.querySelectorAll(`input[name="${nom}"]:checked`)].map((x) => x.value);
-  const reponses = () => ({ personnes: Number(compteur.dataset.n), soirs: coches('soir'), minutes: Number(coches('minutes')[0] || 45), regimes: coches('regime'),
+  const reponses = () => ({ personnes: Number(compteur.dataset.n), soirs: coches('soir'), minutes: Number(coches('minutes')[0] || 45), budget: Number(montant.value) || null, regimes: coches('regime'),
     allergies: coches('allergie'), cuisines: coches('cuisine'), four: formulaire.querySelector('[name="four"]').checked });
 
   async function corps(a) {
@@ -43,6 +44,9 @@
     const a = reponses();
     erreur.hidden = true;
     if (!a.soirs.length) { erreur.textContent = 'Choisissez au moins un soir.'; erreur.hidden = false; return; }
+    const refuse = !montant.validity.valid;
+    montant.removeAttribute('aria-invalid');
+    if (refuse) { montant.setAttribute('aria-invalid', 'true'); erreur.textContent = 'Indiquez un budget entre 5 et 1 000 €, sans centimes, ou laissez vide.'; erreur.hidden = false; montant.focus(); return; }
     occupe = true; bouton.disabled = true; bouton.textContent = 'Madeleine cuisine…';
     window.Mascotte.etat(madeleine, 'cooking');
     resultat.hidden = false;
@@ -77,15 +81,16 @@
   }
 
   function montrer(premiere, touche) {
-    const a = demande.reponses, n = soirs().length, prix = M.budget(soirs());
+    const a = demande.reponses, n = soirs().length, prix = M.budget(soirs()), sansPrix = soirs().filter((s) => !s.meal.estimated_cost_eur).length;
     M.gardee.ecrire({ reponses: a, debut: jours[0], repas: montres(), plats: soirs().map((s) => s.meal.title_fr) });
     const liste = M.semaine(soirs(), { remplacer, ouvrir: (s) => M.fiche(s.meal.recipe_id, { portions: s.servings }) });
     if (premiere) liste.classList.add('semaine-arrive');
     vider(resultat,
       h('div.resultat-tete', null,
         h('h2', { tabindex: '-1' }, n > 1 ? `Vos ${n} dîners sont prêts` : 'Votre dîner est prêt'),
-        h('p', null, [`Pour ${a.personnes} ${a.personnes > 1 ? 'personnes' : 'personne'}`, prix ? `, ${prix} de courses` : '', '. Touchez un plat pour voir sa recette.'].join(''))),
+        h('p', null, [`Pour ${a.personnes} ${a.personnes > 1 ? 'personnes' : 'personne'}`, prix ? `, ${prix} de courses` : '', a.budget ? `, avec un budget de ${a.budget} €` : '', '. Touchez un plat pour voir sa recette.'].join(''))),
       ...(tableau.warnings || []).map((t) => h('p.avertissement', null, t)),
+      a.budget && sansPrix ? h('p.avertissement', null, `${sansPrix > 1 ? `${sansPrix} plats n’ont` : 'Un plat n’a'} pas de prix connu : à ajouter à votre budget.`) : null,
       liste,
       h('div.resultat-suite', null,
         h('div', null, h('h3', null, 'Gardez cette semaine'),

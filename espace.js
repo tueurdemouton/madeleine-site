@@ -152,7 +152,7 @@
       const c = await M.corpsDesReponses(a);
       let id = inacheve ? etat.foyer.household_id : null, moi = inacheve ? etat.foyer.member_id : null;
       if (!id) {
-        const foyer = await M.compte('POST', '/households', { owner_display_name: etat.moi.display_name || etat.prenom || 'Moi', default_servings: a.personnes, max_cook_time_minutes: a.minutes });
+        const foyer = await M.compte('POST', '/households', { owner_display_name: etat.moi.display_name || etat.prenom || 'Moi', default_servings: a.personnes, max_cook_time_minutes: a.minutes, budget_per_week_eur: a.budget || null });
         id = foyer.id; moi = foyer.members[0].id;
         M.gardee.ecrire({ ...g, foyerNeuf: id });
       }

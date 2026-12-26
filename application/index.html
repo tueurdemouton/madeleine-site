@@ -2,17 +2,17 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-n9bv7vVIi3q+RTUvXCJByPAUMSsD0TEH2bRC0Xmi8XE='; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-fXiTn1cAcM1z3aoqdNzhQRIlqImNdMyJgPkNvhufUBc='; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#D9CCF7">
   <title>L’application Madeleine de Goût : menus, courses et frigo</title>
-  <meta name="description" content="Les menus de la semaine selon les goûts et les allergies de chacun, la liste de courses par rayon, le frigo. Ce qui est gratuit et ce qui est Premium.">
+  <meta name="description" content="Les menus de la semaine selon les goûts, les allergies et le budget du foyer, la liste de courses par rayon, le frigo. Ce qui est gratuit ou Premium.">
   <link rel="canonical" href="https://madeleine-de-gout.com/application/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="L’application Madeleine de Goût : menus, courses et frigo">
-  <meta property="og:description" content="Les menus de la semaine selon les goûts et les allergies de chacun, la liste de courses par rayon, le frigo. Ce qui est gratuit et ce qui est Premium.">
+  <meta property="og:description" content="Les menus de la semaine selon les goûts, les allergies et le budget du foyer, la liste de courses par rayon, le frigo. Ce qui est gratuit ou Premium.">
   <meta property="og:url" content="https://madeleine-de-gout.com/application/">
   <meta property="og:site_name" content="Madeleine de Goût">
   <meta property="og:image" content="https://madeleine-de-gout.com/images/partage.png">
@@ -26,7 +26,7 @@
   <link rel="preload" href="/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css?v=20261226">
   <script src="/mascotte.js?v=20261226" defer></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://madeleine-de-gout.com/#application","name":"Madeleine de Goût","operatingSystem":"Android, iOS","applicationCategory":"LifestyleApplication","url":"https://madeleine-de-gout.com/telecharger.html","publisher":{"@id":"https://madeleine-de-gout.com/#organisation"},"inLanguage":"fr-FR","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"featureList":"Menus de la semaine, liste de courses par rayon, allergies et régimes par personne, recettes"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://madeleine-de-gout.com/"},{"@type":"ListItem","position":2,"name":"L’application","item":"https://madeleine-de-gout.com/application/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://madeleine-de-gout.com/#application","name":"Madeleine de Goût","operatingSystem":"Android, iOS","applicationCategory":"LifestyleApplication","url":"https://madeleine-de-gout.com/telecharger.html","publisher":{"@id":"https://madeleine-de-gout.com/#organisation"},"inLanguage":"fr-FR","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"featureList":"Menus de la semaine, budget de la semaine, liste de courses par rayon, allergies et régimes par personne, recettes"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://madeleine-de-gout.com/"},{"@type":"ListItem","position":2,"name":"L’application","item":"https://madeleine-de-gout.com/application/"}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -46,7 +46,7 @@
   <section class="etapes" aria-labelledby="comment-titre">
     <h2 id="comment-titre">Comment ça marche</h2>
     <ol>
-      <li><h3>Présentez votre foyer</h3><p>Qui mange à la maison, les goûts, les allergies, les régimes, le temps pour cuisiner et vos ustensiles.</p></li>
+      <li><h3>Présentez votre foyer</h3><p>Qui mange à la maison, les goûts, les allergies, les régimes, le budget, le temps pour cuisiner et vos ustensiles.</p></li>
       <li><h3>Recevez votre semaine</h3><p>Madeleine propose un dîner par soir, avec le temps de préparation et un accompagnement quand il en faut un.</p></li>
       <li><h3>Faites les courses</h3><p>La liste se remplit toute seule. Cochez ce que vous avez déjà : le reste vous attend, rayon par rayon.</p></li>
     </ol>
@@ -58,13 +58,20 @@
       <p>Une envie différente, une soirée qui se libère ? Remplacez un plat ou déplacez-le à un autre jour. La liste de courses suit le changement.</p></div>
   </section>
 
-  <section class="fonction fonction-inverse" aria-labelledby="f3">
+  <section class="fonction fonction-inverse" aria-labelledby="f-budget">
+    <div><h2 id="f-budget">La semaine tient dans votre budget</h2>
+      <p>Fixez un montant pour la semaine, ou n’en fixez pas. Madeleine choisit des plats qui rentrent dans ce qu’il reste, soir après soir. S’il n’y en a plus d’assez économiques, elle vous prévient.</p>
+      <p>Les prix sont des estimations, d’après les données ouvertes d’Open Prices. Un plat dont le prix est inconnu n’est pas compté.</p></div>
+    <span class="madeleine"><canvas data-mascotte="thinking" width="257" height="280" aria-hidden="true"></canvas><noscript><img src="/images/madeleine/thinking.webp" width="514" height="560" alt=""></noscript></span>
+  </section>
+
+  <section class="fonction" aria-labelledby="f3">
     <figure class="iphone"><img src="/images/application/iphone/liste-courses-720.webp" srcset="/images/application/iphone/liste-courses-360.webp 360w, /images/application/iphone/liste-courses-720.webp 720w" sizes="(min-width: 64rem) 18rem, 60vw" width="720" height="1565" alt="La liste de courses rangée par rayon, avec le bouton « J’ai déjà »" loading="lazy"></figure>
     <div><h2 id="f3">Une seule liste, rangée par rayon</h2>
       <p>Les ingrédients de tous les dîners sont additionnés et classés comme dans le magasin. « J’ai déjà » retire ce qui est dans vos placards, et le mode magasin vous accompagne dans les rayons.</p></div>
   </section>
 
-  <section class="fonction" aria-labelledby="f4">
+  <section class="fonction fonction-inverse" aria-labelledby="f4">
     <figure class="iphone"><img src="/images/application/iphone/recettes-720.webp" srcset="/images/application/iphone/recettes-360.webp 360w, /images/application/iphone/recettes-720.webp 720w" sizes="(min-width: 64rem) 18rem, 60vw" width="720" height="1565" alt="Recettes : des idées avec ce que vous avez déjà" loading="lazy"></figure>
     <div><h2 id="f4">Le frigo compte aussi</h2>
       <p>Madeleine garde la trace de ce que vous avez et propose les plats qui l’utilisent. Photographiez le frigo ou le ticket de caisse : elle reconnaît les produits, vous vérifiez. Cette fonction est Premium.</p></div>
@@ -73,14 +80,14 @@
   <section class="offres" aria-labelledby="offres-titre">
     <h2 id="offres-titre">Ce qui est gratuit, ce qui est Premium</h2>
     <div>
-      <div><h3>Gratuit</h3><ul><li>Les menus de la semaine, avec le remplacement des plats</li><li>La liste de courses par rayon</li><li>Un profil par personne : goûts, régimes et allergies</li><li>Les recettes du catalogue</li><li>L’agenda et les rappels</li></ul></div>
+      <div><h3>Gratuit</h3><ul><li>Les menus de la semaine, avec le remplacement des plats</li><li>Le budget de la semaine</li><li>La liste de courses par rayon</li><li>Un profil par personne : goûts, régimes et allergies</li><li>Les recettes du catalogue</li><li>L’agenda et les rappels</li></ul></div>
       <div><h3>Premium</h3><ul><li>Le frigo, le placard et les restes</li><li>La lecture d’une photo du frigo ou d’un ticket</li><li>Vos propres recettes et l’import depuis un site</li><li>Le plan de préparation de la semaine</li><li>La nutrition détaillée et les statistiques</li><li>Le scan des codes-barres</li></ul></div>
     </div>
   </section>
 
   <section class="web" aria-labelledby="web-titre"><div><h2 id="web-titre">Aussi sur ordinateur</h2><p>Votre semaine, les recettes et la liste de courses s’ouvrent dans le navigateur, avec le même compte que dans l’application.</p><div class="boutons"><a class="bouton" href="/mon-espace/">Ouvrir mon espace</a><a class="bouton bouton-contour" href="/generateur-de-menus/">Essayer sans compte</a></div></div></section>
 
-  <section class="comparer" aria-labelledby="comparer-titre"><div class="comparer-tete"><h2 id="comparer-titre">Madeleine n’est pas faite pour tout le monde</h2><p>Une box livrée ou un carnet de recettes vous conviendra peut-être mieux. Nous avons comparé 13 services, et nous disons quand les choisir.</p><a class="lien" href="/comparatifs/">Voir le grand tableau</a></div><div class="comparer-besoins"><div><h3>Vous voulez être livré</h3><ul role="list"><li><a href="/comparatifs/madeleine-vs-hellofresh/">HelloFresh ou Madeleine</a></li><li><a href="/comparatifs/madeleine-vs-quitoque/">Quitoque ou Madeleine</a></li><li><a href="/comparatifs/madeleine-vs-les-commis/">Les Commis ou Madeleine</a></li><li><a href="/comparatifs/madeleine-vs-recettes-et-cabas/">Recettes &amp; Cabas ou Madeleine</a></li><li><a href="/comparatifs/madeleine-vs-jow/">Jow ou Madeleine</a></li></ul></div><div><h3>Vous rangez vos recettes</h3><ul role="list"><li><a href="/comparatifs/madeleine-vs-marmiton/">Marmiton ou Madeleine</a></li><li><a href="/comparatifs/madeleine-vs-cookidoo/">Cookidoo ou Madeleine</a></li><li><a href="/comparatifs/madeleine-vs-paprika/">Paprika ou Madeleine</a></li><li><a href="/comparatifs/madeleine-vs-samsung-food/">Samsung Food ou Madeleine</a></li><li><a href="/comparatifs/madeleine-vs-plan-to-eat/">Plan to Eat ou Madeleine</a></li></ul></div><div><h3>Vous partagez une liste</h3><ul role="list"><li><a href="/comparatifs/madeleine-vs-bring/">Bring! ou Madeleine</a></li><li><a href="/comparatifs/madeleine-vs-anylist/">AnyList ou Madeleine</a></li></ul></div></div></section>
+  <section class="comparer" aria-labelledby="comparer-titre"><div class="comparer-tete"><h2 id="comparer-titre">Madeleine n’est pas faite pour tout le monde</h2><p>Une box livrée ou un carnet de recettes vous conviendra peut-être mieux. Nous avons comparé 14 services, et nous disons quand les choisir.</p><a class="lien" href="/comparatifs/">Voir le grand tableau</a></div><div class="comparer-besoins"><div><h3>Vous voulez des menus tout faits</h3><ul role="list"><li><a href="/comparatifs/madeleine-vs-jow/">Jow ou Madeleine</a></li><li><a href="/comparatifs/madeleine-vs-plassiette/">Plassiette ou Madeleine</a></li><li><a href="/comparatifs/madeleine-vs-mealime/">Mealime ou Madeleine</a></li></ul></div><div><h3>Vous voulez être livré</h3><ul role="list"><li><a href="/comparatifs/madeleine-vs-hellofresh/">HelloFresh ou Madeleine</a></li><li><a href="/comparatifs/madeleine-vs-quitoque/">Quitoque ou Madeleine</a></li><li><a href="/comparatifs/madeleine-vs-les-commis/">Les Commis ou Madeleine</a></li><li><a href="/comparatifs/madeleine-vs-recettes-et-cabas/">Recettes &amp; Cabas ou Madeleine</a></li></ul></div><div><h3>Vous rangez vos recettes</h3><ul role="list"><li><a href="/comparatifs/madeleine-vs-marmiton/">Marmiton ou Madeleine</a></li><li><a href="/comparatifs/madeleine-vs-cookidoo/">Cookidoo ou Madeleine</a></li><li><a href="/comparatifs/madeleine-vs-paprika/">Paprika ou Madeleine</a></li><li><a href="/comparatifs/madeleine-vs-samsung-food/">Samsung Food ou Madeleine</a></li><li><a href="/comparatifs/madeleine-vs-plan-to-eat/">Plan to Eat ou Madeleine</a></li></ul></div><div><h3>Vous partagez une liste</h3><ul role="list"><li><a href="/comparatifs/madeleine-vs-bring/">Bring! ou Madeleine</a></li><li><a href="/comparatifs/madeleine-vs-anylist/">AnyList ou Madeleine</a></li></ul></div></div></section>
 
   <p class="aide">Une question sur l’application ? <a href="/application/questions/">Toutes les réponses</a></p>
 

@@ -18,7 +18,7 @@ PHOTOS = 'https://nbg1.your-objectstorage.com'
 PAGES_WEB = {'generateur-de-menus/index.html': 'generateur.js', 'mon-espace/index.html': 'espace.js'}
 # Sources officielles relues pour les comparatifs, pas de domaine générique.
 REMOTE_LINKS = {
-    'apps.apple.com', 'testflight.apple.com', 'www.cnil.fr', 'jow.com',
+    'apps.apple.com', 'testflight.apple.com', 'www.cnil.fr', 'jow.com', 'jow.fr', 'plassiette.com',
     'www.carrefour.fr', 'www.hellofresh.fr', 'www.quitoque.fr', 'lescommis.com',
     'www.recettesetcabas.com', 'samsungfood.com', 'www.paprikaapp.com',
     'www.plantoeat.com', 'www.anylist.com',
@@ -39,6 +39,7 @@ SOURCES_DE_REFERENCE = (
     'britishmuseum.org', 'cnrtl.fr', 'wikipedia.org',
 )
 ORIGIN = 'https://madeleine-de-gout.com'
+PAGE_INTROUVABLE = '404.html'
 
 
 def local_target(path, url_path):
@@ -82,6 +83,7 @@ class Page(HTMLParser):
         self.table_headers = 0
         self.og = {}
         self.animated = False
+        self.recipe_links = set()
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -114,6 +116,8 @@ class Page(HTMLParser):
         if tag == 'link' and a.get('rel') == 'canonical':
             check(self.canonical is None, where, 'URL canonique dupliquée')
             self.canonical = a.get('href')
+        if tag == 'a' and re.fullmatch(r'/recettes/[a-z0-9-]+/', a.get('href', '')):
+            self.recipe_links.add(a['href'])
         if tag == 'canvas' and 'data-mascotte' in a:
             self.animated = True
         # Le questionnaire du générateur est un formulaire, mais il ne s'envoie jamais (form-action 'none') : son script le lit.
@@ -199,9 +203,13 @@ class Page(HTMLParser):
         check(bool(self.description), self.path.name, 'description absente')
         relative = self.path.relative_to(ROOT).as_posix()
         expected_url = ORIGIN + '/' + (relative[:-10] if relative.endswith('index.html') else relative)
-        check(self.canonical == expected_url, relative, 'URL canonique absente ou incohérente')
-        check(not ({'noindex', 'none', 'nofollow', 'noimageindex'} & self.robots), self.path.name,
-              'consigne de non-référencement : le site doit être référencé')
+        if relative == PAGE_INTROUVABLE:
+            # Servie pour toute adresse inconnue : c'est la seule page à ne pas référencer.
+            check(self.canonical is None and self.robots == {'noindex'}, relative, 'la page introuvable doit être en noindex, sans URL canonique')
+        else:
+            check(self.canonical == expected_url, relative, 'URL canonique absente ou incohérente')
+            check(not ({'noindex', 'none', 'nofollow', 'noimageindex'} & self.robots), self.path.name,
+                  'consigne de non-référencement : le site doit être référencé')
         check(self.remote_referrers, self.path.name, 'protection du référent absente')
         check(self.policy is not None, self.path.name, 'CSP absente')
         web = relative in PAGES_WEB
@@ -243,6 +251,14 @@ class Page(HTMLParser):
                         check(entity.get('mainEntityOfPage') == self.canonical, relative, 'article structuré sans URL cohérente')
                         for field in ['headline', 'datePublished', 'dateModified', 'author', 'publisher']:
                             check(bool(entity.get(field)), relative, f'article structuré sans {field}')
+                        if relative.startswith('magazine/'):
+                            check(len(self.recipe_links) >= 2, relative, 'article du magazine sans lien vers des recettes')
+                    if entity.get('@type') == 'Recipe':
+                        for field in ['image', 'author', 'datePublished', 'dateModified', 'recipeCuisine', 'recipeCategory', 'keywords']:
+                            check(bool(entity.get(field)), relative, f'recette structurée sans {field}')
+                        # Rien dans les données qui ne soit écrit dans la page.
+                        for mot in [entity.get('recipeCuisine', ''), *entity.get('keywords', '').split(', ')]:
+                            check(mot.lower() in visible.lower(), relative, f'recette structurée : « {mot} » absent du texte')
                     main_entity = entity.get('mainEntity', {})
                     if entity.get('@type') == 'ItemList' or (isinstance(main_entity, dict) and main_entity.get('@type') == 'ItemList'):
                         listing = entity if entity.get('@type') == 'ItemList' else main_entity
@@ -259,7 +275,7 @@ class Page(HTMLParser):
             check(len(self.jsonld) == 1, relative, 'données structurées du comparatif absentes')
             for required in ['reponse', 'tableau', 'choisir', 'cas-pratique', 'questions', 'sources']:
                 check(required in self.ids, relative, f'section du comparatif absente : {required}')
-        check(self.og.get('og:url') == self.canonical, relative, 'URL de partage incohérente')
+        check(relative == PAGE_INTROUVABLE or self.og.get('og:url') == self.canonical, relative, 'URL de partage incohérente')
         check(bool(self.og.get('og:title')) and bool(self.og.get('og:description')), relative, 'aperçu de partage incomplet')
         for where, target, fragment in self.fragments:
             if re.fullmatch(r'personnes=\d', fragment) and target.relative_to(ROOT).as_posix() == 'generateur-de-menus/index.html':
@@ -307,6 +323,7 @@ for path in ROOT.glob('*.js'):
     code = path.read_text(encoding='utf-8')
     check(not re.search(r'innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(|new Function', re.sub(r'/\*.*?\*/|//[^\n]*', '', code, flags=re.S)), path.name, 'écriture de HTML ou de code depuis un script')
     check(set(re.findall(r'https?://[a-z0-9.-]+', code)) <= {API, ORIGIN, PHOTOS}, path.name, 'adresse externe dans un script')
+check((ROOT / PAGE_INTROUVABLE).is_file(), PAGE_INTROUVABLE, 'page introuvable absente')
 check((ROOT / '.nojekyll').exists(), '.nojekyll', 'publication statique non déclarée')
 check((ROOT / 'CNAME').read_text().strip() == 'madeleine-de-gout.com', 'CNAME', 'domaine modifié')
 check((ROOT / 'fonts/OFL-DM.txt').exists(), 'police', 'licence absente')

@@ -1,4 +1,4 @@
-/* Comparatifs : une réponse, deux camps, un tableau aux mêmes sept questions sur toutes les pages. */
+/* Comparatifs : une réponse, deux camps, un tableau aux mêmes huit questions sur toutes les pages. */
 .comp-page { max-width: var(--page); margin: 0 auto; padding: 0 var(--goutiere); }
 .comp-page > section, .comparatif > section { margin-top: clamp(3.5rem, 7vw, 6rem); }
 .comp-page h2, .comparatif h2, .comp-autres h2 { font: 400 var(--moyen)/1.05 var(--titre); letter-spacing: -.015em; margin-bottom: 1.6rem; }
@@ -16,7 +16,7 @@
 /* Page de choix */
 .besoins ul { display: grid; gap: 1.6rem; }
 @media (min-width: 40rem) { .besoins ul { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 64rem) { .besoins ul { grid-template-columns: repeat(4, 1fr); gap: 2.2rem; } }
+@media (min-width: 64rem) { .besoins ul { grid-template-columns: repeat(5, 1fr); gap: 1.8rem; } }
 .besoins li { border-top: 2px solid var(--chocolat); padding-top: 1rem; }
 .besoins b { display: block; font: 400 1.6rem/1.12 var(--titre); margin-bottom: .4rem; }
 .besoins span { color: var(--brun-texte); }
@@ -98,6 +98,13 @@
   .comp-tableau td::before { content: attr(data-colonne); display: block; margin-bottom: .25rem; font: 550 .92rem/1.3 var(--sans); color: var(--brun-texte); }
   .comp-tableau tbody tr:last-child td:nth-child(2) { border-radius: 0; }
 }
+.alternatives ul { display: grid; gap: 1.8rem; }
+@media (min-width: 48rem) { .alternatives ul { grid-template-columns: 1fr 1fr; gap: 2.4rem 4rem; } }
+.alternatives li { border-top: 2px solid var(--chocolat); padding-top: 1.1rem; }
+.alternatives h3 { font: 400 1.6rem/1.15 var(--titre); margin-bottom: .5rem; }
+.alternatives p { max-width: 34rem; color: var(--brun-texte); }
+.alternatives p b { color: var(--chocolat); }
+.alternatives-liens { display: flex; flex-wrap: wrap; column-gap: 1.6rem; margin-top: .3rem; }
 .semaine-type > div { display: grid; gap: 2rem; }
 @media (min-width: 48rem) { .semaine-type > div { grid-template-columns: 1fr 1fr; gap: 4rem; } }
 .semaine-type h3 { font: 400 1.6rem/1.2 var(--titre); }

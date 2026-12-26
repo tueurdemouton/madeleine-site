@@ -80,7 +80,7 @@ en place ; aucun outil de mesure tiers n’est ajouté par cette version.
 
 ## Comparatifs, SEO et moteurs de réponse — 20 novembre 2026
 
-L’architecture ajoute `/comparatifs/`, treize comparaisons distinctes sous
+L’architecture ajoute `/comparatifs/`, quatorze comparaisons distinctes sous
 `/comparatifs/madeleine-vs-<service>/` et `/comparatifs/methode/`. L’accueil,
 la navigation, le pied de page et les guides existants pointent vers cette rubrique.
 Chaque comparatif renvoie aussi à trois autres services et au guide d’organisation.

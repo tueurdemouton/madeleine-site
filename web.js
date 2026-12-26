@@ -277,7 +277,8 @@
     const ref = await lireReferences();
     const strict = (table, codes) => codes.map((c) => { if (!table[c]) throw new Erreur(0, 'REFERENCE', 'Une allergie ou un régime n’est pas reconnu par le serveur. Rechargez la page avant de continuer.'); return table[c]; });
     return {
-      household: { default_servings: a.personnes, max_cook_time_minutes: a.minutes },
+      // null dit « pas de budget » : sans ce champ, le serveur en suppose un de 100 €
+      household: { default_servings: a.personnes, max_cook_time_minutes: a.minutes, budget_per_week_eur: a.budget || null },
       utensils: { utensil_ids: EQUIPEMENT.filter((u) => a.four || u !== 'four').map((u) => ref.utensils[u]).filter(Boolean) },
       allergies: { items: strict(ref.allergens, a.allergies).map((id) => ({ allergen_id: id })) },
       diets: { diet_type_ids: strict(ref.diets, a.regimes) },
