@@ -25,6 +25,8 @@ REMOTE_LINKS = {
     'www.getbring.com', 'www.marmiton.org', 'www.vorwerk.com',
     'support-france.vorwerk.com', 'www.mealime.com',
     # Sources des articles du magazine
+    # Les menus déjà composés : la source des prix, l'Assurance Maladie pour le gluten
+    'prices.openfoodfacts.org', 'www.ameli.fr',
     'www.sante.fr', 'sante.fr', 'impactco2.fr', 'www.sciencedaily.com', 'doi.org', 'fr.wikipedia.org',
 }
 # Sources des articles de l'usine éditoriale (sujets d'histoire, de tradition, d'économie…) : les mêmes domaines que
@@ -278,7 +280,7 @@ class Page(HTMLParser):
         check(relative == PAGE_INTROUVABLE or self.og.get('og:url') == self.canonical, relative, 'URL de partage incohérente')
         check(bool(self.og.get('og:title')) and bool(self.og.get('og:description')), relative, 'aperçu de partage incomplet')
         for where, target, fragment in self.fragments:
-            if re.fullmatch(r'personnes=\d', fragment) and target.relative_to(ROOT).as_posix() == 'generateur-de-menus/index.html':
+            if re.fullmatch(r'personnes=\d+(&budget=\d+)?(&regime=[a-z_]+)?', fragment) and target.relative_to(ROOT).as_posix() == 'generateur-de-menus/index.html':
                 continue  # un réglage lu par generateur.js, pas une ancre
             check(target in PAGES and fragment in PAGES[target].ids, where,
                   'ancre absente : ' + fragment)

@@ -1,0 +1,221 @@
+{
+ "calcule_le": "2026-10-25",
+ "recettes": {
+  "blanquette-de-poulet": {
+   "bas": 11.27,
+   "milieu": 13.58,
+   "haut": 18.51,
+   "sans_gluten": false
+  },
+  "boeuf-bourguignon": {
+   "bas": 14.05,
+   "milieu": 20.23,
+   "haut": 26.45,
+   "sans_gluten": false
+  },
+  "boulettes-de-boeuf-sauce-tomate": {
+   "bas": 10.77,
+   "milieu": 15.12,
+   "haut": 19.69,
+   "sans_gluten": false
+  },
+  "cabillaud-tomate-olives": {
+   "bas": 12.83,
+   "milieu": 16.59,
+   "haut": 20.82,
+   "sans_gluten": true
+  },
+  "courgettes-gratinees-mozzarella": {
+   "bas": 6.58,
+   "milieu": 8.63,
+   "haut": 10.46,
+   "sans_gluten": true
+  },
+  "croque-monsieur": {
+   "bas": 5.67,
+   "milieu": 6.61,
+   "haut": 8.43,
+   "sans_gluten": false
+  },
+  "galette-complete": {
+   "bas": 7.9,
+   "milieu": 8.93,
+   "haut": 10.35,
+   "sans_gluten": true
+  },
+  "gnocchi-sauce-tomate": {
+   "bas": 4.06,
+   "milieu": 5.4,
+   "haut": 7.01,
+   "sans_gluten": false
+  },
+  "gratin-dauphinois": {
+   "bas": 3.81,
+   "milieu": 4.77,
+   "haut": 6.55,
+   "sans_gluten": true
+  },
+  "gratin-endives-jambon": {
+   "bas": 10.86,
+   "milieu": 13.14,
+   "haut": 15.25,
+   "sans_gluten": false
+  },
+  "hachis-parmentier": {
+   "bas": 10.8,
+   "milieu": 14.32,
+   "haut": 18.65,
+   "sans_gluten": true
+  },
+  "lasagnes-bolognaise": {
+   "bas": 13.02,
+   "milieu": 18.33,
+   "haut": 23.36,
+   "sans_gluten": false
+  },
+  "legumes-racines-rotis": {
+   "bas": 5.08,
+   "milieu": 6.01,
+   "haut": 7.21,
+   "sans_gluten": false
+  },
+  "lentilles-aux-carottes": {
+   "bas": 3.82,
+   "milieu": 4.74,
+   "haut": 6.56,
+   "sans_gluten": false
+  },
+  "moussaka": {
+   "bas": 14.85,
+   "milieu": 20.34,
+   "haut": 25.36,
+   "sans_gluten": false
+  },
+  "omelette-aux-champignons": {
+   "bas": 7.58,
+   "milieu": 10.99,
+   "haut": 12.98,
+   "sans_gluten": true
+  },
+  "omelette-pommes-terre": {
+   "bas": 5.39,
+   "milieu": 6.09,
+   "haut": 6.86,
+   "sans_gluten": true
+  },
+  "paella-aux-fruits-de-mer": {
+   "bas": 15.99,
+   "milieu": 22.69,
+   "haut": 29.75,
+   "sans_gluten": true
+  },
+  "paella-valencienne": {
+   "bas": 12.14,
+   "milieu": 16.26,
+   "haut": 21.46,
+   "sans_gluten": false
+  },
+  "papillote-de-cabillaud": {
+   "bas": 12.34,
+   "milieu": 15.07,
+   "haut": 19.04,
+   "sans_gluten": false
+  },
+  "pates-courgettes-ricotta": {
+   "bas": 4.66,
+   "milieu": 6.26,
+   "haut": 8.62,
+   "sans_gluten": false
+  },
+  "pates-tomates-roquette": {
+   "bas": 6.7,
+   "milieu": 9.05,
+   "haut": 13.01,
+   "sans_gluten": false
+  },
+  "poulet-a-la-moutarde": {
+   "bas": 9.47,
+   "milieu": 11.52,
+   "haut": 15.86,
+   "sans_gluten": true
+  },
+  "poulet-basquaise": {
+   "bas": 10.76,
+   "milieu": 13.31,
+   "haut": 17.49,
+   "sans_gluten": false
+  },
+  "poulet-roti-citron-thym": {
+   "bas": 10.08,
+   "milieu": 11.84,
+   "haut": 16.0,
+   "sans_gluten": true
+  },
+  "quiche-aux-poireaux": {
+   "bas": 5.33,
+   "milieu": 6.43,
+   "haut": 8.22,
+   "sans_gluten": false
+  },
+  "ratatouille": {
+   "bas": 6.94,
+   "milieu": 9.21,
+   "haut": 11.67,
+   "sans_gluten": false
+  },
+  "risotto-a-la-courge": {
+   "bas": 5.43,
+   "milieu": 7.54,
+   "haut": 8.37,
+   "sans_gluten": true
+  },
+  "risotto-aux-champignons": {
+   "bas": 6.34,
+   "milieu": 9.66,
+   "haut": 11.52,
+   "sans_gluten": true
+  },
+  "salade-grecque": {
+   "bas": 9.34,
+   "milieu": 12.45,
+   "haut": 15.88,
+   "sans_gluten": true
+  },
+  "saumon-aux-poireaux": {
+   "bas": 12.46,
+   "milieu": 17.78,
+   "haut": 23.55,
+   "sans_gluten": false
+  },
+  "saumon-roti-a-la-moutarde": {
+   "bas": 11.48,
+   "milieu": 16.29,
+   "haut": 21.22,
+   "sans_gluten": true
+  },
+  "spaghetti-carbonara": {
+   "bas": 6.77,
+   "milieu": 8.62,
+   "haut": 9.99,
+   "sans_gluten": false
+  },
+  "tartiflette": {
+   "bas": 10.88,
+   "milieu": 13.21,
+   "haut": 16.11,
+   "sans_gluten": true
+  },
+  "veloute-carottes-thym": {
+   "bas": 2.84,
+   "milieu": 3.43,
+   "haut": 4.57,
+   "sans_gluten": false
+  },
+  "veloute-de-courge-aux-pommes": {
+   "bas": 4.27,
+   "milieu": 5.41,
+   "haut": 6.06,
+   "sans_gluten": true
+  }
+ }
+}

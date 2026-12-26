@@ -34,6 +34,7 @@ PHOTOS = 'https://nbg1.your-objectstorage.com'  # stockage des photos de recette
 
 sys.path.insert(0, str(SITE))
 from articles_magazine import ARTICLES_REDIGES  # noqa: E402
+import menus  # noqa: E402
 
 COMPARATIFS = json.loads((ROOT / 'scripts' / 'comparisons.json').read_text(encoding='utf-8'))
 CATALOGUE = json.loads((SITE / 'recettes-catalogue.json').read_text(encoding='utf-8'))
@@ -55,6 +56,8 @@ def adresse(rendu: str) -> str | None:
              '404.html': '/404.html', 'methode-editoriale.html': '/a-propos/methode-editoriale/', 'mentions-legales.html': '/mentions-legales/'}
     if rendu in fixes:
         return fixes[rendu]
+    if menu := re.fullmatch(r'menus/([a-z0-9-]+)\.html', rendu):
+        return f'/generateur-de-menus/{menu.group(1)}/'
     m = re.fullmatch(r'(recettes|comparatifs|magazine|guides)/([a-z0-9-]+)\.html', rendu)
     return f'/{m.group(1)}/{m.group(2)}/' if m else None
 
@@ -235,6 +238,14 @@ def metadonnees() -> dict[str, dict]:
            'applicationCategory': 'LifestyleApplication', 'operatingSystem': 'Tout navigateur récent', 'inLanguage': 'fr-FR', 'publisher': EDITEUR,
            'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}},
           fil(('Accueil', '/'), ('Générateur de menus', '/generateur-de-menus/')), faq(QUESTIONS_GENERATEUR)], scripts=['web.js', 'generateur.js'], api=True)
+    for menu in menus.MENUS:
+        url, titre, desc = f'/generateur-de-menus/{menu["slug"]}/', menus.texte(menu, menu['titre']), menus.texte(menu, menu['description'])
+        image, l, h = image_recette(menus.RECETTES[menu['plats'][menu['photo']]])
+        plats = [(f'{jour} : {menus.RECETTES[x]["title_fr"]}', f'/recettes/{x}/') for jour, x in zip(menus.JOURS, menu['plats'])]
+        page(url, titre, desc, [{**liste(menus.texte(menu, menu['h1']), url, desc, plats), 'datePublished': menus.PUBLIES, 'dateModified': menus.PUBLIES, 'publisher': EDITEUR},
+                                fil(('Accueil', '/'), ('Menus', '/generateur-de-menus/'), (menu['carte'], url)),
+                                faq([(menus.texte(menu, q), menus.texte(menu, r)) for q, r in menu['questions']])],
+             image=image, image_alt=menus.RECETTES[menu['plats'][menu['photo']]]['title_fr'], image_taille=(l, h))
     page('/mon-espace/', 'Mon espace : menus, recettes et courses en ligne — Madeleine de Goût',
          'Connectez-vous pour retrouver votre semaine, les recettes et la liste de courses sur ordinateur, avec le même compte que dans l’application Madeleine.',
          [fil(('Accueil', '/'), ('Mon espace', '/mon-espace/'))], scripts=['web.js', 'espace.js'], api=True)
@@ -417,7 +428,7 @@ def corps(rendu_html: str) -> str:
 
 
 # ---------- Feuille de style unique ----------
-CSS = ['commun.css', 'polices-v2.css', 'app.css', 'magazine.css', 'article.css', 'guide.css', 'comparatif.css', 'recette.css', 'telecharger.css', 'texte.css', 'web.css']
+CSS = ['commun.css', 'polices-v2.css', 'app.css', 'magazine.css', 'article.css', 'guide.css', 'comparatif.css', 'recette.css', 'telecharger.css', 'texte.css', 'web.css', 'menus.css']
 
 
 def feuille() -> str:

@@ -1,0 +1,40 @@
+/* Les semaines déjà composées : sept soirs, la liste de courses par rayon, les conseils. */
+.menu-bloc { max-width: var(--page); margin: clamp(4rem, 8vw, 6.5rem) auto 0; padding: 0 var(--goutiere); }
+.page-tete-madeleine + .menu-bloc { margin-top: calc(var(--dent) + 3rem); }
+.menu-bloc h2 { font: 400 var(--moyen)/1.04 var(--titre); letter-spacing: -.015em; }
+.page-tete .ariane { margin-bottom: .8rem; }
+.menu-tete { display: grid; gap: 1.2rem; margin-bottom: 2rem; }
+.menu-tete p { color: var(--brun-texte); font-size: 1.12rem; max-width: 34rem; }
+@media (min-width: 64rem) { .menu-tete:has(dl) { grid-template-columns: 1fr auto; align-items: end; } }
+.menu-chiffres { display: flex; flex-wrap: wrap; gap: 1rem 2.4rem; margin: 0; }
+.menu-chiffres dt { color: var(--brun-texte); font-size: .95rem; }
+.menu-chiffres dd { margin: 0; font: 400 1.6rem/1.15 var(--titre); }
+.semaine-prete { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem 1.1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 64rem) { .semaine-prete { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.6rem 1.5rem; } }
+.soir-pret h3 { font: 400 1.45rem/1.15 var(--titre); margin-bottom: .5rem; }
+.soir-pret a { display: grid; gap: .5rem; text-decoration: none; }
+.soir-pret img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 1.2rem; transition: border-radius .5s var(--souple); }
+.soir-pret a:hover img { border-radius: 3rem; }
+.soir-pret-titre { font: 650 1.06rem/1.28 var(--sans); }
+.soir-pret a:hover .soir-pret-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.soir-pret p { margin-top: .25rem; color: var(--brun-texte); font-size: .95rem; line-height: 1.45; }
+.menu-note { margin-top: 1.8rem; color: var(--brun-texte); font-size: 1rem; }
+.menu-note a, .menu-prix a, .menu-sources a, .recette-menus a { color: var(--lavande-encre); font-weight: 650; }
+.menu-bloc .rayon h3 { font: 400 1.5rem/1.2 var(--titre); margin-bottom: .3rem; }
+.menu-bloc .rayon li { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--sable); }
+.combien { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.menu-conseils, .menu-verifier ul { list-style: none; padding: 0; margin: 1.8rem 0 0; display: grid; gap: 1.6rem; }
+@media (min-width: 48rem) { .menu-conseils { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } .menu-verifier ul { grid-template-columns: repeat(2, 1fr); gap: 1.8rem 3rem; } }
+.menu-conseils li { color: var(--brun-texte); }
+.menu-conseils b, .menu-verifier b { display: block; font: 400 1.4rem/1.25 var(--titre); color: var(--chocolat); margin-bottom: .3rem; }
+.menu-verifier { width: calc(100% - 2 * var(--goutiere)); max-width: calc(var(--page) - 2 * var(--goutiere)); padding: clamp(1.6rem, 4vw, 3rem); border-radius: 2rem; background: var(--beurre); }
+.menu-prix p { max-width: 44rem; margin-top: 1rem; color: var(--brun-texte); font-size: 1.08rem; }
+.menu-sources { margin-top: 1.4rem; font-size: .95rem; line-height: 1.6; color: var(--brun-texte); }
+.recette-menus { margin-top: 2rem; }
+.menus-liens { list-style: none; padding: 0; margin: 1.8rem 0 0; display: grid; gap: 1rem; }
+@media (min-width: 48rem) { .menus-liens { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem; } }
+.menus-liens a { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; align-items: center; text-decoration: none; }
+.menus-liens img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 1.2rem; }
+.menus-liens span { color: var(--brun-texte); }
+.menus-liens b { display: block; font: 400 1.35rem/1.2 var(--titre); color: var(--chocolat); }
+.menus-liens a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }

@@ -50,6 +50,17 @@ la génération, aucune dépendance à charger chez les visiteurs).
   défaut). Tant que cette version n'est pas déployée, ces deux pages affichent « Le serveur ne répond pas » ; le
   reste du site n'est pas concerné.
 
+## Les menus déjà composés — 26 décembre 2026
+
+- Trois semaines sous `/generateur-de-menus/` : `pas-cher/`, `famille-4-personnes/` et `sans-gluten/`. Les plats et les
+  textes sont dans `scripts/site/menus.py`. Les totaux et la liste de courses sont calculés à la construction, jamais écrits à la main.
+- Les prix viennent de `scripts/site/prix-recettes.json`, copie des estimations de l'application (Open Prices, licence ODbL,
+  citée sur chaque page). Pour les mettre à jour, depuis `Meal-App` : `venv/bin/python <site>/scripts/site/extraire_prix.py`,
+  puis reconstruire le site. Une recette sans prix connu ne peut pas entrer dans un menu.
+- Un plat du menu sans gluten doit être classé « sans gluten » par l'application : la construction échoue sinon.
+- Le lien vers le générateur transmet ses réglages après le `#` (`#personnes=4&budget=50&regime=gluten_free`) : ils restent
+  dans le navigateur.
+
 ## Comparatifs
 
 Chaque page répond aux huit mêmes questions, avec ses sources et sa date. `/comparatifs/methode/` explique la méthode

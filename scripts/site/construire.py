@@ -17,6 +17,7 @@ from html import escape
 from pathlib import Path
 import json
 import re
+import sys
 
 ICI = Path(__file__).parent
 import os
@@ -111,6 +112,10 @@ def nom(i: dict) -> str:
     if i.get('preparation_fr'):
         n += f', {i["preparation_fr"]}'
     return n
+
+
+sys.path.insert(0, str(ICI))
+from menus import JOURS, MENUS, PERSONNES, PRIX, PUBLIES, courses, euros, prix, texte, total  # noqa: E402
 
 
 # Menu principal : des liens vers de vraies pages, toujours visibles et tous du même style. Le seul bouton plein
@@ -230,6 +235,7 @@ def page(r: dict) -> str:
     # Quatre autres idées : d'abord la même cuisine, puis des temps proches, pour relier les fiches entre elles.
     proches = sorted((x for x in RECETTES if x is not r), key=lambda x: (x['cuisine_code'] != r['cuisine_code'], x['vegetarien'] != r['vegetarien'], abs(x['times']['total_minutes'] - t['total_minutes'])))
     autres = ''.join(carte(x, '') for x in proches[:4])
+    au_menu = ' et '.join(f'<a href="../menus/{m["slug"]}.html">{escape(m["lien"])}</a>' for m in MENUS if r['image'] in m['plats'])
     lire = ''.join(f'<li><a href="../magazine/{a["slug"]}.html">{a["titre"]}</a></li>' for a in ARTICLES_REDIGES if a['slug'] in A_LIRE.get(r['image'], []))
     return f'''<!doctype html>
 <html lang="fr">
@@ -277,7 +283,7 @@ def page(r: dict) -> str:
       <section class="preparation" aria-labelledby="preparation-titre"><h2 id="preparation-titre">Préparation</h2><ol class="etapes-liste">{etapes}</ol>
         {"<section class='conservation' aria-labelledby='conservation-titre'><h2 id='conservation-titre'>Conservation</h2><ul role='list'>" + "".join(conservation) + "</ul></section>" if conservation else ""}
         {"<section class='recette-lire' aria-labelledby='lire-titre'><h2 id='lire-titre'>À lire dans le magazine</h2><ul role='list'>" + lire + "</ul></section>" if lire else ""}
-        <p class="recette-date">Recette publiée le <time datetime="{r["publie"]}">{date_fr(r["publie"])}</time></p>
+        {f"<p class='recette-menus'>Ce plat est au programme de {au_menu}.</p>" if au_menu else ""}<p class="recette-date">Recette publiée le <time datetime="{r["publie"]}">{date_fr(r["publie"])}</time></p>
       </section>
     </div>
   </article>
@@ -502,8 +508,6 @@ ARTICLES = [
 
 
 # ---------- Articles rédigés (articles_magazine.py), au gabarit article du magazine ----------
-import sys
-sys.path.insert(0, str(ICI))
 from articles_magazine import ARTICLES_REDIGES, CONSULTE  # noqa: E402
 
 
@@ -788,6 +792,66 @@ def ronde() -> str:
         f'<span class="ronde-jour">{jour}</span><span class="ronde-plat">{escape(plat)}</span></a></li>' for i, (jour, x, plat) in enumerate(RONDE)) + '</ol>'
 
 
+def liens_menus(prefixe: str = 'menus/', sauf: str = '') -> str:
+    """Les semaines déjà composées : une assiette, le titre et le prix de la semaine."""
+    return '<ul role="list" class="menus-liens">' + ''.join(
+        f'<li><a href="{prefixe}{m["slug"]}.html"><img src="/images/plats/{m["plats"][m.get("photo", 0)]}-320.webp" width="320" height="240" alt="" loading="lazy">'
+        f'<span><b>{escape(m["carte"])}</b>7 dîners pour {PERSONNES}, environ {round(total(m))} €</span></a></li>' for m in MENUS if m['slug'] != sauf) + '</ul>'
+
+
+def page_menu(m: dict) -> str:
+    """Une semaine déjà composée : les sept dîners, la liste de courses, les conseils, d'où viennent les prix."""
+    t = lambda x: escape(texte(m, x), quote=False)
+    soirs = ''
+    for n, (jour, x) in enumerate(zip(JOURS, m['plats'])):
+        r = PAR_IMAGE[x]
+        soirs += (f'<li class="soir-pret"><h3>{jour}</h3><a href="../recettes/{x}.html"><img src="/images/plats/{x}-640.webp" srcset="/images/plats/{x}-320.webp 320w, /images/plats/{x}-640.webp 640w" '
+                  f'sizes="(min-width: 64rem) 18rem, 45vw" width="640" height="480" alt=""{" loading=" + chr(34) + "lazy" + chr(34) if n > 1 else ""}>'
+                  f'<span class="soir-pret-titre">{escape(r["title_fr"])}</span></a>'
+                  f'<p>{duree(r["times"]["total_minutes"])}{", végétarien" if r["vegetarien"] else ""}<br>environ {euros(prix(x))} €</p></li>')
+    rayons = ''.join(f'<section class="rayon"><h3>{escape(rayon)}</h3><ul role="list">' + ''.join(
+        f'<li><span>{escape(nom_i)}</span>' + (f'<span class="combien">{q}</span>' if q else '') + '</li>' for nom_i, q in lignes) + '</ul></section>' for rayon, lignes in courses(m))
+    points = lambda l: ''.join(f'<li><b>{t(a)}</b> {t(b)}</li>' for a, b in l)
+    verifier = (f'<section class="menu-bloc menu-verifier" aria-labelledby="verifier"><h2 id="verifier">Quatre choses à vérifier avant de cuisiner</h2><ul role="list">{points(m["verifier"])}</ul></section>'
+                if 'verifier' in m else '')
+    echanges = ''.join(carte(PAR_IMAGE[x], '../recettes/').replace('</span></a></li>', f' · environ {euros(prix(x))} €</span></a></li>') for x in m['echanges'])
+    questions = ''.join(f'<details><summary>{t(q)}</summary><p>{t(rep)}</p></details>' for q, rep in m['questions'])
+    sources = ('<p class="menu-sources">Sources : ' + ' ; '.join(f'<a href="{u}">{escape(n)}</a>' for n, u in m['sources']) + '.</p>') if 'sources' in m else ''
+    return gabarit(escape(texte(m, m['titre'])), 'Menu déjà composé', f"""  <header class="page-tete page-tete-madeleine">
+    <div><nav class="ariane" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a><a href="../generateur.html">Menus</a></nav>
+    <h1>{t(m['h1'])}</h1>
+    <p>{t(m['chapo'])}</p></div>
+    <!-- mascotte:happy -->
+  </header>
+  <section class="menu-bloc" aria-labelledby="semaine">
+    <div class="menu-tete"><h2 id="semaine">La semaine, soir par soir</h2>
+      <dl class="menu-chiffres"><div><dt>Pour</dt><dd>{PERSONNES} personnes</dd></div><div><dt>Les 7 dîners</dt><dd>environ {round(total(m))} €</dd></div><div><dt>Par portion</dt><dd>{texte(m, '{part}')} €</dd></div></dl></div>
+    <ol class="semaine-prete" role="list">{soirs}</ol>
+    <p class="menu-note">Prix estimés pour quatre personnes. <a href="#prix">D’où viennent ces prix ?</a></p>
+  </section>
+  {verifier}
+  <section class="menu-bloc" aria-labelledby="courses">
+    <div class="menu-tete"><h2 id="courses">La liste de courses</h2><p>Les quantités des sept recettes, additionnées et rangées par rayon.</p></div>
+    <div class="rayons">{rayons}</div>
+  </section>
+  <section class="menu-bloc" aria-labelledby="conseils"><h2 id="conseils">{t(m['conseils_titre'])}</h2><ul role="list" class="menu-conseils">{points(m['conseils'])}</ul></section>
+  <section class="recettes" aria-labelledby="echanges"><div class="recettes-tete"><h2 id="echanges">{t(m['echanges_titre'])}</h2><p>{t(m['echanges_texte'])}</p></div>
+    <ul role="list" class="recettes-grille">{echanges}</ul>
+    <aside class="recettes-app" aria-labelledby="app-titre"><div><h2 id="app-titre">Et avec vos goûts à vous ?</h2><p>Dites qui mange, votre budget et ce qu’il faut éviter. Madeleine compose une autre semaine, gratuitement et sans compte.</p></div>
+      <a class="bouton" href="../generateur.html#{m['reglages'].replace('&', '&amp;')}">Composer ma semaine</a></aside></section>
+  <section class="menu-bloc menu-prix" aria-labelledby="prix"><h2 id="prix">D’où viennent ces prix ?</h2>
+    <p>Ce sont les estimations de l’application, calculées le {date_fr(PRIX['calcule_le'])}. Elles partent de prix relevés en France par les contributeurs d’<a href="https://prices.openfoodfacts.org/">Open Prices (Open Food Facts)</a>, sous licence ODbL.</p>
+    <p>Nous comptons la quantité utilisée, pas le paquet entier : votre ticket de caisse sera sans doute plus élevé. Avec les prix bas de ces relevés, la semaine revient à environ {texte(m, '{bas}')} € ; avec les prix hauts, à environ {texte(m, '{haut}')} €.</p></section>
+  <section class="questions" aria-labelledby="faq-titre"><h2 id="faq-titre">Vos questions</h2>{questions}{sources}</section>
+  <section class="menu-bloc" aria-labelledby="autres"><h2 id="autres">D’autres semaines déjà composées</h2>{liens_menus('', m['slug'])}
+    <p class="menu-note">Page publiée le <time datetime="{PUBLIES}">{date_fr(PUBLIES)}</time>. Visuels du catalogue Madeleine, générés par IA.</p></section>""", ['web.css', 'menus.css'], '../')
+
+
+(SORTIE / 'menus').mkdir(exist_ok=True)
+for m in MENUS:
+    (SORTIE / 'menus' / f'{m["slug"]}.html').write_text(habiller(page_menu(m), 'menus', '', '../'), encoding='utf-8')
+
+
 def familles_recettes() -> str:
     """La page Recettes : chaque plat une seule fois, dans la famille où on le cherche."""
     vege = [r for r in RECETTES if r['vegetarien']]
@@ -806,9 +870,9 @@ for nom_page, rubrique in RUBRIQUE.items():
     if nom_page == 'index.html':
         html = html.replace('<!-- ronde -->', ronde()).replace('<!-- recettes -->', grille([PAR_IMAGE[x] for x in ACCUEIL], 'recettes-une'))
     elif nom_page == 'generateur.html':
-        html = html.replace('<!-- recettes -->', grille([PAR_IMAGE[x] for x in ACCUEIL[1:5]]))
+        html = html.replace('<!-- recettes -->', grille([PAR_IMAGE[x] for x in ACCUEIL[1:5]])).replace('<!-- menus -->', liens_menus())
     elif nom_page == 'recettes.html':
-        html = html.replace('<!-- recettes -->', familles_recettes())
+        html = html.replace('<!-- recettes -->', familles_recettes()).replace('<!-- menus -->', liens_menus())
     if nom_page == 'article.html':
         html = html.replace('<!-- recettes-liees -->', recettes_liees(ETUDE, '', ''))
         html = re.sub(r'<!-- manchette -->.*?<!-- /manchette -->', lambda m: f'<!-- manchette -->{manchette_compacte("science")}<!-- /manchette -->', html, flags=re.S)

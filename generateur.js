@@ -26,6 +26,10 @@
   formulaire.querySelectorAll('[data-pas]').forEach((b) => b.addEventListener('click', () => regler(Number(compteur.dataset.n) + Number(b.dataset.pas))));
   const depuis = /personnes=(\d+)/.exec(location.hash);
   regler(depuis ? Number(depuis[1]) : 4);
+  // Les menus déjà composés ouvrent le questionnaire avec leurs réglages : #personnes=4&budget=50&regime=gluten_free
+  const plafond = /budget=(\d+)/.exec(location.hash), regime = /regime=([a-z_]+)/.exec(location.hash);
+  if (plafond) montant.value = plafond[1];
+  formulaire.querySelectorAll('[name="regime"]').forEach((x) => { if (regime && x.value === regime[1]) x.checked = true; });
 
   const coches = (nom) => [...formulaire.querySelectorAll(`input[name="${nom}"]:checked`)].map((x) => x.value);
   const reponses = () => ({ personnes: Number(compteur.dataset.n), soirs: coches('soir'), minutes: Number(coches('minutes')[0] || 45), budget: Number(montant.value) || null, regimes: coches('regime'),
