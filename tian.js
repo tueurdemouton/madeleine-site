@@ -1,4 +1,4 @@
-/* Accueil : le tian provençal se prépare au rythme du défilement.
+/* Accueil : le tian provençal se prépare au rythme du défilement, devant six blocs de couleur qui passent derrière lui.
    121 images calculées en 3D (images/tian, fond transparent), dessinées dans un canvas. Rien ne se charge avant que le
    visiteur ne défile, sauf la première image. Seules les images proches du point de lecture restent décodées :
    toutes ensemble, elles prendraient près de 500 Mo de mémoire. */
@@ -13,12 +13,12 @@
 
   const N = 121, VOISINES = 9, REPERES = 12;
   const scene = section.querySelector('.tian-scene'), toile = section.querySelector('canvas'), c = toile.getContext('2d');
-  const mots = [...section.querySelectorAll('.tian-mot')], seuils = mots.map((m) => Number(m.dataset.de || 0));
+  const blocs = [...section.querySelectorAll('.tian-bloc')], reperes = blocs.map((b) => Number(b.dataset.image));
   const borne = (x) => Math.min(1, Math.max(0, x)), doux = (t) => t * t * (3 - 2 * t);
   const large = matchMedia('(min-width: 64rem)');
   const dossier = Math.min(innerWidth, innerHeight) < 700 && devicePixelRatio * innerWidth < 1300 ? 'p' : 'g';
   const fichiers = new Array(N), decodees = new Map(), enCours = new Set(), perdues = new Set();
-  let L = 0, H = 0, dessinee = -1, visible = false, tourne = false, avancement = 0, centre = 0, commence = false, fini = false;
+  let L = 0, H = 0, milieux = [], hauts = [], dessinee = -1, visible = false, tourne = false, avancement = 0, centre = 0, commence = false, fini = false;
 
   section.classList.add('tian-anime');
   function arreter() { fini = true; section.classList.remove('tian-anime'); tourne = false; visible = false; for (const b of decodees.values()) b.close(); decodees.clear(); }
@@ -71,21 +71,31 @@
   function mesurer() {
     L = scene.clientWidth; H = scene.clientHeight;
     let cote, x, y;
-    if (large.matches) { const haut = 64; cote = Math.min((H - haut) * 1.06, L * .66); x = Math.min(L * .655, L / 2 + 250) - cote / 2; y = haut + (H - haut - cote) / 2; }
+    if (large.matches) { const haut = 64; cote = Math.min((H - haut) * 1.06, L * .66, 980); x = Math.min(L * .69, L / 2 + 400) - cote / 2; y = haut + (H - haut - cote) / 2; }
     else { cote = Math.min(L * 1.12, H * .7); x = (L - cote) / 2; y = H * .27 + Math.max(0, H * .68 - cote) / 2; }
+    hauts = blocs.map((b) => b.offsetTop); milieux = blocs.map((b, k) => hauts[k] + b.offsetHeight / 2);
     for (const [nom, v] of [['--x', x], ['--y', y], ['--cote', cote]]) toile.style.setProperty(nom, Math.round(v) + 'px');
   }
   function dessiner() {
     const i = Math.round(avancement * (N - 1));
     if (i !== centre) autour(i);
-    section.style.setProperty('--four', doux(borne((avancement - .885) / .085)).toFixed(3));
-    let actif = 0; seuils.forEach((s, k) => { if (i >= s) actif = k; }); mots.forEach((m, k) => m.classList.toggle('ici', k === actif)); section.classList.toggle('tian-fini', actif === mots.length - 1);
+    section.classList.toggle('tian-fini', i > 112);
+    const haut = section.getBoundingClientRect().top;   // le texte d'un bloc se montre quand le bloc a dépassé le plat, et s'efface avant l'arrivée du légume
+    blocs.forEach((b, k) => b.classList.toggle('ici', haut + hauts[k] < H * .05 && (k === blocs.length - 1 || haut + hauts[k] + b.offsetHeight > H * .5)));
     const j = plusProche(i);
     if (j < 0 || j === dessinee) return;
     dessinee = j;
     c.clearRect(0, 0, toile.width, toile.height); c.drawImage(decodees.get(j), 0, 0);
   }
-  const voulu = () => { const r = section.getBoundingClientRect(); return borne(-r.top / (r.height - scene.clientHeight)); };
+  /** Quand un bloc est au milieu de l'écran, le plat en est à l'image écrite dans son data-image. Il s'y attarde un peu. */
+  function voulu() {
+    const y = H / 2 - section.getBoundingClientRect().top;
+    if (y <= milieux[0]) return reperes[0] / (N - 1);
+    for (let k = 1; k < milieux.length; k++) {
+      if (y < milieux[k]) { const t = borne((y - milieux[k - 1]) / (milieux[k] - milieux[k - 1])); return (reperes[k - 1] + (reperes[k] - reperes[k - 1]) * (.45 * t + .55 * doux(t))) / (N - 1); }
+    }
+    return 1;
+  }
   function boucle() {
     const v = voulu(), ecart = v - avancement;
     avancement = Math.abs(ecart) < .0004 ? v : avancement + ecart * .16;

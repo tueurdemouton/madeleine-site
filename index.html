@@ -24,9 +24,10 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="alternate" type="application/atom+xml" title="Le magazine de Madeleine de Goût" href="/magazine/flux.xml">
   <link rel="preload" href="/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/site.css?v=20270101">
-  <script src="/mascotte.js?v=20270101" defer></script>
-  <script src="/tian.js?v=20270101" defer></script>
+  <link rel="preload" href="/fonts/dmserifdisplay.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css?v=20270102">
+  <script src="/mascotte.js?v=20270102" defer></script>
+  <script src="/tian.js?v=20270102" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://madeleine-de-gout.com/#organisation","name":"Madeleine de Goût","url":"https://madeleine-de-gout.com/","logo":{"@type":"ImageObject","url":"https://madeleine-de-gout.com/images/icon-512.png","width":512,"height":512},"email":"paul@madeleine-de-gout.com"},{"@type":"WebSite","@id":"https://madeleine-de-gout.com/#site","url":"https://madeleine-de-gout.com/","name":"Madeleine de Goût","inLanguage":"fr-FR","publisher":{"@id":"https://madeleine-de-gout.com/#organisation"}},{"@type":"MobileApplication","@id":"https://madeleine-de-gout.com/#application","name":"Madeleine de Goût","operatingSystem":"Android, iOS","applicationCategory":"LifestyleApplication","url":"https://madeleine-de-gout.com/telecharger.html","publisher":{"@id":"https://madeleine-de-gout.com/#organisation"},"inLanguage":"fr-FR","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"featureList":"Menus de la semaine, budget de la semaine, liste de courses par rayon, allergies et régimes par personne, recettes"}]}</script>
 </head>
 <body>
@@ -55,17 +56,32 @@
   </section>
 
   <section class="tian" aria-labelledby="tian-titre">
-    <div class="tian-scene">
-      <div class="tian-image"><img src="/images/tian/fini.webp" width="1000" height="1000" alt="Un tian provençal doré : des rondelles de tomate, de courgette et d’aubergine rangées en cercle dans un plat en grès" loading="lazy"><canvas aria-hidden="true"></canvas></div>
-      <div class="tian-texte">
-        <div class="tian-mot"><h2 id="tian-titre">Et si c’était un tian, ce soir ?</h2><p class="tian-defiler">Faites défiler pour le préparer.</p></div>
-        <div class="tian-mot" data-de="9"><h3>Les légumes d’abord</h3><p>Tomates, oignons, poivrons et ail tombent dans le plat.</p></div>
-        <div class="tian-mot" data-de="29"><h3>On mélange, c’est la sauce</h3><p>Elle mijote doucement, le temps de couper le reste.</p></div>
-        <div class="tian-mot" data-de="55"><h3>Les rondelles arrivent</h3><p>Tomate, courgette et aubergine.</p></div>
-        <div class="tian-mot" data-de="74"><h3>On les range une par une</h3><p>Tomate, courgette, aubergine, et on recommence.</p></div>
-        <div class="tian-mot" data-de="106"><h3>Au four, puis à table</h3><p>Madeleine choisit vos dîners et prépare la liste de courses.</p><a class="bouton" href="/generateur-de-menus/">Composer ma semaine</a></div>
-      </div>
-      <p class="tian-pied"><a class="tian-passer" href="#pile-titre">Passer l’animation</a></p>
+    <div class="tian-plateau"><div class="tian-scene">
+      <img src="/images/tian/fini.webp" width="1000" height="1000" alt="Un tian provençal doré : des rondelles de tomate, de courgette et d’aubergine rangées en cercle dans un plat en grès" loading="lazy"><canvas aria-hidden="true"></canvas>
+      <a class="tian-passer" href="#pile-titre">Passer l’animation</a>
+    </div></div>
+    <div class="tian-bloc tian-lavande" data-image="0">
+      <div class="tian-mot"><h2 id="tian-titre">Et si c’était un tian, ce soir ?</h2><p class="tian-defiler">Faites défiler pour le préparer.</p></div>
+    </div>
+    <div class="tian-bloc tian-beurre" data-image="19">
+      <div class="tian-decor" aria-hidden="true"><img class="tian-haut" src="/images/tian/decor/tomate.webp" width="552" height="548" alt="" loading="lazy"><img class="tian-bas" src="/images/tian/decor/oignon.webp" width="484" height="645" alt="" loading="lazy"></div>
+      <div class="tian-mot"><h3>Les légumes d’abord</h3><p>Tomates, oignons, poivrons et ail tombent dans le plat.</p></div>
+    </div>
+    <div class="tian-bloc tian-caramel" data-image="42">
+      <div class="tian-decor" aria-hidden="true"><img class="tian-haut" src="/images/tian/decor/herbes.webp" width="664" height="704" alt="" loading="lazy"><img class="tian-bas" src="/images/tian/decor/ail.webp" width="478" height="624" alt="" loading="lazy"></div>
+      <div class="tian-mot"><h3>On mélange, c’est la sauce</h3><p>Elle mijote doucement, le temps de couper le reste.</p></div>
+    </div>
+    <div class="tian-bloc tian-chocolat" data-image="62">
+      <div class="tian-decor" aria-hidden="true"><img class="tian-haut" src="/images/tian/decor/aubergine.webp" width="577" height="685" alt="" loading="lazy"><img class="tian-bas" src="/images/tian/decor/courgette.webp" width="577" height="637" alt="" loading="lazy"></div>
+      <div class="tian-mot"><h3>Les rondelles arrivent</h3><p>Tomate, courgette et aubergine.</p></div>
+    </div>
+    <div class="tian-bloc tian-pervenche" data-image="92">
+      <div class="tian-decor" aria-hidden="true"><img class="tian-haut" src="/images/tian/decor/courgette.webp" width="577" height="637" alt="" loading="lazy"><img class="tian-bas" src="/images/tian/decor/tomate.webp" width="552" height="548" alt="" loading="lazy"></div>
+      <div class="tian-mot"><h3>On les range une par une</h3><p>Tomate, courgette, aubergine, et on recommence.</p></div>
+    </div>
+    <div class="tian-bloc tian-four" data-image="120">
+      <div class="tian-decor" aria-hidden="true"><img class="tian-haut" src="/images/tian/decor/herbes.webp" width="664" height="704" alt="" loading="lazy"><img class="tian-bas" src="/images/tian/decor/ail.webp" width="478" height="624" alt="" loading="lazy"></div>
+      <div class="tian-mot"><h3>Au four, puis à table</h3><p>Madeleine choisit vos dîners et prépare la liste de courses.</p><a class="bouton" href="/generateur-de-menus/">Composer ma semaine</a></div>
     </div>
   </section>
 

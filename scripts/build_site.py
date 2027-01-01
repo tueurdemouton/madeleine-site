@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / 'scripts' / 'site'
 ORIGIN = 'https://madeleine-de-gout.com'
-VERSION = '20270101'
+VERSION = '20270102'
 NOM = 'Madeleine de Goût'
 PARTAGE = ORIGIN + '/images/partage.png'
 API = 'https://api.madeleine-de-gout.com'
@@ -412,6 +412,8 @@ def tete(url: str, meta: dict, animee: bool) -> str:
         '<link rel="preload" href="/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>',
         f'<link rel="stylesheet" href="/site.css?v={VERSION}">',
     ]
+    if url == '/':  # le titre est la première chose visible : sa police arrive avec la page, sans saut
+        lignes.insert(-1, '<link rel="preload" href="/fonts/dmserifdisplay.woff2" as="font" type="font/woff2" crossorigin>')
     lignes += [f'<script src="/{s}?v={VERSION}" defer></script>' for s in scripts]
     if meta.get('introuvable'):  # servie pour toute adresse inconnue : ni référencée, ni partagée
         lignes = [x for x in lignes if 'rel="canonical"' not in x and 'og:url' not in x] + ['<meta name="robots" content="noindex">']

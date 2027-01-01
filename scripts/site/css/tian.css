@@ -1,44 +1,79 @@
 /* ---------- Accueil : le tian provençal, préparé au défilement (tian.js) ----------
-   Sans JavaScript, avec moins de mouvement demandé ou en économie de données : le plat fini et les étapes, en texte.
-   Avec .tian-anime : la scène reste en place pendant que l'on défile. La scène lavande de l'accroche se prolonge ici,
-   passe au beurre quand le plat est au four, et porte le bord en coquille. */
+   La page défile pour de vrai : six grands blocs de couleur, un geste de recette par bloc. Avec .tian-anime, le plat
+   reste en place devant eux et se remplit. Sans JavaScript, avec moins de mouvement demandé ou en économie de données :
+   le plat fini, puis les six blocs en texte. */
 .accroche:has(+ .tian) { margin-bottom: 0; padding-bottom: 2rem; }
 .accroche:has(+ .tian)::after { content: none; }
-.tian { --fond: color-mix(in srgb, var(--beurre-voile) calc(var(--four, 0) * 100%), var(--scene)); position: relative; background: var(--fond); margin-bottom: var(--dent); }
-.tian::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: var(--dent); background: radial-gradient(circle at 50% 0, var(--fond) calc(var(--dent) - .5px), transparent var(--dent)) 50% 0 / calc(var(--dent) * 2) var(--dent) repeat-x; }
-.tian-scene { position: relative; max-width: var(--page); margin: 0 auto; padding: 2rem var(--goutiere); display: grid; gap: 1.5rem; }
-.tian-image canvas { display: none; }
-.tian-image img { width: min(100%, 36rem); margin: 0 auto; }
-.tian-mot + .tian-mot { margin-top: 1.5rem; }
-.tian-mot h2 { font: 400 var(--moyen)/1.04 var(--titre); letter-spacing: -.015em; }
-.tian-mot h3 { font: 400 1.5rem/1.1 var(--titre); }
-.tian-mot p { margin-top: .5rem; color: var(--scene-texte); max-width: 24rem; }
-.tian-mot .bouton { margin-top: 1.5rem; }
-.tian-defiler, .tian-passer { display: none; }
-.tian-pied { font-size: .8125rem; line-height: 1.4; color: var(--scene-texte); }
-@media (min-width: 48rem) { .tian:not(.tian-anime) .tian-scene { grid-template-columns: 1fr 1.2fr; align-items: center; } .tian:not(.tian-anime) .tian-image { order: 2; } .tian:not(.tian-anime) .tian-pied { order: 3; grid-column: 1 / -1; } }
+.tian { position: relative; background: var(--scene); }
+/* Version fixe : le plat fini dans le premier bloc, à la place exacte de l'animation, pour que rien ne bouge quand elle démarre. */
+.tian-plateau { position: absolute; inset: 0 0 auto; z-index: 3; height: 100vh; height: 100svh; pointer-events: none; }
+.tian-plateau img { position: absolute; left: 50%; bottom: 6%; width: min(100%, 62vh); translate: -50% 0; }
+.tian-plateau canvas, .tian-passer, .tian-defiler { display: none; }
+
+.tian-bloc { --fond: var(--scene); position: relative; padding: 2.5rem max(var(--goutiere), calc((100% - var(--page)) / 2 + var(--goutiere))); background: var(--fond); color: var(--chocolat); }
+.tian .tian-lavande { height: 100vh; height: 100svh; padding-top: 1.75rem; }
+.tian-lavande { --suite: var(--beurre); }
+.tian-beurre { --fond: var(--beurre); --suite: var(--caramel); }
+.tian-caramel { --fond: var(--caramel); --suite: var(--chocolat); }
+.tian-chocolat { --fond: var(--chocolat); --suite: var(--pervenche); color: var(--creme); }
+.tian-pervenche { --fond: var(--pervenche); --suite: var(--beurre-voile); }
+.tian-four { --fond: var(--beurre-voile); --suite: var(--creme); }
+/* Le bord en coquille : la couleur du bloc suivant remonte entre les dents, par-dessus le décor. */
+.tian-bloc::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: -1px; height: calc(var(--dent) + 1px); background: radial-gradient(circle at 50% 0, transparent calc(var(--dent) - .5px), var(--suite) var(--dent)) 50% 0 / calc(var(--dent) * 2) 100% repeat-x; clip-path: inset(1.5px 0 0); }
+.tian-mot { position: relative; z-index: 2; }
+.tian-mot h2, .tian-mot h3 { font: 400 var(--moyen)/1 var(--titre); letter-spacing: -.02em; max-width: 12.5ch; }
+.tian-mot p { margin-top: 1rem; font-size: 1.0625rem; line-height: 1.5; max-width: 24rem; }
+.tian-mot .bouton { margin-top: 1.25rem; }
+.tian-decor { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* Un rai de soleil et de gros légumes coupés par le bord, avec l'ombre nette du plein été. */
+.tian-decor::before { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / .2); clip-path: polygon(0 8%, 72% 100%, 20% 100%, 0 74%); }
+.tian-caramel .tian-decor::before, .tian-pervenche .tian-decor::before { clip-path: polygon(100% 6%, 100% 62%, 58% 100%, 8% 100%); }
+.tian-chocolat .tian-decor::before { background: rgb(255 255 255 / .045); }
+.tian-decor img { position: absolute; height: auto; max-width: none; }
+.tian-haut { display: none; }
+.tian-bas { left: -14vw; bottom: 3%; width: min(42vw, 23vh); }
+@media (min-width: 64rem) {
+  .tian-haut { display: block; right: -7vw; top: 9%; width: min(25vw, 44vh); }
+  .tian-bas { left: -6vw; bottom: -14%; width: min(19vw, 30vh); }
+  .tian-caramel .tian-haut, .tian-four .tian-haut { right: -5vw; top: 4%; width: min(22vw, 38vh); }
+  .tian-chocolat .tian-haut { right: -9vw; top: 30%; width: min(27vw, 46vh); }
+  .tian-pervenche .tian-haut { right: -6vw; top: -6%; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tian-anime .tian-haut { animation: tian-glisse linear both; animation-timeline: view(); }
+    .tian-anime .tian-bas { animation: tian-glisse linear both reverse; animation-timeline: view(); }
+  }
+}
+@keyframes tian-glisse { from { transform: translateY(14%) rotate(5deg); } to { transform: translateY(-14%) rotate(-5deg); } }
+.tian:not(.tian-anime) .tian-decor { display: none; }
 
 /* En mouvement */
-.tian-anime { height: 380vh; height: 380svh; }
-.tian-anime .tian-scene { position: sticky; top: 0; display: block; max-width: none; height: 100vh; height: 100svh; padding: 0; overflow: hidden; }
-.tian-anime .tian-image { position: absolute; inset: 0; }
-.tian-anime .tian-image canvas { position: absolute; left: var(--x, 0); top: var(--y, 0); display: block; width: var(--cote, 100%); height: var(--cote, auto); will-change: transform; }
-.tian-anime .tian-image img { display: none; }
-.tian-anime .tian-texte { position: absolute; inset: 0 var(--goutiere) auto; height: 32%; }
-.tian-anime .tian-mot { position: absolute; inset: 0; margin: 0; padding-top: 1.5rem; opacity: 0; transform: translateY(1.25rem); pointer-events: none; transition: opacity .3s, transform .45s var(--souple); }
-.tian-anime .tian-mot.ici { opacity: 1; transform: none; pointer-events: auto; transition-delay: .1s; }
-.tian-anime .tian-mot:not(.ici) .bouton { visibility: hidden; }
-.tian-anime .tian-mot h3 { font: 400 var(--moyen)/1.04 var(--titre); letter-spacing: -.015em; }
-.tian-anime .tian-mot p { margin-top: .75rem; font-size: 1.0625rem; }
-.tian-anime .tian-mot .bouton { margin-top: 1rem; }
+.tian-anime .tian-plateau { inset: 0; height: auto; }
+.tian-anime .tian-scene { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.tian-anime .tian-plateau img { display: none; }
+.tian-anime .tian-plateau canvas { position: absolute; left: var(--x, 0); top: var(--y, 0); display: block; width: var(--cote, 100%); height: var(--cote, auto); will-change: transform; }
 .tian-anime .tian-defiler { display: block; }
-.tian-anime .tian-pied { position: absolute; left: var(--goutiere); right: var(--goutiere); bottom: .5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; }
-.tian-anime .tian-passer { display: inline-flex; align-items: center; min-height: 2.75rem; font: 700 .9375rem/1 var(--sans); color: var(--lavande-encre); }
-.tian-fini .tian-passer { visibility: hidden; }
+.tian-anime .tian-bloc { height: 108vh; height: 108svh; padding-top: 1.75rem; padding-bottom: 0; }
+.tian-anime .tian-four { height: 100vh; height: 100svh; }
+/* Sur téléphone, le texte n'apparaît qu'une fois passé au-dessus du plat : jamais l'un sur l'autre. */
+.tian-anime .tian-mot { position: sticky; top: 1.75rem; }
+@media (max-width: 63.99rem) {
+  .tian-anime .tian-bloc:not(.tian-lavande) .tian-mot { opacity: 0; transform: translateY(1rem); transition: opacity .25s, transform .45s var(--souple); }
+  .tian-anime .tian-bloc.ici .tian-mot { opacity: 1; transform: none; }
+  .tian-anime .tian-bloc:not(.ici) .bouton { visibility: hidden; }
+  .tian-anime .tian-four .tian-mot { position: relative; top: 0; }
+}
+.tian-anime .tian-passer { position: absolute; right: var(--goutiere); bottom: 1rem; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 99px; background: var(--creme); font: 700 .9375rem/1 var(--sans); color: var(--lavande-encre); pointer-events: auto; }
+.tian-anime.tian-fini .tian-passer { visibility: hidden; }
 @media (min-width: 64rem) {
-  .tian-anime { height: 440vh; height: 440svh; }
-  .tian-anime .tian-texte { left: max(var(--goutiere), calc((100% - var(--page)) / 2 + var(--goutiere))); right: auto; top: 0; height: 100%; width: min(24rem, 30vw); }
-  .tian-anime .tian-mot { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 4rem 0 0; }
-  .tian-anime .tian-mot p { font-size: 1.15rem; }
-  .tian-anime .tian-pied { left: max(var(--goutiere), calc((100% - var(--page)) / 2 + var(--goutiere))); right: max(var(--goutiere), calc((100% - var(--page)) / 2 + var(--goutiere))); }
+  .tian-mot h2, .tian-mot h3 { font-size: clamp(3.4rem, 5.6vw, 5.6rem); }
+  .tian-mot p { font-size: 1.2rem; }
+  .tian-anime .tian-bloc { display: flex; align-items: center; height: 88vh; height: 88svh; padding-top: 0; }
+  .tian .tian-lavande { display: flex; align-items: center; height: 80vh; height: 80svh; padding-top: 0; }
+  .tian:not(.tian-anime) .tian-plateau { height: 80vh; height: 80svh; }
+  .tian-plateau img { left: min(69%, 50% + 400px); bottom: auto; top: 50%; width: min(48vw, 78vh, 50rem); translate: -50% -50%; }
+  .tian-anime .tian-four { height: 100vh; height: 100svh; padding-top: 4rem; }
+  .tian-mot { width: min(32rem, 38vw); }
+  .tian-anime .tian-mot { position: relative; top: 0; }
 }

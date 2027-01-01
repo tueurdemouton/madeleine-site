@@ -83,12 +83,12 @@ canvas.mascotte { width: 9rem; }
 .depart a:hover, .depart a:focus-visible { background: var(--beurre); transform: translateY(-.3rem) scale(1.08); }
 .depart-note { margin-top: .8rem; color: var(--scene-texte); font-size: .98rem; }
 
-.tablee { position: relative; width: 100%; max-width: 34rem; aspect-ratio: 1 / 1.02; margin: 0 auto; container-type: inline-size; }
+.tablee { position: relative; width: 100%; max-width: 34rem; aspect-ratio: 1 / 1.02; margin: 0 auto; container-type: size; }
 .tablee-madeleine { position: absolute; left: 50%; top: 50%; width: 38%; translate: -50% -52%; z-index: 2; cursor: pointer; }
-.ronde li { position: absolute; left: var(--x); top: var(--y); width: 31%; translate: -50% -50%; }
-.ronde li:nth-child(1) { --x: 18%; --y: 18%; } .ronde li:nth-child(2) { --x: 50%; --y: 12.5%; } .ronde li:nth-child(3) { --x: 82%; --y: 18%; }
-.ronde li:nth-child(4) { --x: 85%; --y: 50%; } .ronde li:nth-child(5) { --x: 74%; --y: 84%; }
-.ronde li:nth-child(6) { --x: 26%; --y: 84%; } .ronde li:nth-child(7) { --x: 15%; --y: 50%; }
+.ronde li { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: 31%; translate: -50% -50%; }
+.ronde li:nth-child(1) { --x: 18; --y: 18; } .ronde li:nth-child(2) { --x: 50; --y: 12.5; } .ronde li:nth-child(3) { --x: 82; --y: 18; }
+.ronde li:nth-child(4) { --x: 85; --y: 50; } .ronde li:nth-child(5) { --x: 74; --y: 84; }
+.ronde li:nth-child(6) { --x: 26; --y: 84; } .ronde li:nth-child(7) { --x: 15; --y: 50; }
 .ronde a { display: grid; justify-items: center; text-align: center; text-decoration: none; }
 .ronde img { width: 100%; transition: transform .6s var(--rebond); filter: drop-shadow(0 .5rem .5rem rgb(62 42 27 / .16)); }
 .ronde a:hover img, .ronde a:focus-visible img { transform: scale(1.09) rotate(-4deg); }
@@ -103,7 +103,8 @@ canvas.mascotte { width: 9rem; }
   .ronde li:nth-child(1) { animation-delay: .1s; } .ronde li:nth-child(2) { animation-delay: .18s; } .ronde li:nth-child(3) { animation-delay: .26s; } .ronde li:nth-child(4) { animation-delay: .34s; }
   .ronde li:nth-child(5) { animation-delay: .42s; } .ronde li:nth-child(6) { animation-delay: .5s; } .ronde li:nth-child(7) { animation-delay: .58s; }
 }
-@keyframes servir { from { left: 50%; top: 50%; scale: .3; opacity: 0; } 35% { opacity: 1; } }
+/* Les assiettes partent de Madeleine : par translate, jamais par left/top, que Google compte comme une page instable (CLS). */
+@keyframes servir { from { translate: calc(-50% + (50 - var(--x)) * 1cqw) calc(-50% + (50 - var(--y)) * 1cqh); scale: .3; opacity: 0; } 35% { opacity: 1; } }
 
 /* ---------- Un téléphone : la vraie capture dans un cadre sombre ---------- */
 .iphone { margin: 0; border: .4rem solid #1c140e; border-radius: 2.4rem; background: #1c140e; overflow: hidden; }
