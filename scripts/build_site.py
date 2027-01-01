@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / 'scripts' / 'site'
 ORIGIN = 'https://madeleine-de-gout.com'
-VERSION = '20261226'
+VERSION = '20270101'
 NOM = 'Madeleine de Goût'
 PARTAGE = ORIGIN + '/images/partage.png'
 API = 'https://api.madeleine-de-gout.com'
@@ -231,7 +231,7 @@ def metadonnees() -> dict[str, dict]:
              'featureList': 'Menus de la semaine, budget de la semaine, liste de courses par rayon, allergies et régimes par personne, recettes'}
     page('/', 'Menu de la semaine et liste de courses — Madeleine de Goût',
          'Madeleine compose les dîners selon les goûts, les allergies et le budget du foyer, puis fait la liste de courses. À essayer en une minute, sans compte.',
-         [ORGANISATION, {'@type': 'WebSite', '@id': ORIGIN + '/#site', 'url': ORIGIN + '/', 'name': NOM, 'inLanguage': 'fr-FR', 'publisher': EDITEUR}, appli])
+         [ORGANISATION, {'@type': 'WebSite', '@id': ORIGIN + '/#site', 'url': ORIGIN + '/', 'name': NOM, 'inLanguage': 'fr-FR', 'publisher': EDITEUR}, appli], scripts=['tian.js'])
     page('/generateur-de-menus/', 'Générateur de menus de la semaine, gratuit — Madeleine de Goût',
          'Composez un menu de la semaine en une minute : personnes, temps, budget, allergies, régimes. Un dîner par soir et sa recette, gratuit et sans compte.',
          [{'@type': 'WebApplication', '@id': ORIGIN + '/generateur-de-menus/#outil', 'name': 'Générateur de menus de la semaine', 'url': ORIGIN + '/generateur-de-menus/',
@@ -428,7 +428,7 @@ def corps(rendu_html: str) -> str:
 
 
 # ---------- Feuille de style unique ----------
-CSS = ['commun.css', 'polices-v2.css', 'app.css', 'magazine.css', 'article.css', 'guide.css', 'comparatif.css', 'recette.css', 'telecharger.css', 'texte.css', 'web.css', 'menus.css']
+CSS = ['commun.css', 'polices-v2.css', 'app.css', 'magazine.css', 'article.css', 'guide.css', 'comparatif.css', 'recette.css', 'telecharger.css', 'texte.css', 'web.css', 'menus.css', 'tian.css']
 
 
 def feuille() -> str:

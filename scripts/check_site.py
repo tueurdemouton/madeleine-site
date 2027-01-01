@@ -225,6 +225,7 @@ class Page(HTMLParser):
                   f'{directive} doit rester local')
         expected_scripts = {
             'telecharger.html': ['download.js'],
+            'index.html': ['tian.js'],
         }
         allowed = (['mascotte.js'] if self.animated or web else []) + (['web.js', PAGES_WEB[relative]] if web else expected_scripts.get(relative, []))
         check(self.scripts == allowed, self.path.name, 'liste des scripts locaux inattendue')
