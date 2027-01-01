@@ -1,6 +1,8 @@
 /* Accueil : le tian provençal se prépare devant six blocs de couleur qui passent derrière lui.
    Le défilement ne fait pas avancer les images une à une (13 par seconde, cela se voyait) : il choisit le bloc et en avance
    une partie, et le reste du plan se joue tout seul, à pleine cadence, comme un film. Remonter la page le rejoue à l'envers.
+   Règle première : le plat est toujours à l'étape du bloc affiché. Connexion lente, ordinateur chargé, défilement rapide :
+   on montre l'image la plus proche déjà prête, on ne fait jamais attendre le plan.
    240 images calculées en 3D (images/tian, fond transparent), dessinées dans un canvas. Rien ne se charge avant que le
    visiteur ne défile, sauf la première image. Seules les images proches du point de lecture restent décodées :
    toutes ensemble, elles prendraient près de 1 Go de mémoire. */
@@ -13,14 +15,16 @@
   try { figee = localStorage.getItem('madeleine.figee') === '1'; } catch { /* stockage refusé */ }
   if (calme.matches || figee || (navigator.connection && navigator.connection.saveData) || !window.createImageBitmap) return;
 
-  const N = 240, RAIDEUR = 3.1, AVANCE = 12, GARDE = 26;
+  const N = 240, RAIDEUR = 4.4, RETARD = 60, AVANCE = 10, GARDE = 12;
   const CALMES = [[0, 15], [127, 145], [198, 239]];   // où les images se ressemblent assez pour un fondu ; ailleurs, il dédoublerait les rondelles
   const scene = section.querySelector('.tian-scene'), toile = section.querySelector('canvas'), c = toile.getContext('2d');
-  const blocs = [...section.querySelectorAll('.tian-bloc')], plans = blocs.map((b) => b.dataset.image.split(' ').map(Number));   // « 128 144 » : images calmes, parcourues par le défilement
+  const blocs = [...section.querySelectorAll('.tian-bloc')], secours = [[0, 9], [49, 50], [99, 102], [127, 144], [199, 209], [216, 239]];
+  // « 127 144 » : images calmes, parcourues par le défilement. Une page gardée en cache peut porter un ancien format : plans de secours.
+  const plans = blocs.map((b, k) => { const p = (b.dataset.image || '').split(' ').map(Number); return p.length === 2 && p.every(Number.isFinite) ? p : secours[k]; });
   const borne = (x, a, b) => Math.min(b, Math.max(a, x));
   const large = matchMedia('(min-width: 64rem)');
   const dossier = Math.min(innerWidth, innerHeight) < 700 && devicePixelRatio * innerWidth < 1300 ? 'p' : 'g';
-  const fichiers = new Array(N), decodees = new Map(), enCours = new Set(), perdues = new Set(), arrivees = new Set();
+  const fichiers = new Array(N), decodees = new Map(), enCours = new Set(), arrivees = new Set();
   let H = 0, hauts = [], tailles = [], dessinee = -1, visible = false, tourne = false, commence = false, fini = false;
   let position = 0, vitesse = 0, cible = 0, avant = 0;
 
@@ -31,7 +35,7 @@
   /** Images paires : 000 à 119 ; la dernière : 120 ; images intermédiaires : 000b à 118b. */
   const nom = (i) => (i === N - 1 ? '120' : String(i >> 1).padStart(3, '0') + (i % 2 ? 'b' : ''));
   function fichier(i) {
-    return fichiers[i] ||= new Promise((ok, non) => { const im = new Image(); im.decoding = 'async'; im.onload = () => { arrivees.add(i); ok(im); if (commence) approvisionner(); }; im.onerror = () => { fichiers[i] = null; non(new Error('image ' + i)); }; im.src = '/images/tian/' + dossier + '/' + nom(i) + '.avif'; });
+    return fichiers[i] ||= new Promise((ok, non) => { const im = new Image(); im.decoding = 'async'; im.onload = () => { arrivees.add(i); ok(im); relancer(); }; im.onerror = () => { fichiers[i] = null; non(new Error('image ' + i)); }; im.src = '/images/tian/' + dossier + '/' + nom(i) + '.avif'; });
   }
   async function decoder(i) {
     enCours.add(i);
@@ -39,35 +43,48 @@
       const im = await fichier(i);
       await im.decode();   // hors du fil principal : la page ne se fige pas
       const b = await createImageBitmap(im);
-      if (!fini && Math.abs(i - position) <= GARDE * 2) { decodees.set(i, b); demander(); } else b.close();
+      if (!fini) { decodees.set(i, b); demander(); } else b.close();
     } finally { enCours.delete(i); }
   }
-  /** La prochaine image à décoder, parmi celles déjà arrivées : ce que la lecture va montrer, dans l'ordre, puis les voisines. */
-  function suivante() {
-    const manque = (i) => arrivees.has(i) && !decodees.has(i) && !enCours.has(i) && !perdues.has(i);
-    const sens = cible >= position ? 1 : -1, pas = Math.max(1, Math.abs(vitesse) / 60);
-    for (let k = 0; k <= AVANCE; k++) { const i = Math.round(position + sens * k * pas); if (manque(i)) return i; }
-    for (let k = 1; k <= 4; k++) { const i = Math.round(position) - sens * k; if (manque(i)) return i; }
-    return -1;
+  /** L'image prête la plus proche d'un point. */
+  function proche(dans, i) { for (let d = 0; d < N; d++) { if (dans.has(i - d)) return i - d; if (dans.has(i + d)) return i + d; } return -1; }
+  /** Les images utiles maintenant, par ordre d'urgence : celle à montrer, celles qui suivent, quelques-unes derrière, l'arrivée. */
+  function utiles() {
+    const ici = Math.round(position), sens = cible >= position ? 1 : -1, pas = Math.max(1, Math.abs(vitesse) / 60), liste = new Set([proche(arrivees, ici)]);
+    for (let k = 0; k <= AVANCE; k++) liste.add(Math.round(position + sens * k * pas));
+    for (let k = 1; k <= 3; k++) liste.add(ici - sens * k);
+    liste.add(proche(arrivees, cible));
+    return liste;
   }
+  /** Libère les images lointaines et décode les utiles. Une image utile n'est jamais libérée : sinon elle serait redécodée sans fin. */
   function approvisionner() {
-    for (const [k, b] of decodees) if (Math.abs(k - position) > GARDE && k !== dessinee) { b.close(); decodees.delete(k); }
-    while (commence && !fini && enCours.size < 3) {
-      const i = suivante();
-      if (i < 0) return;
-      decoder(i).catch(() => { perdues.add(i); }).then(approvisionner);
+    if (!commence || fini) return;
+    const liste = utiles();
+    for (const [k, b] of decodees) if (!liste.has(k) && k !== dessinee && Math.abs(k - position) > GARDE) { b.close(); decodees.delete(k); }
+    for (const i of liste) {
+      if (enCours.size >= 3) return;
+      if (arrivees.has(i) && !decodees.has(i) && !enCours.has(i)) decoder(i).catch(() => { arrivees.delete(i); }).then(relancer);
     }
   }
+  /** Toujours dans une nouvelle tâche : dans Safari, des décodages enchaînés sans pause figeraient la page entière. */
+  let prevu = false;
+  function relancer() { if (!prevu) { prevu = true; setTimeout(() => { prevu = false; approvisionner(); }, 0); } }
   async function charger() {
     if (commence || fini) return;
     commence = true; approvisionner();
-    // d'abord une image sur deux, en partant de ce que le visiteur va voir ; les intermédiaires ensuite
-    const reste = new Set(Array.from({ length: N }, (_, i) => i));
-    const rang = (i) => (i % 2 ? 1000 : 0) + (i >= position - 2 ? i - position : 300 + position - i);
+    // une image sur douze d'abord, pour que chaque étape ait vite la sienne ; puis une sur quatre, une sur deux, toutes.
+    // À chaque tour, on part de ce que le visiteur a sous les yeux. Les intermédiaires attendent une connexion rapide.
+    const debut = performance.now(), reste = new Set(Array.from({ length: N }, (_, i) => i));
+    const tour = (i) => (i === N - 1 || i % 12 === 0 ? 0 : i % 4 === 0 ? 1 : i % 2 === 0 ? 2 : 3);
+    const rang = (i) => tour(i) * 1000 + (i >= position - 2 ? i - position : 300 + position - i);
     const file = async () => {
-      while (reste.size && !fini) { let i = -1, mieux = Infinity; for (const k of reste) { const x = rang(k); if (x < mieux) { mieux = x; i = k; } } reste.delete(i); await fichier(i).catch(() => { perdues.add(i); }); }
+      while (reste.size && !fini) {
+        let i = -1, mieux = Infinity; for (const k of reste) { const x = rang(k); if (x < mieux) { mieux = x; i = k; } }
+        if (i < 0 || (i % 2 && i !== N - 1 && performance.now() - debut > 9000)) return;
+        reste.delete(i); await fichier(i).catch(() => {});
+      }
     };
-    await Promise.all(Array.from({ length: 16 }, file));   // petits fichiers en HTTP/2 : c'est l'attente qui coûte, pas le poids
+    await Promise.all(Array.from({ length: 12 }, file));   // petits fichiers en HTTP/2 : c'est l'attente qui coûte, pas le poids
   }
 
   // ---------- le dessin ----------
@@ -83,23 +100,20 @@
   /** Le bloc qui atteint le plat lance son plan. La molette fait avancer les images calmes de ce bloc ; entre deux
       blocs, les gestes rapides (chute, rangement) se jouent toujours d'eux-mêmes. */
   function viser() {
-    const haut = section.getBoundingClientRect().top, seuil = H * .62, dernier = blocs.length - 1;
+    const haut = section.getBoundingClientRect().top, seuil = H * .68, dernier = blocs.length - 1;
     let k = 0; hauts.forEach((h, i) => { if (haut + h < seuil) k = i; });
     const part = borne((seuil - haut - hauts[k]) / Math.max(1, k === dernier ? seuil : tailles[k]), 0, 1), [de, a] = plans[k];
     cible = Math.round(de + (a - de) * part);
     blocs.forEach((b, i) => b.classList.toggle('ici', haut + hauts[i] < H * .05 && (i === blocs.length - 1 || haut + hauts[i] + tailles[i] > H * .5)));   // le texte se montre quand le bloc a dépassé le plat, et s'efface avant l'arrivée du légume
   }
-  /** Montre la position exacte, entre deux images s'il le faut (fondu des deux voisines) : le plat bouge à chaque
-      rafraîchissement de l'écran. Si les images ne sont pas prêtes, la lecture attend ; elle ne saute pas. */
+  /** Montre la position exacte, entre deux images dans les moments calmes (fondu des deux voisines) ; sinon, et toujours
+      si elle n'est pas prête, l'image prête la plus proche. */
   function dessiner() {
-    const a = Math.floor(position + .001), part = a + 1 < N ? position - a : 0, lent = Math.abs(vitesse) < 26 && CALMES.some(([x, y]) => a >= x && a < y);
-    if (decodees.has(a) && (part < .04 || decodees.has(a + 1))) return peindre(part < .04 || lent || part < .5 ? a : a + 1, lent && part >= .04 ? part : 0);
-    if (dessinee < 0) return;
-    const voulue = Math.round(position), sens = voulue > dessinee ? 1 : -1;
-    let j = voulue;
-    while ((j - dessinee) * sens > 0 && !decodees.has(j)) j -= sens;
-    if (Math.abs(voulue - j) > 5) { position = j + sens * 5; vitesse *= .8; }
-    if (decodees.has(j)) peindre(j, 0);
+    const a = Math.floor(position + .001), part = a + 1 < N ? position - a : 0;
+    const fondu = part >= .04 && Math.abs(vitesse) < 26 && CALMES.some(([x, y]) => a >= x && a < y);
+    if (fondu && decodees.has(a) && decodees.has(a + 1)) return peindre(a, part);
+    const j = proche(decodees, Math.round(position));
+    if (j >= 0) peindre(j, 0);
   }
   let peinte = -1;
   function peindre(a, part) {
@@ -110,27 +124,32 @@
     if (part) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = part; c.drawImage(decodees.get(a + 1), 0, 0); }
     section.classList.toggle('tian-fini', dessinee > 224);
   }
-  function boucle(t) {
-    const dt = Math.min(.034, Math.max(.001, (t - avant) / 1000)); avant = t;
-    viser();
-    // ressort amorti : part vite, se pose en douceur, et garde son élan quand on continue de défiler
-    vitesse += (RAIDEUR * RAIDEUR * (cible - position) - 2 * RAIDEUR * vitesse) * dt; position = borne(position + vitesse * dt, 0, N - 1);
+  /** Un pas de temps réel, quelle que soit la cadence de l'écran : ressort amorti, qui part vite et se pose en douceur. */
+  function avancer(dt) {
+    if (Math.abs(cible - position) > RETARD) { position = cible - Math.sign(cible - position) * RETARD; vitesse = 0; }   // étapes déjà dépassées : on n'y revient pas
+    const x = position - cible, e = Math.exp(-RAIDEUR * dt), b = vitesse + RAIDEUR * x;
+    position = borne(cible + (x + b * dt) * e, 0, N - 1); vitesse = (vitesse - RAIDEUR * b * dt) * e;
+  }
+  function boucle() {
+    tourne = false;
+    const t = performance.now(), dt = Math.min(1, Math.max(0, (t - avant) / 1000)); avant = t;
+    viser(); avancer(dt);
     const pose = Math.abs(cible - position) < .06 && Math.abs(vitesse) < 1;
     if (pose) { position = cible; vitesse = 0; }   // au repos : une image nette, jamais un fondu
     dessiner(); approvisionner();
-    if (visible && !(pose && peinte === position)) requestAnimationFrame(boucle); else tourne = false;
+    if (!pose) demander(true);
   }
-  function demander() { if (!tourne && visible && !fini) { tourne = true; avant = performance.now(); requestAnimationFrame(boucle); } }
+  function demander(suite) { if (tourne || !visible || fini) return; tourne = true; if (suite !== true) avant = Math.max(avant, performance.now() - 20); requestAnimationFrame(boucle); }
 
   // ---------- la mise en route ----------
   toile.width = toile.height = dossier === 'g' ? 1000 : 640;
   mesurer(); viser(); position = cible;
-  decoder(Math.round(position)).then(dessiner, arreter);   // un navigateur sans AVIF garde la version fixe
+  decoder(Math.round(position)).then(dessiner, () => { if (!decodees.size) arreter(); });   // un navigateur sans AVIF garde la version fixe
   // Safari peut lancer ce script avant d'avoir appliqué la feuille de styles : on remesure à chaque changement de taille
   const taille = new ResizeObserver(() => { mesurer(); demander(); });
   taille.observe(section); taille.observe(scene);
   addEventListener('scroll', () => { charger(); demander(); }, { passive: true });
   if (scrollY > 0) charger();
-  new IntersectionObserver((e) => { visible = e[0].isIntersecting; demander(); }).observe(section);
+  new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; demander(); }).observe(section);
   calme.addEventListener('change', () => { if (calme.matches) arreter(); });
 })();
