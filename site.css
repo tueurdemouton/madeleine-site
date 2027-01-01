@@ -1155,6 +1155,9 @@ progress::-moz-progress-bar { background: var(--lavande-encre); }
 .tian-caramel .tian-decor::before, .tian-pervenche .tian-decor::before { clip-path: polygon(100% 6%, 100% 62%, 58% 100%, 8% 100%); }
 .tian-chocolat .tian-decor::before { background: rgb(255 255 255 / .045); }
 .tian-decor img { position: absolute; height: auto; max-width: none; }
+/* Le grand mot du bloc, ton sur ton, qui glisse derrière le plat. */
+.tian-geant { position: absolute; left: 3vw; bottom: 0; font: 400 min(27vw, 36vh)/.9 var(--titre); letter-spacing: -.03em; white-space: nowrap; color: color-mix(in srgb, var(--fond) 88%, var(--chocolat)); }
+.tian-chocolat .tian-geant { color: color-mix(in srgb, var(--fond) 88%, var(--creme)); }
 .tian-haut { display: none; }
 .tian-bas { left: -14vw; bottom: 3%; width: min(42vw, 23vh); }
 @media (min-width: 64rem) {
@@ -1166,10 +1169,12 @@ progress::-moz-progress-bar { background: var(--lavande-encre); }
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    .tian-anime .tian-geant { animation: tian-passe linear both; animation-timeline: view(); }
     .tian-anime .tian-haut { animation: tian-glisse linear both; animation-timeline: view(); }
     .tian-anime .tian-bas { animation: tian-glisse linear both reverse; animation-timeline: view(); }
   }
 }
+@keyframes tian-passe { from { transform: translateX(22vw); } to { transform: translateX(-22vw); } }
 @keyframes tian-glisse { from { transform: translateY(14%) rotate(5deg); } to { transform: translateY(-14%) rotate(-5deg); } }
 .tian:not(.tian-anime) .tian-decor { display: none; }
 

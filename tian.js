@@ -1,7 +1,9 @@
-/* Accueil : le tian provençal se prépare au rythme du défilement, devant six blocs de couleur qui passent derrière lui.
-   121 images calculées en 3D (images/tian, fond transparent), dessinées dans un canvas. Rien ne se charge avant que le
+/* Accueil : le tian provençal se prépare devant six blocs de couleur qui passent derrière lui.
+   Le défilement ne fait pas avancer les images une à une (13 par seconde, cela se voyait) : il choisit le bloc et en avance
+   une partie, et le reste du plan se joue tout seul, à pleine cadence, comme un film. Remonter la page le rejoue à l'envers.
+   240 images calculées en 3D (images/tian, fond transparent), dessinées dans un canvas. Rien ne se charge avant que le
    visiteur ne défile, sauf la première image. Seules les images proches du point de lecture restent décodées :
-   toutes ensemble, elles prendraient près de 500 Mo de mémoire. */
+   toutes ensemble, elles prendraient près de 1 Go de mémoire. */
 (function () {
   'use strict';
   const section = document.querySelector('.tian');
@@ -11,103 +13,116 @@
   try { figee = localStorage.getItem('madeleine.figee') === '1'; } catch { /* stockage refusé */ }
   if (calme.matches || figee || (navigator.connection && navigator.connection.saveData) || !window.createImageBitmap) return;
 
-  const N = 121, VOISINES = 9, REPERES = 12;
+  const N = 240, RAIDEUR = 3.1, AVANCE = 12, GARDE = 26;
+  const CALMES = [[0, 15], [127, 145], [198, 239]];   // où les images se ressemblent assez pour un fondu ; ailleurs, il dédoublerait les rondelles
   const scene = section.querySelector('.tian-scene'), toile = section.querySelector('canvas'), c = toile.getContext('2d');
-  const blocs = [...section.querySelectorAll('.tian-bloc')], reperes = blocs.map((b) => Number(b.dataset.image));
-  const borne = (x) => Math.min(1, Math.max(0, x)), doux = (t) => t * t * (3 - 2 * t);
+  const blocs = [...section.querySelectorAll('.tian-bloc')], plans = blocs.map((b) => b.dataset.image.split(' ').map(Number));   // « 128 144 » : images calmes, parcourues par le défilement
+  const borne = (x, a, b) => Math.min(b, Math.max(a, x));
   const large = matchMedia('(min-width: 64rem)');
   const dossier = Math.min(innerWidth, innerHeight) < 700 && devicePixelRatio * innerWidth < 1300 ? 'p' : 'g';
   const fichiers = new Array(N), decodees = new Map(), enCours = new Set(), perdues = new Set();
-  let L = 0, H = 0, milieux = [], hauts = [], dessinee = -1, visible = false, tourne = false, avancement = 0, centre = 0, commence = false, fini = false;
+  let H = 0, hauts = [], tailles = [], dessinee = -1, visible = false, tourne = false, commence = false, fini = false;
+  let position = 0, vitesse = 0, cible = 0, avant = 0;
 
   section.classList.add('tian-anime');
   function arreter() { fini = true; section.classList.remove('tian-anime'); tourne = false; visible = false; for (const b of decodees.values()) b.close(); decodees.clear(); }
 
   // ---------- les images ----------
+  /** Images paires : 000 à 119 ; la dernière : 120 ; images intermédiaires : 000b à 118b. */
+  const nom = (i) => (i === N - 1 ? '120' : String(i >> 1).padStart(3, '0') + (i % 2 ? 'b' : ''));
   function fichier(i) {
-    return fichiers[i] ||= new Promise((ok, non) => { const im = new Image(); im.decoding = 'async'; im.onload = () => ok(im); im.onerror = () => { fichiers[i] = null; non(new Error('image ' + i)); }; im.src = '/images/tian/' + dossier + '/' + String(i).padStart(3, '0') + '.avif'; });
+    return fichiers[i] ||= new Promise((ok, non) => { const im = new Image(); im.decoding = 'async'; im.onload = () => ok(im); im.onerror = () => { fichiers[i] = null; non(new Error('image ' + i)); }; im.src = '/images/tian/' + dossier + '/' + nom(i) + '.avif'; });
   }
-  const utile = (i) => i % REPERES === 0 || Math.abs(i - centre) <= VOISINES;
   async function decoder(i) {
     enCours.add(i);
     try {
       const im = await fichier(i);
       await im.decode();   // hors du fil principal : la page ne se fige pas
       const b = await createImageBitmap(im);
-      if (utile(i) && section.classList.contains('tian-anime')) { decodees.set(i, b); demander(); } else b.close();
+      if (!fini && Math.abs(i - position) <= GARDE * 2) { decodees.set(i, b); demander(); } else b.close();
     } finally { enCours.delete(i); }
   }
-  /** Décode deux images à la fois, toujours la plus proche du point de lecture d'abord, puis les repères. */
+  /** La prochaine image à décoder : celles que la lecture va montrer, dans l'ordre, puis les voisines. */
   function suivante() {
     const manque = (i) => i >= 0 && i < N && !decodees.has(i) && !enCours.has(i) && !perdues.has(i);
-    for (let d = 0; d <= VOISINES; d++) { if (manque(centre + d)) return centre + d; if (manque(centre - d)) return centre - d; }
-    for (let i = 0; i < N; i += REPERES) if (manque(i)) return i;
+    const sens = cible >= position ? 1 : -1, pas = Math.max(1, Math.abs(vitesse) / 60);
+    for (let k = 0; k <= AVANCE; k++) { const i = Math.round(position + sens * k * pas); if (manque(i)) return i; }
+    for (let k = 1; k <= 4; k++) { const i = Math.round(position) - sens * k; if (manque(i)) return i; }
     return -1;
   }
   function approvisionner() {
-    while (commence && !fini && enCours.size < 2) {
+    for (const [k, b] of decodees) if (Math.abs(k - position) > GARDE && k !== dessinee) { b.close(); decodees.delete(k); }
+    while (commence && !fini && enCours.size < 3) {
       const i = suivante();
       if (i < 0) return;
       decoder(i).catch(() => { perdues.add(i); }).then(approvisionner);
     }
   }
-  function autour(i) {
-    centre = i;
-    for (const [k, b] of decodees) if (!utile(k)) { b.close(); decodees.delete(k); }
-    approvisionner();
-  }
-  function plusProche(i) { for (let d = 0; d < N; d++) { if (decodees.has(i - d)) return i - d; if (decodees.has(i + d)) return i + d; } return -1; }
   async function charger() {
     if (commence || fini) return;
     commence = true; approvisionner();
-    const ordre = []; for (const pas of [REPERES, 4, 2, 1]) for (let i = 0; i < N; i += pas) if (!ordre.includes(i)) ordre.push(i);
+    const ordre = []; for (const debut of [0, 1]) for (let i = debut; i < N; i += 2) ordre.push(i);
     let k = 0;
     const file = async () => { while (k < ordre.length && !fini) await fichier(ordre[k++]).catch(() => {}); };
-    await Promise.all([file(), file(), file()]);
+    await Promise.all([file(), file(), file(), file()]);
   }
 
   // ---------- le dessin ----------
   /** Le canvas garde la taille des images ; c'est le CSS qui l'agrandit, sans rien recalculer à chaque image. */
   function mesurer() {
-    L = scene.clientWidth; H = scene.clientHeight;
+    const L = scene.clientWidth; H = scene.clientHeight;
     let cote, x, y;
     if (large.matches) { const haut = 64; cote = Math.min((H - haut) * 1.06, L * .66, 980); x = Math.min(L * .69, L / 2 + 400) - cote / 2; y = haut + (H - haut - cote) / 2; }
     else { cote = Math.min(L * 1.12, H * .7); x = (L - cote) / 2; y = H * .27 + Math.max(0, H * .68 - cote) / 2; }
-    hauts = blocs.map((b) => b.offsetTop); milieux = blocs.map((b, k) => hauts[k] + b.offsetHeight / 2);
-    for (const [nom, v] of [['--x', x], ['--y', y], ['--cote', cote]]) toile.style.setProperty(nom, Math.round(v) + 'px');
+    hauts = blocs.map((b) => b.offsetTop); tailles = blocs.map((b) => b.offsetHeight);
+    for (const [nomCss, v] of [['--x', x], ['--y', y], ['--cote', cote]]) toile.style.setProperty(nomCss, Math.round(v) + 'px');
   }
+  /** Le bloc qui atteint le plat lance son plan. La molette fait avancer les images calmes de ce bloc ; entre deux
+      blocs, les gestes rapides (chute, rangement) se jouent toujours d'eux-mêmes. */
+  function viser() {
+    const haut = section.getBoundingClientRect().top, seuil = H * .62, dernier = blocs.length - 1;
+    let k = 0; hauts.forEach((h, i) => { if (haut + h < seuil) k = i; });
+    const part = borne((seuil - haut - hauts[k]) / (k === dernier ? seuil : tailles[k]), 0, 1), [de, a] = plans[k];
+    cible = Math.round(de + (a - de) * part);
+    blocs.forEach((b, i) => b.classList.toggle('ici', haut + hauts[i] < H * .05 && (i === blocs.length - 1 || haut + hauts[i] + tailles[i] > H * .5)));   // le texte se montre quand le bloc a dépassé le plat, et s'efface avant l'arrivée du légume
+  }
+  /** Montre la position exacte, entre deux images s'il le faut (fondu des deux voisines) : le plat bouge à chaque
+      rafraîchissement de l'écran. Si les images ne sont pas prêtes, la lecture attend ; elle ne saute pas. */
   function dessiner() {
-    const i = Math.round(avancement * (N - 1));
-    if (i !== centre) autour(i);
-    section.classList.toggle('tian-fini', i > 112);
-    const haut = section.getBoundingClientRect().top;   // le texte d'un bloc se montre quand le bloc a dépassé le plat, et s'efface avant l'arrivée du légume
-    blocs.forEach((b, k) => b.classList.toggle('ici', haut + hauts[k] < H * .05 && (k === blocs.length - 1 || haut + hauts[k] + b.offsetHeight > H * .5)));
-    const j = plusProche(i);
-    if (j < 0 || j === dessinee) return;
-    dessinee = j;
-    c.clearRect(0, 0, toile.width, toile.height); c.drawImage(decodees.get(j), 0, 0);
+    const a = Math.floor(position + .001), part = a + 1 < N ? position - a : 0, lent = Math.abs(vitesse) < 26 && CALMES.some(([x, y]) => a >= x && a < y);
+    if (decodees.has(a) && (part < .04 || decodees.has(a + 1))) return peindre(part < .04 || lent || part < .5 ? a : a + 1, lent && part >= .04 ? part : 0);
+    if (dessinee < 0) return;
+    const voulue = Math.round(position), sens = voulue > dessinee ? 1 : -1;
+    let j = voulue;
+    while (j !== dessinee && !decodees.has(j)) j -= sens;
+    if (Math.abs(voulue - j) > 5) { position = j + sens * 5; vitesse *= .8; }
+    if (decodees.has(j)) peindre(j, 0);
   }
-  /** Quand un bloc est au milieu de l'écran, le plat en est à l'image écrite dans son data-image. Il s'y attarde un peu. */
-  function voulu() {
-    const y = H / 2 - section.getBoundingClientRect().top;
-    if (y <= milieux[0]) return reperes[0] / (N - 1);
-    for (let k = 1; k < milieux.length; k++) {
-      if (y < milieux[k]) { const t = borne((y - milieux[k - 1]) / (milieux[k] - milieux[k - 1])); return (reperes[k - 1] + (reperes[k] - reperes[k - 1]) * (.45 * t + .55 * doux(t))) / (N - 1); }
-    }
-    return 1;
+  let peinte = -1;
+  function peindre(a, part) {
+    if (a + part === peinte) return;
+    peinte = a + part; dessinee = part > .5 ? a + 1 : a;
+    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.clearRect(0, 0, toile.width, toile.height);
+    c.globalAlpha = 1 - part; c.drawImage(decodees.get(a), 0, 0);
+    if (part) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = part; c.drawImage(decodees.get(a + 1), 0, 0); }
+    section.classList.toggle('tian-fini', dessinee > 224);
   }
-  function boucle() {
-    const v = voulu(), ecart = v - avancement;
-    avancement = Math.abs(ecart) < .0004 ? v : avancement + ecart * .16;
-    dessiner();
-    if (visible && avancement !== v) requestAnimationFrame(boucle); else tourne = false;
+  function boucle(t) {
+    const dt = Math.min(.034, Math.max(.001, (t - avant) / 1000)); avant = t;
+    viser();
+    // ressort amorti : part vite, se pose en douceur, et garde son élan quand on continue de défiler
+    vitesse += (RAIDEUR * RAIDEUR * (cible - position) - 2 * RAIDEUR * vitesse) * dt; position = borne(position + vitesse * dt, 0, N - 1);
+    const pose = Math.abs(cible - position) < .06 && Math.abs(vitesse) < 1;
+    if (pose) { position = cible; vitesse = 0; }   // au repos : une image nette, jamais un fondu
+    dessiner(); approvisionner();
+    if (visible && !(pose && peinte === position)) requestAnimationFrame(boucle); else tourne = false;
   }
-  function demander() { if (!tourne && visible) { tourne = true; requestAnimationFrame(boucle); } }
+  function demander() { if (!tourne && visible && !fini) { tourne = true; avant = performance.now(); requestAnimationFrame(boucle); } }
 
   // ---------- la mise en route ----------
   toile.width = toile.height = dossier === 'g' ? 1000 : 640;
-  mesurer(); avancement = voulu(); dessiner();
-  decoder(0).catch(arreter);   // un navigateur sans AVIF garde la version fixe
+  mesurer(); viser(); position = cible;
+  decoder(Math.round(position)).then(dessiner, arreter);   // un navigateur sans AVIF garde la version fixe
   addEventListener('resize', () => { mesurer(); demander(); });
   addEventListener('scroll', () => { charger(); demander(); }, { passive: true });
   if (scrollY > 0) charger();

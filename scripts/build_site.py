@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / 'scripts' / 'site'
 ORIGIN = 'https://madeleine-de-gout.com'
-VERSION = '20270102'
+VERSION = '20270103'
 NOM = 'Madeleine de Goût'
 PARTAGE = ORIGIN + '/images/partage.png'
 API = 'https://api.madeleine-de-gout.com'
