@@ -20,7 +20,7 @@
   const borne = (x, a, b) => Math.min(b, Math.max(a, x));
   const large = matchMedia('(min-width: 64rem)');
   const dossier = Math.min(innerWidth, innerHeight) < 700 && devicePixelRatio * innerWidth < 1300 ? 'p' : 'g';
-  const fichiers = new Array(N), decodees = new Map(), enCours = new Set(), perdues = new Set();
+  const fichiers = new Array(N), decodees = new Map(), enCours = new Set(), perdues = new Set(), arrivees = new Set();
   let H = 0, hauts = [], tailles = [], dessinee = -1, visible = false, tourne = false, commence = false, fini = false;
   let position = 0, vitesse = 0, cible = 0, avant = 0;
 
@@ -31,7 +31,7 @@
   /** Images paires : 000 à 119 ; la dernière : 120 ; images intermédiaires : 000b à 118b. */
   const nom = (i) => (i === N - 1 ? '120' : String(i >> 1).padStart(3, '0') + (i % 2 ? 'b' : ''));
   function fichier(i) {
-    return fichiers[i] ||= new Promise((ok, non) => { const im = new Image(); im.decoding = 'async'; im.onload = () => ok(im); im.onerror = () => { fichiers[i] = null; non(new Error('image ' + i)); }; im.src = '/images/tian/' + dossier + '/' + nom(i) + '.avif'; });
+    return fichiers[i] ||= new Promise((ok, non) => { const im = new Image(); im.decoding = 'async'; im.onload = () => { arrivees.add(i); ok(im); if (commence) approvisionner(); }; im.onerror = () => { fichiers[i] = null; non(new Error('image ' + i)); }; im.src = '/images/tian/' + dossier + '/' + nom(i) + '.avif'; });
   }
   async function decoder(i) {
     enCours.add(i);
@@ -42,9 +42,9 @@
       if (!fini && Math.abs(i - position) <= GARDE * 2) { decodees.set(i, b); demander(); } else b.close();
     } finally { enCours.delete(i); }
   }
-  /** La prochaine image à décoder : celles que la lecture va montrer, dans l'ordre, puis les voisines. */
+  /** La prochaine image à décoder, parmi celles déjà arrivées : ce que la lecture va montrer, dans l'ordre, puis les voisines. */
   function suivante() {
-    const manque = (i) => i >= 0 && i < N && !decodees.has(i) && !enCours.has(i) && !perdues.has(i);
+    const manque = (i) => arrivees.has(i) && !decodees.has(i) && !enCours.has(i) && !perdues.has(i);
     const sens = cible >= position ? 1 : -1, pas = Math.max(1, Math.abs(vitesse) / 60);
     for (let k = 0; k <= AVANCE; k++) { const i = Math.round(position + sens * k * pas); if (manque(i)) return i; }
     for (let k = 1; k <= 4; k++) { const i = Math.round(position) - sens * k; if (manque(i)) return i; }
@@ -61,10 +61,13 @@
   async function charger() {
     if (commence || fini) return;
     commence = true; approvisionner();
-    const ordre = []; for (const debut of [0, 1]) for (let i = debut; i < N; i += 2) ordre.push(i);
-    let k = 0;
-    const file = async () => { while (k < ordre.length && !fini) await fichier(ordre[k++]).catch(() => {}); };
-    await Promise.all([file(), file(), file(), file()]);
+    // d'abord une image sur deux, en partant de ce que le visiteur va voir ; les intermédiaires ensuite
+    const reste = new Set(Array.from({ length: N }, (_, i) => i));
+    const rang = (i) => (i % 2 ? 1000 : 0) + (i >= position - 2 ? i - position : 300 + position - i);
+    const file = async () => {
+      while (reste.size && !fini) { let i = -1, mieux = Infinity; for (const k of reste) { const x = rang(k); if (x < mieux) { mieux = x; i = k; } } reste.delete(i); await fichier(i).catch(() => { perdues.add(i); }); }
+    };
+    await Promise.all(Array.from({ length: 16 }, file));   // petits fichiers en HTTP/2 : c'est l'attente qui coûte, pas le poids
   }
 
   // ---------- le dessin ----------
@@ -82,7 +85,7 @@
   function viser() {
     const haut = section.getBoundingClientRect().top, seuil = H * .62, dernier = blocs.length - 1;
     let k = 0; hauts.forEach((h, i) => { if (haut + h < seuil) k = i; });
-    const part = borne((seuil - haut - hauts[k]) / (k === dernier ? seuil : tailles[k]), 0, 1), [de, a] = plans[k];
+    const part = borne((seuil - haut - hauts[k]) / Math.max(1, k === dernier ? seuil : tailles[k]), 0, 1), [de, a] = plans[k];
     cible = Math.round(de + (a - de) * part);
     blocs.forEach((b, i) => b.classList.toggle('ici', haut + hauts[i] < H * .05 && (i === blocs.length - 1 || haut + hauts[i] + tailles[i] > H * .5)));   // le texte se montre quand le bloc a dépassé le plat, et s'efface avant l'arrivée du légume
   }
@@ -94,7 +97,7 @@
     if (dessinee < 0) return;
     const voulue = Math.round(position), sens = voulue > dessinee ? 1 : -1;
     let j = voulue;
-    while (j !== dessinee && !decodees.has(j)) j -= sens;
+    while ((j - dessinee) * sens > 0 && !decodees.has(j)) j -= sens;
     if (Math.abs(voulue - j) > 5) { position = j + sens * 5; vitesse *= .8; }
     if (decodees.has(j)) peindre(j, 0);
   }
@@ -123,7 +126,9 @@
   toile.width = toile.height = dossier === 'g' ? 1000 : 640;
   mesurer(); viser(); position = cible;
   decoder(Math.round(position)).then(dessiner, arreter);   // un navigateur sans AVIF garde la version fixe
-  addEventListener('resize', () => { mesurer(); demander(); });
+  // Safari peut lancer ce script avant d'avoir appliqué la feuille de styles : on remesure à chaque changement de taille
+  const taille = new ResizeObserver(() => { mesurer(); demander(); });
+  taille.observe(section); taille.observe(scene);
   addEventListener('scroll', () => { charger(); demander(); }, { passive: true });
   if (scrollY > 0) charger();
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; demander(); }).observe(section);
